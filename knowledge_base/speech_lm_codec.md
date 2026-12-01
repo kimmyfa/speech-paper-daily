@@ -1,6 +1,6 @@
 # SPEECH LM CODEC（按评分降序）
 
-共 45 篇
+共 46 篇
 
 ## [EntangleCodec: A Unified Discrete Audio Tokenizer via Semantic-Acoustic Entanglement](https://arxiv.org/abs/2606.02739)
 
@@ -234,6 +234,15 @@
 - **关键技术点**：语义增强tokenizer丢弃声学细节、声学导向tokenizer保留过多不利于语言建模的变异；统一tokenizer要么融合表征导致目标干扰，要么以冻结SSL编码器为教师使语义目标静态化；对抗波形重建还会解耦重建质量与码内结构。
 - **主要指标**：- 重建（BiSAT-32k，375bps）：LibriSpeech-PC WER 2.15%、SIM 0.976，优于CosyVoice 3（2.26%/0.969）与X-Codec2（2.27%，800bps） - 冻结码理解：EN ASR WER 37.71%（CosyVoice 3为74.1
 - **代码**：暂无 | **Demo**：https://seekmind-lab.github.io/bisat-demo
+
+---
+## [WaveRVQ: Iterative Residual Vector Quantization in the Waveform Domain for Neural Audio Coding](https://arxiv.org/abs/2611.36921)
+
+- **方向**：语音前端 | **子方向**：Codec | **评分**：8/10 | **日期**：2026-11-30
+- **一句话贡献**：神经音频编解码器普遍在潜空间做残差矢量量化（RVQ），逐级量化误差持续累积，低码率下重建质量明显劣化。本文提出WaveRVQ，把残差计算移到波形域：每轮迭代将输入波形与已重建波形之差重新送入共享参数的编码器-量化器-解码器，最终输出为各轮波形分量之和。在与基线完全同码率、同码本数（4.5-6.0kbps）下，该方法在SoundStream/EnCodec/DAC三种骨干上一致占优：噪声条件联合编码
+- **关键技术点**：常规RVQ在潜域逐级量化残差，解码器只能看到聚合后的量化潜码，前级量化造成的实际波形失配无法被后续量化针对性修正，导致低码率时感知质量与说话人相似度受损。
+- **主要指标**：- 联合编码增强（SoundStream，噪声条件）：PESQ 1.88 vs RVQ 1.74，WER 12.7% vs 15.4%，SPK-Sim 0.636 vs 0.550 - 主观评测：噪声MOS 3.51±0.11 vs 3.23±0.12（p=0.0004）；混响MOS 2.32 vs
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [P2PSynCodec: An Ultra-Low-Bitrate Neural Speech Codec with Plain-to-Pseudo Synergistic Vector Quantization](https://arxiv.org/abs/2606.05876)

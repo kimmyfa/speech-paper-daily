@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 43 篇
+共 46 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -387,5 +387,32 @@
 - **关键技术点**：端到端固定槽位日志模型按到场顺序排列输出通道、经说话人缓存流式运行，四槽模型永远输不出第五个人；聚类管线只靠短而嘈杂的嵌入决定身份，在线版会锁死早期错误。两类弱点分别被"人多"和"会久"触发，而真实会议两者兼有，需要同时具备槽头的身份稳定性与聚类的无限说话人容量。
 - **主要指标**：- 非流式 DER：VoxConverse 4.5%、LibriSpeech 8.6%，说话人计数准确率 SCA 达 88.9%，均为全场最优 - 流式 1.04s LibriSpeech DER 16.4% vs Streaming Sortformer 41.4%；20 人规模把 Nemotro
 - **代码**：暂无 | **Demo**：https://kyudan1.github.io/eDIAR/
+
+---
+## [Clustering-Free End-to-End Spoof Diarization with Encoder-Decoder Attractors](https://arxiv.org/abs/2611.37187)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：针对部分伪造检测长期依赖帧级聚类与oracle类别数的问题，本文提出首个免聚类端到端伪造话语分割框架E2E-SD，将任务重构为可变基数时序集合预测。系统以WavLM特征加gMLP后端生成帧嵌入，由编码器-解码器吸引子头直接解出各伪造类吸引子与存在概率，经匈牙利匹配端到端训练。PartialSpoof上JER_spoof达16.01±0.95%，较此前最优24.38%相对提升34.3%，句级utt-
+- **关键技术点**：主流spoof diarization沿用3C流水线（帧嵌入、聚类、类别对齐），需事后聚类且依赖oracle K，定位与检测目标难以联合优化；已有吸引子方案仍建立在AHC聚类与片段合并之上，类数估计与对齐不稳定。
+- **主要指标**：- JER_spoof：16.01±0.95%（WavLM-L），较最强吸引子+AHC基线24.38%相对下降34.3%，也优于3C基线28.05% - JI_bona：7.77±0.68%；Unknown攻击JER：22.33±1.77%；K-accuracy：88.44±1.65% - utt-
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Hierarchical Permutation Consistency Learning for Self-Conditioned End-to-End Speaker Diarization](https://arxiv.org/abs/2611.37193)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：带自条件（SC）的端到端神经网络日志（EEND）逐层把中间预测回注下一层输入，但各层独立做 PIT 会解出互相冲突的说话人排列，形成层间排列不一致（HPI），排列噪声沿 SC 通路传播并破坏逐层精炼。本文提出分层排列一致性学习目标：GW-PIT 以单一全局排列约束所有层，CI-PIT 用高斯核加权邻层代价矩阵后由匈牙利算法解出目标层排列，在 LW-PIT 与 GW-PIT 之间连续插值。在 CAL
+- **关键技术点**：SC-EEND 沿用逐层独立 PIT，相邻层对同一通话可能给出不同说话人编号，回注信号因此携带互相矛盾的排列信息，使自条件收益几乎消失；现有工作未把层间排列一致性作为显式优化目标。
+- **主要指标**：- 2 说话人 DER：7.52%（CI-PIT, σ=1），基线 LW-PIT 8.30%，降 0.78 点，FA 由 3.65% 降至 2.59% - 3 说话人 DER：12.52% 对 13.04%，而 GW-PIT 恶化至 13.66% - 一致性诊断：LW-PIT 层 1 与层 8 的 
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Semantic Sound Separation with Latent Mixture Invariant Training](https://arxiv.org/abs/2611.37874)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：针对无监督声源分离中MixIT缺乏语义约束、易过分割的问题，本文提出latent MixIT：将MixIT目标从波形域扩展到冻结CLAP嵌入空间，仅用混合信号监督即可学到每个分离槽位的源级语义嵌入，推理时无需文本提示。方法以槽位编码器、Transformer潜解码器与TasNet/Locoformer分离器联合优化（SI-SDR加嵌入级l2损失）。在FUSS测试集上，联合训练使Locoformer
+- **关键技术点**：波形域MixIT虽可用混合信号自监督训练分离器，但对"分离出的声音是什么"无语义感知，导致严重过分割；已有语义引导方案多依赖文本提示，且无法直接给出源级嵌入供检索使用。
+- **主要指标**：- 分离SI-SDR（2-4源）：Locoformer联合训练16.0 dB、TasNet 12.9 dB，较纯Audio MixIT分别+0.7/+2.2 dB；单源场景+7.6/+3.1 dB - 过分割比例：Locoformer 0.53→0.34，TasNet 0.69→0.63；等分割比例
+- **代码**：暂无 | **Demo**：暂无
 
 ---

@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 317 篇
+共 318 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -2853,5 +2853,14 @@
 - **关键技术点**：AV-LLM用时间分组/交错token/时间嵌入表示时间结构，但"能表示"≠"会用"；现有免训练解码（AVCD/MAD/CAD等）都针对幻觉抑制，无解码期强化音视时间对齐的方法。
 - **主要指标**：- DAVE：44.3→49.8%（+5.5）/42.5→45.5%（+3.0）；Daily-Omni 61.2→63.3/61.6→64.4（+2.2/+2.8）；AVUT +1.2/+0.6 - 唯一在2骨干×3基准均正增益的解码法（AVCD/MAD/CAD多数持平或负） - ±16s移位"新对
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Crossfeed: Self-Improving Unified Audio Models across Understanding, Judging, and Generation with Zero External Data](https://arxiv.org/abs/2611.36734)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：本文提出Crossfeed，一种零外部数据的统一音频模型后训练自进化框架：模型自行生成描述、转写与对话脚本并合成音频，据此构建监督数据与偏好对，同步提升理解、评判、生成三种能力，且无需教师模型。框架引入"自合并"，仅保留每次微调更新的一半以抑制能力回退。在UNISON与Audex-2B上，理解Overall准确率由66.73升至69.08，优于自一致性解码（65.77）且推理仅需一次前向；同时TT
+- **关键技术点**：统一音频模型的自我改进长期依赖外部语料或教师模型，且针对单一能力微调常引发其他能力回退，已有自提升工作也极少同时覆盖生成侧。
+- **主要指标**：- 理解Overall：UNISON 66.73→69.08（+2.35），Audex-2B 59.37→63.40（+4.03） - 评判：UNISON Audio-REL PCC 0.575/SRCC 0.550，Audex-2B Speech-OVL SRCC 0.566 - TTA：CLAP
+- **代码**：https://github.com/YuXiangLin1234/Crossfeed | **Demo**：暂无
 
 ---

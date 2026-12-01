@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 153 篇
+共 156 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -576,6 +576,24 @@
 - **关键技术点**：Vorbis用静态Huffman码编码码本条目，Opus的CELT层PVQ索引按均匀分布编码，均不利用单个录音的统计冗余；xz、zstd、ZPAQ、bzip3等通用压缩器直接压码流最多省4.1%，而OptiVorbis输出比特不同，不适用校验和/签名需不变的归档场景。
 - **主要指标**：- Vorbis音乐压缩至83.8%（省16.2%），Vorbis语音89.4%，Opus语音94.6% - 关键对比：xz -9e同文件仅省0.5-3.1%，ZPAQ省0.4-4.1%，Balrogg至少多省5.4个百分点；OptiVorbis的2.6-5.8倍节省量且可继续压缩其输出 - 吞吐与
 - **代码**：https://github.com/iczelia/balrogg | **Demo**：暂无
+
+---
+## [Where More Than Which: Distilling Tag-Contrastive Guidance for Non-Verbal Vocalizations](https://arxiv.org/abs/2611.35660)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-11-30
+- **一句话贡献**：针对副语言发声生成中内联标签"插而不发"的类别失灵问题，论文诊断出VoxCPM2基线瓶颈不在位置而在类别实现：加标签后位置差距基本闭合，类别命中率仍落后真实录音约20个百分点。作者提出标签对比引导（TCG）并将其蒸馏进flow-matching训练目标，NV识别器下类别实现率从40.6%升至50.5%，音频LLM评审下从36.5%升至52.1%，CER/WER仅增0.9/0.3点，盲听中48%偏好
+- **关键技术点**：NVVSpeech Challenge 2026中无系统NV准确度超过3/5，整体分数掩盖了位置与类别实现两个子问题。作者用同seed合成带/不带标签的孪生对发现：加标签后无NV比例从58%降至28%（接近真实录音25%），位置差距基本闭合，但类别实现仍差约20点；11种似然微调变体改善均不超5点——录音一旦NV开始，音频历史已揭示类别，teacher forcing损失对文本标签不再敏感。
+- **主要指标**：- 类别实现率：识别器40.6%→50.5%、评审36.5%→52.1%（蒸馏vs基线），亦超TCG推理外的CCA、Guided-sample等对比训练 - 无上下文评审20.5%→37.9%；PCER 84.7→72.4；DNSMOS 3.04→3.09 - 词汇代价：CER 6.15→7.06、
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Concept-Based Adversarial Audio: Query-Free Attacks via CLAP Dependencies](https://arxiv.org/abs/2611.35515)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-11-30
+- **一句话贡献**：本文针对对抗音频攻击普遍依赖目标模型梯度或查询接口、难以威胁真实黑盒部署系统的痛点，指出大量音频大模型（描述、检索、分类）复用同一批公开CLAP检查点这一共享供应链依赖，并提出完全免查询的攻击框架：仅用4个公开CLAP检查点构造集成，通过clapPGD波形扰动与ConceptAttack概念合成两类攻击，对从未接触过的下游系统实施bypass与trigger。在无任何目标反馈下，对与攻击方零参数共
+- **关键技术点**：现有音频对抗研究默认攻击者可查询或白盒访问目标模型，而实际部署的音频AI无法触达。同时业界普遍直接复用MS-CLAP、LAION-CLAP等公开检查点作为冻结音频编码器，这一"公共权重依赖"攻击面此前从未被系统研究。
+- **主要指标**：- 无目标ASR（ESC-50）：对微调Pengi达86.2%（clapPGD仅49.8%），对冻结AF1达88.0%，对零参数共享AF2达69.2%（clapPGD仅18.3%） - 描述质量（FENSE，AudioCaps）：AF1上0.471对0.280、AF2上0.339对0.205，目标A
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Speech Entrainment in Multi-Party Conversations with a Digital Agent](https://arxiv.org/abs/2607.22939)
@@ -1377,5 +1395,14 @@
 - **关键技术点**：先前工作在欧洲配音对上报告词对齐后的正音高/能量相关，但声调语言中F0兼具词义区别功能，可能压低语义对应词的韵律相似度；且原工作假定词序相近，无法区分局部韵律对应与话语级趋势。
 - **主要指标**：- 英-中音高ρ 0.129→调节后0.143（+0.015）；英-越0.113→0.140（+0.027）；英-泰0.151→0.164（+0.013），均仍低于英-法参照0.221 - 英-日0.082、英-韩0.124，证实低对应非声调特有 - 重排：平均Kendall距离日0.241、韩0.
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Lightweight Adaptation of Self-Supervised Features using Discovered Spoken-Term Pairs](https://arxiv.org/abs/2611.35657)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：（仅标题，未精读）
+- **关键技术点**：：SSL表征跨语言/跨域会退化，已有适配方法（如SpidR-Adapt）需全模型微调且依赖标注，在真实低资源场景不现实。核心问题是如何仅用少量无标注目标域语音、以极小训练代价完成表征适配。
+- **主要指标**：- 英语跨说话人三音素ABX：cAE 5.87% vs 基线6.91%（降1.04点），同说话人4.32% vs 5.35% - 英语同异词整体AP：93.1% vs 基线86.0%；跨说话人SWDP AP提升8.4至21.9点，是主要增益来源 - Xitsonga：cAE WS/AS ABX 2.
+- **代码**：https://github.com/camrynx/correspondence/ | **Demo**：暂无
 
 ---

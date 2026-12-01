@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 111 篇
+共 113 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -495,6 +495,15 @@
 - **关键技术点**：传统级联管线（分离+ASR+聚类diarization）误差传播严重；SOT/PIT专用模型虽强但缺乏SpeechLLM的推理与泛化能力；直接把SOT类模型接进LLM的混合方案仍需外挂前端。纯SFT因teacher forcing从不针对自身畸形输出训练，且cpWER等目标是序列级不可导的，在说话人数变化的场景下产生连续幻觉、时间边界退化与CoT计数-实际生成段数不一致。
 - **主要指标**：- Libri3Mix：cpWER 14.52%、WDER 1.95%、TE 0.10s（SFT+CoT为22.45%/4.03%/0.18s） - Dynamic-Mix：cpWER 9.24%、WDER 1.12%、CoT-Acc 99.72%（零样本仅69.3%/18.52%/32.25%） 
 - **代码**：https://github.com/caiyunrui/MT-GRPO | **Demo**：暂无
+
+---
+## [Accelerating Token-and-Duration Transducer ASR Inference: A Production Case Study of Parakeet TDT 0.6B](https://arxiv.org/abs/2611.36848)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-11-30
+- **一句话贡献**：针对Parakeet TDT 0.6B在生产部署中推理吞吐与延迟不足的问题，本文在单块H100上构建了分阶段优化推理引擎：编码器采用行打包FP8与形状特化融合GEMM，贪心TDT解码用持久化megakernel消除逐步launch与主机同步，再叠加前端重叠、精度门控帧合并与选择性剪枝。批量1024下达50,058 RTFx，为TensorRT基线14倍；批量128的p95延迟由664ms降至55m
+- **关键技术点**：官方NIM基线中编码器占墙钟时间约80%，TDT解码需每步kernel launch与主机同步，且16秒分块处理损害精度，难以同时满足离线转写的峰值吞吐与级联S2S管线的延迟约束。
+- **主要指标**：- 吞吐：批量1024时50,058 RTFx，三个集合上分别达基线（3,511 RTFx等）的14倍、17倍、15倍 - WER：7.86%降至6.56%（v3多语言）、6.06%降至5.12%（Open ASR）、3.35%降至1.99%（v2），增益主要来自消除16秒分块，帧合并与剪枝仅令WE
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)
@@ -999,5 +1008,14 @@
 - **关键技术点**：临床言语评估、不流利分析与TTS数据管线依赖逐字转写，主流识别器大量丢弃语气词；微调/提示/偏置解码会连带改变措辞、标点与数字格式，且已有不流利检测器基于文本或外部特征，无法定位音频中的语气词区间。
 - **主要指标**：- AMI eval语气词F1：12.2→82.6（τ=0.75），召回6.6%→74.0%、精确率保持93.3% - Nyra F1：37.2→96.5（阈值在此选定，作者自注偏乐观） - Exact F1（含uh/um形式正确）：AMI 80.0、Nyra 94.9 - 开销：RTF 0.139
 - **代码**：https://github.com/kdrkdrkdr/umai | **Demo**：暂无
+
+---
+## [Preserving Pretrained Expert Routing for Paralinguistic-Aware ASR: A System Description for Track 1 of the NVVSpeech Challenge 2026](https://arxiv.org/abs/2611.35670)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：本文面向NVVSpeech 2026挑战赛Track 1任务——中英双语转录并内联定位16类非语言发声（呼吸、笑、哭、咳嗽等），提出一套保持预训练MoE路由结构不变的副语言感知ASR微调方案。以Qwen3-Omni-30B-A3B为骨干，关闭MoE负载均衡辅助损失并引入先验干预路由PIR，避免微调侵蚀预训练专家分工，同时构建融合7个公开语料、约32万条合成音频与网络伪标签数据的中双语料。在20,5
+- **关键技术点**：副语言感知ASR的瓶颈在非语言事件召回与分类而非转录：Whisper-medium距中文满分的29.95分差距中21.97分来自标签F1项，把CER压到零最多挽回1.63分。此外直接微调MoE语音大模型时，负载均衡辅助损失会把路由推向均匀分布，瓦解预训练阶段形成的专家专门化。
+- **主要指标**：- Track1Score：留出集78.48 vs 基线36.41；官方49.82 vs 33.32 - 标签F1：总体0.903 vs 基线0.632（+0.27）；中文CER 4.43% vs 18.1%，英文WER 8.21% vs 28.0% - 稀有类消融：关负载均衡使F1由0.652升至
+- **代码**：暂无 | **Demo**：暂无
 
 ---

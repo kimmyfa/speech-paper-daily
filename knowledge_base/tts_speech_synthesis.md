@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 159 篇
+共 163 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -767,6 +767,24 @@
 - **代码**：暂无 | **Demo**：暂无
 
 ---
+## [Quantifying and Bridging the Spoken–Written Vocabulary Gap in Japanese TTS with Large-Scale Ruby-Guided Speech Synthesis](https://arxiv.org/abs/2611.37197)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-11-30
+- **一句话贡献**：日语TTS从转录语音中学发音，但阅读书面文本时所需的汉字词汇大量在口语语料中从未出现，导致系统性误读。本文先在247k小时播客文本与190.6B token书面文本上量化这一口语-书面词汇鸿沟，再以"ruby引导的教师模型+声学验证"流水线构建139k小时的HTR数据集（5900万条验证合成语音、覆盖126k个难读词-读音对），训练仅接受纯文本的学生模型。在自建SpeechFreq-Yomi基准（
+- **关键技术点**：TTS发音能力受限于语音-文本对分布，而书面语汉字词在口语中严重欠采样：等规模下书面文本不同汉字词约为播客的1.9倍，51.1%的高频书面汉字词在播客中完全缺席，68.8%出现不足十次，且播客数据加倍仅新增12%词表，说明单纯扩大真实语音数据无法弥合该缺口。
+- **主要指标**：- SpeechFreq-Yomi总体准确率：基座82.6%→播客微调86.8%→+HTR 95.6% - 目标句准确率：52.9%→92.3%（+39.4分）；未见词50.0%→88.7%，追平ruby教师（89.3%） - 与商业基线对比（目标句）：优于Sarashina2.2-TTS（72.9
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Codec training with implicit bandwidth extension for high fidelity speech synthesis](https://arxiv.org/abs/2611.36094)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-11-30
+- **一句话贡献**：高保真TTS长期面临两难：codec在低采样率训练则输出带宽不足，加独立带宽扩展（BWE）后处理则链路冗余且未联合优化。本文基于X-Codec提出隐式BWE训练：编码器以16kHz或8kHz低采样率语音输入量化，声学解码器直接输出48kHz波形，解码器在上采样路径中自行学会补全高频，无需任何额外损失或推理组件。两阶段方案主观自然度58.4，远超48kHz原生codec的42.9；LSD 1.69与
+- **关键技术点**：语音codec通常在16/24kHz低保真数据上训练；直接改用48kHz训练需同时学会既可重建又可被下游LM预测的编码，难度显著增大。外挂经典频谱折叠或扩散式BWE模块则引入推理复杂度，且与codec各自独立训练、并非互益。
+- **主要指标**：- 分析合成LSD（16→48kHz，8kHz截断）：proposed直接训练1.69（高频带1.86），优于AP-BWE 1.72、持平UDM+ 1.68；主观自然度两阶段58.41，接近带后处理的UDM+ 59.11。 - 关键对比：48kHz原生X-Codec的LSD最优（1.53）但主观仅4
+- **代码**：暂无 | **Demo**：暂无
+
+---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)
 
 - **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-07-19
@@ -1430,6 +1448,24 @@
 - **一句话贡献**：舌运动MRI转语音合成过去用Corr2D绝对值夸耀影像贡献，但从不对照"不用MRI也能得到多少"。本文在同一骨干固定下构造两个仅用训练集录音的MRI-free阴性对照——静态平均谱基线与时间对齐队列模板，44人留一人交叉：从未见过MRI的模板Corr2D达0.745/0.664，静态基线占其87-89%；八次确认族对比中七次所有训练配置显著低于模板，CEPSTRAL/ESTOI全败。核心结论：绝对
 - **关键技术点**：受试只念"a souk""a geese"两句节拍器脚本，队列模板即可命中大部分共有结构；被用的0.665-0.820 Corr2D来自被试内共享框架，混入了表征、语料与静态谱偏置三个非影像成分而无校准。
 - **主要指标**：- 模板Corr2D 0.7445(a souk)/0.6638(a geese)全表最优；静态基线0.6631/0.5743（87-89%） - 训练配置cine 0.7393与模板打平（p=0.36），换硬件重训即显著落后（p=0.021）；a geese四配置0.586-0.626全落后（p<
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models](https://arxiv.org/abs/2611.36091)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：语音大模型后训练中，TTS合成数据SFT只是离线模仿，学生自身生成轨迹得不到任何声学反馈，情绪、语速、音量等副语言属性随自回归解码漂移。本文提出TAPD：将冻结的可控TTS（CosyVoice2/3）作为on-policy声学教师，对学生rollout按音频chunk打分，取新增尾部teacher-forcing NLL作局部化反馈，配合熵引导选择蒸馏更新学生。在UltraVoice上，7B学生S
+- **关键技术点**：现有做法把可控TTS仅当离线数据生成器。论文验证：句级TTS NLL区分匹配/冲突指令的pairwise准确率仅60-70%，而对局部扰动可达95%以上，说明反馈必须沿轨迹局部化，句级或全局奖励信号粒度不足。
+- **主要指标**：- IFR（CosyVoice3教师）：TAPD 68.90% vs SFT基线63.37%，+5.53点；CosyVoice2设置68.75%，+5.06点；教师上限75.64-80.68%。 - MOS：4.235 vs 基线4.154（原学生3.668）。 - 维度增益：音量+5.67、复合+
+- **代码**：https://github.com/youngjay2431/TAPD | **Demo**：暂无
+
+---
+## [An evaluation study of consonants in synthetic speech: fricatives stand out](https://arxiv.org/abs/2611.36516)
+
+- **方向**：语音大模型（TTS 评估） | **子方向**：TTS | **评分**：7/10 | **日期**：2026-11-30
+- **一句话贡献**：合成语音与真人语音的差异究竟集中在哪类音段，长期缺乏音素类别层面的系统证据。本文将 11 个 TTS 系统（16 种配置，含 CosyVoice 2、FishSpeech、Qwen3-TTS 三个零样本克隆系统）与 VCTK/LJSpeech 真人语音配对，按五类辅音提取类特定声学特征，用成对 Wilcoxon 检验与分类器定位最可分的类别。结果表明擦音是最具判别力的辅音类：六特征分类器 AUC 
+- **关键技术点**：现有合成语音评估多停留在整句级 MOS 或全局嵌入层面，难以回答伪影具体落在哪类音段上；此前关于擦音可分性的初步工作仅覆盖单一说话人与四个旧系统，五类辅音在判别力上缺乏受控的量化对比。
+- **主要指标**：- 类别特定特征分类 AUC：擦音 0.95（AP 0.93、EER 0.12）、塞擦音 0.85、塞音 0.83、近音 0.76、鼻音 0.71；共享单元配对比较中擦音领先塞擦音 0.09、塞音 0.11 - 类中性基线：LFCC 下擦音 0.98，高于塞音与鼻音（各 0.95）；MFCC 下擦音
 - **代码**：暂无 | **Demo**：暂无
 
 ---
