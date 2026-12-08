@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 46 篇
+共 47 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -414,5 +414,14 @@
 - **关键技术点**：波形域MixIT虽可用混合信号自监督训练分离器，但对"分离出的声音是什么"无语义感知，导致严重过分割；已有语义引导方案多依赖文本提示，且无法直接给出源级嵌入供检索使用。
 - **主要指标**：- 分离SI-SDR（2-4源）：Locoformer联合训练16.0 dB、TasNet 12.9 dB，较纯Audio MixIT分别+0.7/+2.2 dB；单源场景+7.6/+3.1 dB - 过分割比例：Locoformer 0.53→0.34，TasNet 0.69→0.63；等分割比例
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [ChainSep: Iterative Sound Separation by Leveraging Aggregated Acoustic Information](https://arxiv.org/abs/2612.06959)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-12-07
+- **一句话贡献**：ChainSep针对文本查询式通用声源分离中现有方法（AudioSep、CLAPSep等）对每个事件独立恢复、浪费已分离事件声学上下文的问题，受人类听觉"先易后难"解析方式启发，先用预训练CED检测器定出分离顺序，再逐条迭代分离，并把已分离波形聚合成audio pool嵌入作为后续步骤的第三查询条件。在AudioSet与VGGSound上，2声源混合达SDRi 10.32 dB/SI-SDRi 9
+- **关键技术点**：现有文本查询分离框架每一步只看混合音频与文本查询，各目标独立恢复，此前已分离出的事件信息完全丢失；多事件重叠时缺乏相互约束，难以判定重叠成分归属，声源数增多时性能退化明显。
+- **主要指标**：- AudioSet 2声源：SDRi 10.320 dB / SI-SDRi 9.359 dB，较最强基线CLAPSep（9.773/8.796）提升约0.55/0.56 dB - VGGSound 2声源：SDRi 9.187 dB / SI-SDRi 8.137 dB，较CLAPSep提升约0
+- **代码**：https://github.com/asip-cslt/chainsep | **Demo**：暂无
 
 ---

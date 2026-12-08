@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 156 篇
+共 157 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -1404,5 +1404,14 @@
 - **关键技术点**：：SSL表征跨语言/跨域会退化，已有适配方法（如SpidR-Adapt）需全模型微调且依赖标注，在真实低资源场景不现实。核心问题是如何仅用少量无标注目标域语音、以极小训练代价完成表征适配。
 - **主要指标**：- 英语跨说话人三音素ABX：cAE 5.87% vs 基线6.91%（降1.04点），同说话人4.32% vs 5.35% - 英语同异词整体AP：93.1% vs 基线86.0%；跨说话人SWDP AP提升8.4至21.9点，是主要增益来源 - Xitsonga：cAE WS/AS ABX 2.
 - **代码**：https://github.com/camrynx/correspondence/ | **Demo**：暂无
+
+---
+## [The Corrupted Yardstick: Clean References Can Mislead Head Attribution under Audio-Pipeline Corruption](https://arxiv.org/abs/2612.07640)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-07
+- **一句话贡献**：在冻结音频-文本对比模型上做注意力头归因与修复时，"干净参考嵌入"这一锚点本身也会被编解码、带限等真实音频管线污染，可能成为失真量尺。本文将文本原型打分的跨模态因果信号与参考嵌入相似度的单模态信号在105个条件下系统对比：文本锚点平均更优（GLAP脆弱骨干池化+0.80分，全体+0.38），且在Qwen2-Audio-7B上文本锚点修复使WER降6.9点而参考锚点反升2.7点。优势集中在脆弱骨干与
+- **关键技术点**：既有的注意力头因果归因研究默认干净参考嵌入是无偏锚点，但真实交付管线（codec、重采样、削波）会把畸变同样施加到校准与参考路径上，导致"以畸变量尺度量畸变损伤"的隐患，此前无人量化该隐患对头排序与修复效果的误导。
+- **主要指标**：- 文本−单模态配对差（K=20）：GLAP污染池+0.80[+0.34,+1.28]，105条件全体+0.38[+0.18,+0.60] - GLAP三种子九格电池：+2.93[+2.59,+3.24]；异质混合噪声下+3.13[+1.55,+5.16]，为单源匹配值的1.8倍 - 语音LLM（b
+- **代码**：暂无 | **Demo**：暂无
 
 ---

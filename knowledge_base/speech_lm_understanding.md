@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 318 篇
+共 321 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1314,6 +1314,15 @@
 - **关键技术点**：以往基准为二分类标签，假音频常由TTS生成并连带改变时序与唇动；每条片段的多模态真假组合、身份核验任务均付阙如，总体精度无法归因到具体模态线索。
 - **主要指标**：- T1：最佳MLLM Gemini 3.1 Pro仅35.6%（随机25%）；视频伪造检出43.6%对声音伪造7.5% - 训练检测器：PE-AV T1 98.4%、DFD-HR T2 99.9%，较零样本最佳高约63个百分点 - 留出泛化：FaceFusion不参与训练时最佳检测器降至78.3%
 - **代码**：https://github.com/VectorInstitute/mozaic | **Demo**：https://vectorinstitute.github.io/mozaic/
+
+---
+## [Right for the Wrong Reasons: Trivial Shortcuts in Audio Deepfake Datasets](https://arxiv.org/abs/2612.07089)
+
+- **方向**：语音大模型 | **子方向**：Speaker/Verification | **评分**：8/10 | **日期**：2026-12-07
+- **一句话贡献**：音频深度伪造检测模型在公开数据集上指标虚高，根源可能不在合成语音建模，而在数据采集偏差。本文对20个主流深伪语料（约290万文件）按时长、静音、响度、内容、性别五类平凡特征做系统审计，发现15个语料仅凭单一捷径特征即可达EER≤35%（最低2.9%）。对三个学术检测器与一个商用系统的截断探针进一步证实模型确实依赖捷径：真语音截短至1秒后，域外误判率最高达100%，商用系统误报率从2.1%升至20.
+- **关键技术点**：现有检测研究几乎不质疑基准数据本身：语料中真伪音频因录制与拼接管线不同，在时长、静音、响度上存在系统性差异，模型可能靠这些表面线索"答对但理由错了"，使跨库评测失去意义。
+- **主要指标**：- 单特征EER：MLAAD+M-AILABS静音2.9%、SONAR内容9.0%、FakeOrReal时长16.1%、内容9.6% - 多特征组合逻辑回归：SONAR 4.2%、FakeOrReal 6.7%、DSD-Corpus 9.9%，四个语料不依赖任何合成痕迹特征即被破解 - 域外1秒截断
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
@@ -2862,5 +2871,23 @@
 - **关键技术点**：统一音频模型的自我改进长期依赖外部语料或教师模型，且针对单一能力微调常引发其他能力回退，已有自提升工作也极少同时覆盖生成侧。
 - **主要指标**：- 理解Overall：UNISON 66.73→69.08（+2.35），Audex-2B 59.37→63.40（+4.03） - 评判：UNISON Audio-REL PCC 0.575/SRCC 0.550，Audex-2B Speech-OVL SRCC 0.566 - TTA：CLAP
 - **代码**：https://github.com/YuXiangLin1234/Crossfeed | **Demo**：暂无
+
+---
+## [Rethinking Text-First Pretraining for Audio Language Models](https://arxiv.org/abs/2612.06721)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-07
+- **一句话贡献**：主流 LALM 多从预训练文本骨干继续预训练（CPT）注入音频能力，但当文本骨干的构建本身计入端到端预算时，"文本优先"是否更省 token 尚缺对照验证。本文在严格对齐累计文本/音频 token 预算下，用单一 decoder-only Transformer 对比 CPT 与从零联合预训练（SPT）。1.5B 模型/200B 预算实验中，SPT 文本分全配比占优（130:70 下 48.30 
+- **关键技术点**：LALM 社区普遍默认复用现成文本骨干做继续预训练，隐含文本知识可近乎免费迁移。然而模态引入时机、混合比例与阶段转换设置都会改变端到端的文本-音频权衡，此前缺乏等量累计 token 下的严格对照。
+- **主要指标**：- 200B 预算/1.5B 模型、130:70 配比：SPT 文本 48.30、音频 85.90，优于默认 CPT 的 45.33、83.77；文本上 SPT 全配比占优，音频上 5 个配比中 4 个占优。 - 种子方差：默认 CPT 音频 std 达 1.96–12.76，SPT 仅 0.70–
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Why Do Audio Deepfake Detectors Fail Out-of-Distribution? A Mechanistic Analysis Across Languages and Generators](https://arxiv.org/abs/2612.06349)
+
+- **方向**：语音大模型（合成语音检测） | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：2026-12-07
+- **一句话贡献**：针对SSL骨干（WavLM/Wav2Vec 2.0）深度伪造检测器在未知语言与新生成器上漏检激增的问题，本文质疑主流的“语音混淆”假说，提出基于Top-K稀疏自编码器（SAE）的机制可解释性分析框架：将WavLM第8层稠密激活分解为3072维稀疏潜特征，发现4个伪装特异度≥99.6%的相位、韵律与频谱伪影特征，把OOD失败归因为“表征缺口”（证据欠激活而非误用），并以冻结参数的推理时潜向量干预做因
+- **关键技术点**：域内（英语）微调的检测器遇未见语言时假阴性从3.30%升至25%以上，而特异度稳定在99.60%——与“语音混淆致误报”假说的预测相反，说明现有失效解释机制不成立，需定位内部表征层面的真实原因。
+- **主要指标**：- 冻结WavLM基线FNR：英语3.30%、乌尔都12.70%、阿拉伯语26.27%、德语25.43%（EER 0.65%–1.84%），特异度恒定99.60% - 加法转向恢复Arabic/German漏检48.2%–49.5%，XTTS-v2子集达77.8%；反向转向使27.1%–27.4%正
+- **代码**：暂无 | **Demo**：暂无
 
 ---

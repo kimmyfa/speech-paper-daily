@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 163 篇
+共 166 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -785,6 +785,15 @@
 - **代码**：暂无 | **Demo**：暂无
 
 ---
+## [VoXtream3: Efficient Streaming Multilingual TTS](https://arxiv.org/abs/2612.07804)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-07
+- **一句话贡献**：VoXtream3是一个仅0.47B参数的80语言零样本流式TTS，针对现有多语言语音克隆模型依赖数B参数与数百万小时数据、且难以同时做到文本与音频全流式的问题。其核心是混合头（3步自回归+1步MoG生成Mimi全部32个码本）与IPA分解式音素词表（157词根+17声调+16发音符号），仅用103.3k小时训练。结果：英文test-en WER 1.52%，FLEURS 72语言平均CER 3.
+- **关键技术点**：开源多语言零样本TTS要么规模与数据需求巨大（Fish Audio S2为4.6B/10M+小时），要么流式不完整（CosyVoice3仅9语言，OmniVoice非自回归、需完整文本），难以同时满足交互应用对增量文本输入与毫秒级首包延迟的要求。
+- **主要指标**：- 英文：test-en WER 1.52%为全场最低（SIM 0.718），难例hard-en 5.84%亦最低；中文test-zh CER 1.52%。 - 多语言：MiniMax平均2.97%；CV3-Eval平均4.49%，与十倍规模的Fish Audio S2持平；跨语言平均5.42%，不
+- **代码**：https://github.com/herimor/voxtream | **Demo**：暂无
+
+---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)
 
 - **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-07-19
@@ -1466,6 +1475,24 @@
 - **一句话贡献**：合成语音与真人语音的差异究竟集中在哪类音段，长期缺乏音素类别层面的系统证据。本文将 11 个 TTS 系统（16 种配置，含 CosyVoice 2、FishSpeech、Qwen3-TTS 三个零样本克隆系统）与 VCTK/LJSpeech 真人语音配对，按五类辅音提取类特定声学特征，用成对 Wilcoxon 检验与分类器定位最可分的类别。结果表明擦音是最具判别力的辅音类：六特征分类器 AUC 
 - **关键技术点**：现有合成语音评估多停留在整句级 MOS 或全局嵌入层面，难以回答伪影具体落在哪类音段上；此前关于擦音可分性的初步工作仅覆盖单一说话人与四个旧系统，五类辅音在判别力上缺乏受控的量化对比。
 - **主要指标**：- 类别特定特征分类 AUC：擦音 0.95（AP 0.93、EER 0.12）、塞擦音 0.85、塞音 0.83、近音 0.76、鼻音 0.71；共享单元配对比较中擦音领先塞擦音 0.09、塞音 0.11 - 类中性基线：LFCC 下擦音 0.98，高于塞音与鼻音（各 0.95）；MFCC 下擦音
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [DAR-Dub: A Multi-Agent Director-Actor-Reviewer Framework for Scenario-level Emotionally Consistent Movie Dubbing](https://arxiv.org/abs/2612.06997)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-07
+- **一句话贡献**：现有配音方法把剧情当作孤立句处理、以开环跨模态映射直接生成，难以在整个对话场景内保持情绪一致。本文提出DAR-Dub，将电影配音重构为Director-Actor-Reviewer闭环协作：Director用多模态大模型做全局情绪引导，Actor经EmotionGateformer生成情绪向量驱动合成，Reviewer以语音质量反馈迭代修正并将合格样本缓存进场景缓冲区。作者同步构建了100部动画电
+- **关键技术点**：Neural Dubber、StyleDubber等方法聚焦句级对齐与音色情绪模仿，AuthenticDubber虽引入Director-Actor范式但仍为开环、缺少反馈修正；已有数据集（V2C-Animation、GRID）忽略剧本驱动的多说话人交互与场景动态，长对话中情绪轨迹易漂移。
+- **主要指标**：- EMO-ACC：52.53%，较最强基线AuthenticDubber（47.37%）提升5.16个百分点 - SEACCC/SECT：0.752/0.023（基线最优0.692/0.039；去掉Reviewer降至0.714/0.027） - WER 24.31%、SECS 83.51、MCD
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Multiple Instance Learning for Interpretable Frame-Dependent Synthetic Speech Detection](https://arxiv.org/abs/2612.07309)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-07
+- **一句话贡献**：现有合成语音检测器多为不透明的整句二分类，SHAP/Grad-CAM 等事后归因解释的并非决策真正依赖的量。本文将检测建模为多示例学习（MIL），在 bag 级最大、局部性、帧间独立三条假设下推导出参数自由的 noisy-OR 聚合，使逐帧伪造概率本身就是决策依据，实现"构造上可解释"。模型用冻结 XLS-R 加位置级帧头，配合拼接/乱序 locality 训练协议。ASVspoof 2019 L
+- **关键技术点**：法证场景需要说明录音中哪些片段支撑判决。整句分类器+事后归因的解释与决策路径不一致，且不保证模型真的聚焦局部区域，故需让帧级分数直接构成决策。
+- **主要指标**：- ASV19 LA eval EER：3.81%（original P），略逊 SSL-ASP 2.97% - ASV21 DF hidden EER：8.95%（shuffle E），较基线 12.12% 降 3.17 个百分点；LA hidden 12.28% 对 14.08% - 自然阈值 
 - **代码**：暂无 | **Demo**：暂无
 
 ---
