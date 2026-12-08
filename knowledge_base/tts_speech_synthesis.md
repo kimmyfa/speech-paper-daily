@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 166 篇
+共 171 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -785,6 +785,15 @@
 - **代码**：暂无 | **Demo**：暂无
 
 ---
+## [UTMOST: A Multi-Task Model for Assessing Emotional Speech Synthesis](https://arxiv.org/abs/2612.00824)
+
+- **方向**：语音大模型（情感 TTS 评估） | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-02
+- **一句话贡献**：情感 TTS 的主观评估需要同时刻画音质、情绪相似度与情绪感知，而现有 MOS 预测器多为单任务、难建模听者差异。本文提出 UTMOST，将 qMOS、eMOS、价-激-支配（VAD）与感知情绪类别共六项任务统一到单模型，骨干为微调 WavLM-Large 加 BiLSTM 共享表征，并引入听者嵌入码本。它由作者夺冠 VoiceMOS Challenge 2026 Track 2 的多模型系统 T
+- **关键技术点**：情感 TTS 评估须同时预测质量与情绪相似度并对齐大量个体听者的评分；官方基线与 Gemini 大模型评委的 eMOS SRCC 仅 0.347，而多模型夺冠系统部署开销大。
+- **主要指标**：- 评测集句级 SRCC：qMOS 0.783、eMOS 0.752、VAL 0.735、ARO 0.774、DOM 0.696，与多模型 T02（0.785/0.758）几乎持平 - 对比官方基线：qMOS +0.174、eMOS +0.405、VAL +0.375（基线 0.609/0.347/
+- **代码**：https://github.com/sarulab-speech/UTMOST | **Demo**：暂无
+
+---
 ## [VoXtream3: Efficient Streaming Multilingual TTS](https://arxiv.org/abs/2612.07804)
 
 - **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-07
@@ -1476,6 +1485,42 @@
 - **关键技术点**：现有合成语音评估多停留在整句级 MOS 或全局嵌入层面，难以回答伪影具体落在哪类音段上；此前关于擦音可分性的初步工作仅覆盖单一说话人与四个旧系统，五类辅音在判别力上缺乏受控的量化对比。
 - **主要指标**：- 类别特定特征分类 AUC：擦音 0.95（AP 0.93、EER 0.12）、塞擦音 0.85、塞音 0.83、近音 0.76、鼻音 0.71；共享单元配对比较中擦音领先塞擦音 0.09、塞音 0.11 - 类中性基线：LFCC 下擦音 0.98，高于塞音与鼻音（各 0.95）；MFCC 下擦音
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [BA: Right Words, Wrong Dialect. Standard Metrics Pick the Wrong Model for Egyptian Arabic Voice Cloning](https://arxiv.org/abs/2612.01343)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：针对埃及阿拉伯语零样本语音克隆，发现 CER、说话人相似度、DNSMOS 三个标准指标对方言完全失明：按最低 CER 选出的 Chatterbox V3 方言份额仅 21%（真实口语校准值 90%），母语盲听埃及度只有 1.96/5。为此构建方言感知评测框架——两个方言分类器加"先下方言门槛再排序"的选择规则，并用 bootstrap 证明按任一标准指标选模型失败率达 72%-99%。进一步构建 
+- **关键技术点**：埃及口语有独特音系（jiim 读 [g] 非 [dʒ]，qaaf 读声门塞音非 [q]），MSA 或黎凡特发音逐词正确却"听着就不对"。现有开源模型宣称支持埃及方言，但选型只依赖无方言维度的指标，且多数微调模型（NAMAA、lahgtna-chatterbox）训练数据无文档、不可审计。
+- **主要指标**：- CER：BA 在 held-out 上 0.060→0.029（p=0.010），数字句 0.136→0.080 - ECAPA 相似度：0.710→0.768（p<0.001；同说话人天花板 0.870） - 方言份额：BA 91% vs Chatterbox V3 26%（分类器 1）；盲听
+- **代码**：https://huggingface.co/mahmoudalyosify/BA | **Demo**：https://huggingface.co/spaces/mahmoudalyosify/BA
+
+---
+## [EduCS: A Mandarin-English Code-Switched Educational Corpus with IPA Annotations for Speech Generation](https://arxiv.org/abs/2612.05123)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-04
+- **一句话贡献**：针对LLM式TTS缺乏高质量中英码切换训练数据的问题，科大讯飞从真实双语课堂长录音构建1456.65小时教育语料EduCS：306,055条语句、21位说话人、码切换占比83.55%，并首创IPA音标注释维度（29,029条含119,510个IPA片段）。配套EduCS-eval与EduCS-eval-IPA两套生成评测集。微调CosyVoice3与dots.tts-soar后，码切换测试集WER
+- **关键技术点**：现有码切换语料（TALCS、CS-Dialogue）主要面向ASR，语句短、缺标点与音标注释；而双语教学要求单句内完成中文讲解、英文示例到IPA发音示范的自然切换，现有数据无法支撑生成模型学习过渡、停顿重音与准确音素发音。
+- **主要指标**：- EduCS-eval WER：CosyVoice3官方3.632%，+TALCS 3.333%，+EduCS-sub 2.604%，全量2.461%；等时长对比优于TALCS 0.729个百分点 - SeedTTS-zh WER：1.222→1.105（全量EduCS），TALCS反而劣化至1.
+- **代码**：暂无 | **Demo**：https://ryuclc.github.io/EduCS-demo/
+
+---
+## [Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech](https://arxiv.org/abs/2612.05410)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-04
+- **一句话贡献**：针对传统TTS训练语料以朗读式语音为主、缺乏真实对话的填充词、停顿与韵律节奏的问题，本文提出Caesura：先在约96k小时无标注对话语音的codec token上自监督预训练515M循环transformer，再以零初始化方式接入文本分支，在7053小时转录语音上微调，使"读"延续"说"的时序先验。实验显示预训练版较同预算从零训练版降低codebook 1-7声学损失0.86 nats，UTMO
+- **关键技术点**：朗读式语料使零样本TTS语调生硬、缺少对话节奏；现有语音预训练多面向理解任务或仍受文本监督约束，纯音频对话预训练能否直接惠及TTS生成此前缺乏受控验证。
+- **主要指标**：- UTMOS：预训练版3.76/3.21 对从零版2.84/2.46（比较集/留出集），自然度约+0.9。 - Codebook 1-7交叉熵：3.80 对 4.66（−0.86 nats）。 - 与商用对比（30条文本）：best-of-5 WER 0.016，vs ElevenLabs ele
+- **代码**：https://github.com/Manifestro/caesura | **Demo**：https://manifestro.io/models/caesura
+
+---
+## [EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech](https://arxiv.org/abs/2612.05671)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-04
+- **一句话贡献**：零样本 TTS 可克隆音色，但情感控制仍需为每句话手工挑选参考语音提示，而离散情感标签或 VAD 数值会把声学上细腻有别的表达压进同一类别。本文提出 EmoPilot：一个凭目标文本单独或加说话人提示预测 TTS 后端嵌入空间中情感线索向量的前置模块，监督信号仅来自配对音频的情感嵌入，无需情感标注，支持检索真实提示与直接条件化两种推理模式。在 MSP-Podcast 与 IndexTTS2 上，最
+- **关键技术点**：长文本合成的情感表达需逐句更换情感提示，人工选择成本高；现有自动方法将文本映射为符号标签或 VAD 维度再检索，类别抽象丢失细微韵律差异。论文指出 F5-TTS 对情感副语言细节控制有限，CosyVoice3 在文本与目标情感无关时准确率下降。
+- **主要指标**：- Prompt-CoS：L0-RET-TTF 0.81±0.14，高于 VAD 条件 VTF 0.66、纯文本 FFN 0.45、LLM-VAD 0.40、随机 0.39 - Gen-CoS：L0-DIR-TTF 0.77、L0-RET-TTF 0.75，对比说话人仅提示基线 0.64 提升 0.
+- **代码**：暂无 | **Demo**：https://emopilot-demo.pages.dev/
 
 ---
 ## [DAR-Dub: A Multi-Agent Director-Actor-Reviewer Framework for Scenario-level Emotionally Consistent Movie Dubbing](https://arxiv.org/abs/2612.06997)

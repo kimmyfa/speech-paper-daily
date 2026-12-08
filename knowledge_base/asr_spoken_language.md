@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 113 篇
+共 118 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -504,6 +504,33 @@
 - **关键技术点**：官方NIM基线中编码器占墙钟时间约80%，TDT解码需每步kernel launch与主机同步，且16秒分块处理损害精度，难以同时满足离线转写的峰值吞吐与级联S2S管线的延迟约束。
 - **主要指标**：- 吞吐：批量1024时50,058 RTFx，三个集合上分别达基线（3,511 RTFx等）的14倍、17倍、15倍 - WER：7.86%降至6.56%（v3多语言）、6.06%降至5.12%（Open ASR）、3.35%降至1.99%（v2），增益主要来自消除16秒分块，帧合并与剪枝仅令WE
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [VISAI OpenSpeech: An Encoder-Decoder ASR Model with Adjustable Inference Cost](https://arxiv.org/abs/2611.41102)
+
+- **方向**：语音大模型（ASR） | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-01
+- **一句话贡献**：本文提出337M参数多语言ASR模型OpenSpeech，主打泰语并覆盖英中，解决开放泰语识别自回归解码慢、长音频与噪声下易陷入重复环路的痛点。模型为FastConformer编码器+CTC头+注意力解码器联合结构，单一权重支持Flash（贪心CTC）、Normal（贪心解码）、Performance（beam search）三档推理，按成本换精度并另训流式变体。在71.5k小时数据上训练后，泰语
+- **关键技术点**：泰语无词边界需按字符评测、频繁泰英码文切换、数字日期口语与书面差异大；现有开放泰语模型多为Whisper微调，自回归解码吞吐低且在会议等噪声长音频上出现重复环路，商业服务效果好但全部闭源。
+- **主要指标**：- 泰语加权CER：13.48%（Performance），较同权重CTC档再降1.75，超过所有开放模型，仅次商业MAI-Transcribe-2（13.00%） - 英语平均WER：7.47%，较Whisper large-v3低0.48且参数量不足其1/4；AMI会议集低5.71 - 中文CE
+- **代码**：https://github.com/visai-ai/visai-openspeech-inference-server | **Demo**：https://huggingface.co/collections/VISAI-AI/visai-open-speech
+
+---
+## [TranscribePsy-250M: Pareto-Optimal Multilingual Speech Recognition for On-Device Use](https://arxiv.org/abs/2612.01891)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-02
+- **一句话贡献**：针对端侧ASR的隐私、离线与低延迟需求与大模型难上手机的矛盾，提出TranscribePsy-250M系列：对Parakeet-TDT-0.6B-v3结构化剪枝得254M参数的FastConformer-TDT学生模型，在56万小时25语种数据上蒸馏。EU-sub/EU版在Open ASR Leaderboard平均WER为7.50/8.02，MLS-8达5.87并超越3-6倍体积的对手；GGUF
+- **关键技术点**：Whisper、Parakeet等模型面向GPU设计，现有开源小模型减参后精度大幅退化，缺乏同时覆盖多语种、手机CPU高效推理与Apple Neural Engine部署的完整方案。
+- **主要指标**：- OAL平均WER：EU-sub 7.50、EU 8.02（627M教师为5.99） - MLS-8平均WER：EU-sub 5.87，优于Whisper-medium（7.76）、omniASR-LLM-300M（7.79）、Qwen3-ASR-0.6B（12.60） - 手机CPU：RTF 0
+- **代码**：https://github.com/tether-ai-research/qvac-transcribepsy | **Demo**：暂无
+
+---
+## [TurnBench (v1) Can Be Solved Without Predicting Turn-Taking: Lessons for Turn-Taking Benchmarking](https://arxiv.org/abs/2612.05869)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-04
+- **一句话贡献**：本文质疑语音对话轮次基准 TurnBench v1 的有效性：作者证明不用任何轮次预测模型，仅凭因果语音活动（VAD）规则即可在该基准上拿到接近满分的分数——在 FPR≤0.15 的约束下，纯规则在开发集留出评估中 eot 召回达 0.979、int 召回达 0.987，而真正的预测模型 VAP 仅分别为 0.838/0.965。论文剖析了 v1 计分的五个漏洞（反应式窗口、重复预测不罚、假阳上限
+- **关键技术点**：TurnBench v1 以"限定误报上限内的召回率"排名轮次结束（eot）与打断（int）检测系统，但其窗口允许在对方开口后最长 3 秒内继续判分，且一个窗口内仅最早预测计分、负面区间内多次预测只算一次误报，等于接受"看到结果再补预测"。开发集 68% 的 eot 正例在说话人停止时对方已发声，反应式规则天然占优。
+- **主要指标**：- v1 计分（FPR≤0.15，留出规则）：eot 召回 0.979 / int 召回 0.987，逼近榜首 0.983/0.991；VAP 单独仅 0.838/0.965 - 规则加 VAP 后召回不变，但 eot 中位延迟从 633ms 降至 375ms，说明 VAP 的增益在时序而非命中 -
+- **代码**：https://github.com/gabriel-skantze/turnbench-shortcuts | **Demo**：暂无
 
 ---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)
@@ -1016,6 +1043,24 @@
 - **一句话贡献**：本文面向NVVSpeech 2026挑战赛Track 1任务——中英双语转录并内联定位16类非语言发声（呼吸、笑、哭、咳嗽等），提出一套保持预训练MoE路由结构不变的副语言感知ASR微调方案。以Qwen3-Omni-30B-A3B为骨干，关闭MoE负载均衡辅助损失并引入先验干预路由PIR，避免微调侵蚀预训练专家分工，同时构建融合7个公开语料、约32万条合成音频与网络伪标签数据的中双语料。在20,5
 - **关键技术点**：副语言感知ASR的瓶颈在非语言事件召回与分类而非转录：Whisper-medium距中文满分的29.95分差距中21.97分来自标签F1项，把CER压到零最多挽回1.63分。此外直接微调MoE语音大模型时，负载均衡辅助损失会把路由推向均匀分布，瓦解预训练阶段形成的专家专门化。
 - **主要指标**：- Track1Score：留出集78.48 vs 基线36.41；官方49.82 vs 33.32 - 标签F1：总体0.903 vs 基线0.632（+0.27）；中文CER 4.43% vs 18.1%，英文WER 8.21% vs 28.0% - 稀有类消融：关负载均衡使F1由0.652升至
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [When Does Fine-Tuning Hurt? Cross-Domain Generalization in Low-Resource Cantonese ASR](https://arxiv.org/abs/2611.41510)
+
+- **方向**：语音大模型（低资源 ASR） | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-01
+- **一句话贡献**：本文用6.3小时脚本化粤语对零样本能力迥异的模型做对照微调，回答"预训练模型已很强时微调是否会伤害跨域泛化"。作者建立域内脚本测试、自发对话（MagicData-Conv）与公开基准（WSYue、AISHELL-1）三级评估，并以繁简对称计分排除书写干扰。结果显示弱先验Whisper-small全面受益（域内CER 40.02%→8.09%）；强先验Qwen3-ASR-1.7B域内CER从9.69
+- **关键技术点**：低资源ASR默认"微调总有增益"，但当预训练模型零样本已能识别目标方言时，在小规模、风格单一（脚本朗读）且书写体系（简体）与测试域不一致的数据上继续训练，可能过拟合训练域而牺牲自发对话与跨域能力。该权衡此前缺乏受控量化证据。
+- **主要指标**：- Qwen3-ASR-1.7B：零样本域内/对话/OOD CER 9.69%/9.09%/5.74%；LoRA lr=1e-4 3.31%/14.12%/7.74%；lr=1e-5 3.16%/11.77%/5.95% - Qwen3-ASR-0.6B：对话CER 11.38%→14.58%（lr
+- **代码**：https://github.com/Vanxun-Hank/cantonese-asr | **Demo**：https://huggingface.co/cantonese-asr-lab/whisper-small-cantonese-w500-adaptive
+
+---
+## [Xing-Audio4.0-ASR Technical Report](https://arxiv.org/abs/2612.01575)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：本文针对通用语音大模型在中文方言、窄带电话信道与上下文可控转写上不及工业 API、且自回归解码延迟高的问题，提出四级递进的生成式语音识别（GSR）范式。系统由语音编码器、MoE adapter、CTC 辅助分支与 Qwen3-4B 主干 LLM 组成，经"预训练—结构化后训练—可验证奖励强化学习"三阶段训练，覆盖 13 个语种/方言大类与 60 种区域口音，并用 Domino 投机解码草稿模型加速
+- **关键技术点**：传统 ASR 是纯转写管线，难以融合上下文偏置、去口癖与结构化输出；现有语音大模型在电话窄带与方言场景落后头部工业 API，且大模型自回归解码时延高，难满足全双工实时交互。
+- **主要指标**：- 通用识别：LibriSpeech WER 2.30%，BABEL 24.54%，HKUST 13.39%，GigaSpeechBench 整体 25.48%，WenetSpeech 方言 11.95% - 方言鲁棒性：方言测试集 WER 10.19% 对 Qwen-Audio-3.1 的 20.
 - **代码**：暂无 | **Demo**：暂无
 
 ---

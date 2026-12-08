@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 47 篇
+共 49 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -162,6 +162,15 @@
 - **关键技术点**：Streaming Sortformer-v2.1 限 4 人、预测 80ms 步进，说话人容量↑→缓存与推理成本↑、空通道易误激活（phantom）、10ms 帧步会爆炸注意力序列——四者互相耦合。
 - **主要指标**：- 离线（30.4s 缓冲）DER：DIHARD III 12.73 vs DiariZen 14.5、Sortformer-v2.1 19.09；CALLHOME 9.10 新 SOTA；NSF1-SC 11.00 vs v2.1 的 30.49 - 0.32s 超低延迟仍全面领先 v2.1 约 
 - **代码**：https://huggingface.co/nvidia/Nemotron-3-Diarization | **Demo**：暂无
+
+---
+## [Listen, Then Resynthesize: Streaming Target Speaker Extraction with Target-Aware Semantic Conditioning](https://arxiv.org/abs/2612.05293)
+
+- **方向**：语音前端（流式目标说话人提取） | **子方向**：Separation | **评分**：8/10 | **日期**：2026-12-04
+- **一句话贡献**：流式生成式目标说话人提取（TSE）难兼顾低延迟与可懂度，且已有方法绑定固定块长。本文提出Thinker-Talker两阶段架构：Thinker由Qwen3-ASR-0.6B初始化，逐块完成目标说话人语音识别并输出目标感知语义特征；Talker由Qwen3-TTS-12Hz-0.6B初始化，在识别文本、语义特征与codec token联合条件下逐帧重合成目标语音。单一模型统一支持80ms至2s六种块
+- **关键技术点**：判别式掩码法感知质量受限，生成式重合成上限更高，但现有流式方案绑定固定块长，且识别误差会沿管线传入生成分支。
+- **主要指标**：- 560ms块：WER 9.1%，dWER 6.5%，DNSMOS OVL 3.327，NISQA 4.130，SpeechBERTScore 0.918，WeSpeaker SIM 0.875 - 对比流式基线StarTSE（560ms）：WER低4.7pp，SpeechBERT高0.071；缩
+- **代码**：https://github.com/AmphionTeam/Listen-Then-Resynthesize | **Demo**：暂无
 
 ---
 ## [Music-Source-Separation-Training (MSST): A Unified Framework for Training and Evaluating Music Demixing Models](https://arxiv.org/abs/2607.23395)
@@ -413,6 +422,15 @@
 - **一句话贡献**：针对无监督声源分离中MixIT缺乏语义约束、易过分割的问题，本文提出latent MixIT：将MixIT目标从波形域扩展到冻结CLAP嵌入空间，仅用混合信号监督即可学到每个分离槽位的源级语义嵌入，推理时无需文本提示。方法以槽位编码器、Transformer潜解码器与TasNet/Locoformer分离器联合优化（SI-SDR加嵌入级l2损失）。在FUSS测试集上，联合训练使Locoformer
 - **关键技术点**：波形域MixIT虽可用混合信号自监督训练分离器，但对"分离出的声音是什么"无语义感知，导致严重过分割；已有语义引导方案多依赖文本提示，且无法直接给出源级嵌入供检索使用。
 - **主要指标**：- 分离SI-SDR（2-4源）：Locoformer联合训练16.0 dB、TasNet 12.9 dB，较纯Audio MixIT分别+0.7/+2.2 dB；单源场景+7.6/+3.1 dB - 过分割比例：Locoformer 0.53→0.34，TasNet 0.69→0.63；等分割比例
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [When Metric Becomes Target: Real-World Target Speaker Extraction with Pseudo-Label Self-Training](https://arxiv.org/abs/2612.03370)
+
+- **方向**：语音前端（目标说话人提取） | **子方向**：Separation | **评分**：7/10 | **日期**：2026-12-03
+- **一句话贡献**：针对真实录音上目标说话人提取缺乏真配对数据、仿真训练泛化差的问题，CyberAgent为REAL-TSE Challenge提出在线与离线两套CARTSE系统。系统保持官方BSRNN基线架构几乎不变，全部投入训练配方：大规模仿真预训练、四个真实会议语料上的三轮迭代伪标签生成与过滤、以及把评测模型嵌入损失的多阶段微调。EVAL集上在线系统OVRL从基线1.67升至3.44、TER从0.805降至0.
+- **关键技术点**：仿真数据训练的TSE模型在真实录音上性能急剧退化：真配对数据难获取，噪声、混响、注册语音与混合信号的设备差异均不匹配。在挑战赛条件下改架构收益有限，真正瓶颈在训练数据来源与优化目标的构造。
+- **主要指标**：- 在线EVAL：OVRL 3.44、TER 0.699、SIM 0.504、VAD-F1 0.848、P808 3.07（TF-Map基线OVRL 1.67、TER 0.805） - 离线EVAL：OVRL 3.36、TER 0.651、SIM 0.544、F1 0.857、P808 3.14（基
 - **代码**：暂无 | **Demo**：暂无
 
 ---

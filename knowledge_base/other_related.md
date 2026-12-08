@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 157 篇
+共 171 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -593,6 +593,51 @@
 - **一句话贡献**：本文针对对抗音频攻击普遍依赖目标模型梯度或查询接口、难以威胁真实黑盒部署系统的痛点，指出大量音频大模型（描述、检索、分类）复用同一批公开CLAP检查点这一共享供应链依赖，并提出完全免查询的攻击框架：仅用4个公开CLAP检查点构造集成，通过clapPGD波形扰动与ConceptAttack概念合成两类攻击，对从未接触过的下游系统实施bypass与trigger。在无任何目标反馈下，对与攻击方零参数共
 - **关键技术点**：现有音频对抗研究默认攻击者可查询或白盒访问目标模型，而实际部署的音频AI无法触达。同时业界普遍直接复用MS-CLAP、LAION-CLAP等公开检查点作为冻结音频编码器，这一"公共权重依赖"攻击面此前从未被系统研究。
 - **主要指标**：- 无目标ASR（ESC-50）：对微调Pengi达86.2%（clapPGD仅49.8%），对冻结AF1达88.0%，对零参数共享AF2达69.2%（clapPGD仅18.3%） - 描述质量（FENSE，AudioCaps）：AF1上0.471对0.280、AF2上0.339对0.205，目标A
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [ProactiveAudioBench: Evaluating Condition-Driven Responses in Audio Streams](https://arxiv.org/abs/2611.41621)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-01
+- **一句话贡献**：本文提出首个面向"条件驱动主动应答"能力的音频大模型评测基准ProactiveAudioBench，针对现有基准停留在离线问答、无法衡量模型能否在连续音频流中按监听规则在正确时机发声的空白。基准将"目标+通知规则+可选参考音频"的用户请求建模为带时间戳的有序回复序列，覆盖检测、跟踪、计数、匹配四类任务与声学/语音/音乐三域共22个子任务、1999条请求。对23个模型配置的评测显示最强模拟流式系统Q
+- **关键技术点**：现有音频评测多为离线"听完再答"，隐含模型已具备应答能力；而主动监听要求模型在连续流中自主决定是否回复、何时回复、回复什么，缺乏同时度量时机、内容与规则遵循的基准，且目标缺席、易混淆干扰项等负例场景覆盖严重不足。
+- **主要指标**：- Joint Event F1：模拟流式最佳Qwen3.5-Omni-Plus为44.41%，次优Gemini-3.1-Pro仅32.83%；原生流式最佳Qwen3.5-Omni-Plus Realtime仅13.76%，GPT Live 1为7.47% - 关键对比：原生流式较模拟流式最佳低30
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [DStyle: Reference-Guided Transfer of Real-World Acoustic Conditions for Robust Speech Processing](https://arxiv.org/abs/2612.01480)
+
+- **方向**：语音前端（鲁棒语音处理 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-02
+- **一句话贡献**：针对真实部署中的领域失配问题——信号级仿真无法复现真实录音的复杂失真，而目标域实录缺少配对干净源与标签——DStyle提出参考引导的声学条件转移增广框架：以流匹配扩散Transformer为骨干，给定干净源语音与一段实录参考，生成保留语言内容与说话人身份、同时复现参考中噪声、混响、通道着色与编解码失真的新语音。仅用200小时Emilia合成三元组训练即可零样本适配新环境，VoiceBank-DEM
+- **关键技术点**：传统鲁棒性训练依赖RIR卷积、加噪等信号仿真，无法复现真实录音中纠缠的通道着色、编解码与非线性伪影；直接用实录监督又因缺少干净配对与任务标签而不可行。核心瓶颈是如何把有标签源语料的监督转移给目标域、同时保留其真实声学风格。
+- **主要指标**：- 保真度（平均FD-VGG/PANNs/PaSST）：VoiceBank-DEMAND上0.92/2.31/95.51 vs基线UNA-GAN 3.60/6.00/477.28；CHiME-4上3.19/9.49/209.71 vs 5.08/15.52/492.53；CHiME-7上1.21/1
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions](https://arxiv.org/abs/2612.04027)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-03
+- **一句话贡献**：语音判别式（System One）音频决策模型普遍依赖固定尺寸的输出头，如Qwen-Audio-Jev的选择头仅支持64个选项，超出训练容量后精度骤降。本文提出Optio统一读出接口：每个选项后内联[OPT]标记，用决策状态与各选项状态做缩放点积再softmax打分，使选择题、是非题、评分三类任务与选项数量完全解耦。在Qwen2-Audio-7B与Qwen3-Omni-30B-A3B上，域内精度追
+- **关键技术点**：现有System One音频模型为每种决策类型设独立固定尺寸线性头（选择64×d、是否1×d、评分10×d），选项数超过头容量时精度断崖式下跌，更换量表或增加类别都必须重训。
+- **主要指标**：- ESC-50 50选项：Optio 90.4%/85.7% vs Jev固定头21.8%/23.9%（Qwen2-Audio/Qwen3-Omni）；219选项仍达80.6%/72.7%，固定头>64即无法作答 - 域内选择题：Optio 81.9% vs Jev 81.1%，ECE 6.1 v
+- **代码**：https://github.com/idiap/optio-audio-jev | **Demo**：暂无
+
+---
+## [Long-Form Joint Speech and Gesture Synthesis from Text with Diffusion Forcing](https://arxiv.org/abs/2612.05689)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-04
+- **一句话贡献**：KTH团队提出Mahjong，首个从文本直接联合生成长段落语音音频与3D手势的框架，解决现有SDG/TTSG方法只能生成短片段、分块续写易漂移且不连续的问题。方案为统一流匹配模型：Ph-DiT预测音素时长，MM-DiT以三段式Diffusion Forcing噪声调度实现稳定的逐块自回归生成，并可用约5秒参考数据克隆音色与手势风格。BEAT2上FGD达0.138（Gelina为2.833、Dual
+- **关键技术点**：SDG与TTSG均以短片段为目标，分块续写易累积漂移、段间跳变；尚无工作实现文本驱动的长时程语音+3D手势联合生成。
+- **主要指标**：- FGD：0.138（conti），对比TTSG基线Gelina 2.833、DualTrack 6.889，及最优SDG SemanticGesticulator 0.473 - 语音：WER 3.07、NISQA 4.637、SpkSim 0.692（真值2.45/4.411/0.720） -
+- **代码**：暂无 | **Demo**：https://yansen0508.github.io/Mahjong-project-page/
+
+---
+## [2D Learned Speech Compression with Content-Adaptive Time-Frequency Modeling](https://arxiv.org/abs/2612.04940)
+
+- **方向**：语音前端（学习编码 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-04
+- **一句话贡献**：现有神经音频编解码器普遍按一维时序潜变量建模，频率只是随表示变化的维度，切换采样率往往要调整帧率、下采样率甚至重训。本文提出CA2D，把复数STFT时频平面当作二维空间场（对数幅度+实部+虚部三通道），复用学习图像压缩工具箱，并引入内容自适应Mamba序列化、全似然可靠熵跳过与比特流合并。单个69M模型原生覆盖16/24/48kHz，约800bps即超越BigCodec（159M，1040bps）
+- **关键技术点**：SoundStream/EnCodec/BigCodec等RVQ方法沿时间轴组织潜变量序列，采样率变化难以原生迁移；ECC类方法在masked-likelihood训练下码率不稳定；CompressAI式多路算术编码流带来显著固定开销，在1kbps级系统中占比可观。
+- **主要指标**：- PESQ（16kHz）：约0.5kbps达2.2、约1kbps达2.6；相对DAC锚点PESQ口径码率降81.37%、ViSQOL-S口径降75.66%；832bps的F0指标已胜过约3.6倍码率的DAC - 48kHz：978bps达ViSQOL-A 4.154、2fmodel 52.91，全
 - **代码**：暂无 | **Demo**：暂无
 
 ---
@@ -1404,6 +1449,87 @@
 - **关键技术点**：：SSL表征跨语言/跨域会退化，已有适配方法（如SpidR-Adapt）需全模型微调且依赖标注，在真实低资源场景不现实。核心问题是如何仅用少量无标注目标域语音、以极小训练代价完成表征适配。
 - **主要指标**：- 英语跨说话人三音素ABX：cAE 5.87% vs 基线6.91%（降1.04点），同说话人4.32% vs 5.35% - 英语同异词整体AP：93.1% vs 基线86.0%；跨说话人SWDP AP提升8.4至21.9点，是主要增益来源 - Xitsonga：cAE WS/AS ABX 2.
 - **代码**：https://github.com/camrynx/correspondence/ | **Demo**：暂无
+
+---
+## [Auto-BiRQ: Automatic Self-Label Selection Bilevel Random Quantization for Speech SSL](https://arxiv.org/abs/2612.00731)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：针对标注语音稀缺、BEST-RQ的随机码本标签固定无法随模型精化的问题，提出双层自监督框架BiRQ：复用编码器前k层作为标签编码器，对掩码位置生成伪标签，将基于增强标签的上级交叉熵与基于随机投影锚定标签的下级损失联合为双层优化。Auto-BiRQ进一步把标签层选择学成softmax加权，并证明ε-最优性。LibriSpeech 960h上137M Conformer达test-clean/test
+- **关键技术点**：HuBERT式迭代重标注能提升表征质量，但需额外的标签编码器与多阶段流水线，显存开销大；BEST-RQ用单次随机码本出标签却永不改进标签。且中间标签层位置依赖人工调参，最优层随深度与语料漂移。
+- **主要指标**：- 137M：BiRQ(300轮) WER 5.9%/17.2%（clean/other），BEST-RQ(100轮)为7.1%/20.5%，绝对降1.2/3.3点 - 155M：BiRQ(k=7) 5.0%/12.6%，BEST-RQ为6.8%/19.6%，test-other绝对降7.0点 - 
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Do Better Syllable Boundaries Improve Pure Spoken Language Models?](https://arxiv.org/abs/2612.01115)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：纯语音LM需先以音节边界切分连续语音再池化量化为离散token，而无监督切分质量（ZeroSyl边界F1仅74%）长期被疑为瓶颈。本文将固定速率、无监督、监督线性相位（Spool，F1达93%）与MFA oracle四类边界纳入统一的WavLM特征+球面K-means码本+OPT-125M管线，系统检验边界质量与下游探针的因果关系。结果颠覆直觉：边界精度并非瓶颈，ZeroSyl的74%边界已逼近o
+- **关键技术点**：纯语音LM的tokenization管线依赖音节切分，但"边界不准究竟损失多少下游性能"缺乏直接证据。若边界是关键，应投入更好检测器；若不是，整条边界检测模块可被固定速率池化替代。
+- **主要指标**：- 边界F1（50ms容差）：ZeroSyl 74%，Spool 93%，MFA 100% - 聚类AMI：三系统分别为60/63/65，码率仅51-53 bit/s - sWUGGY：ZeroSyl 66.6% 优于 Spool 64.8%与MFA 63.9%；固定10Hz达74.2%但码率约翻倍
+- **代码**：https://github.com/nicolvisser/spool | **Demo**：暂无
+
+---
+## [Can a Voice Change Its Medium? A 0.1%-Parameter Bridge Between Frozen Speech Giants](https://arxiv.org/abs/2612.01594)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：语音生成器与解码器通常靠联合训练紧耦合，难以自由组合独立冻结模型的长处。本文探究一个约0.1%参级的可学习界面能否让冻结TTS生成器直接驱动另一冻结神经编解码解码器：一个纯前馈因果时序桥（标准1.48M参数，最小65K）把生成器自由运行的潜轨迹逐帧翻译到目标解码器的潜流形。实验显示Qwen3-TTS接LiquidCodec后英文WER达0.88%（原生为1.06%），且无需训练任一末端即可继承外部
+- **关键技术点**：现有语音系统中生成器与解码器联合训练，更换解码器需重训整栈；此前BridgeCodec类工作只翻译来自录音的确定性潜变量，冻结生成器自回归自由运行、跨异构帧率（6.25–93.75Hz）与编码流形的轨迹能否经极窄接口迁移此前未知。
+- **主要指标**：- Qwen→LiquidCodec（1.48M桥）：EN WER 0.88%，SIM-nat 0.673，ViSQOL 2.29；Qwen→Mimi（1.71M）SIM-nat 0.545 - 全调度流式桥R² 87.5%（MR-STFT SC 0.262）；65K桥保留67.5% R²，CPU延
+- **代码**：https://www.modelscope.cn/models/OrientLuna/OrTTS-Qwen3-LFM-0.6B | **Demo**：暂无
+
+---
+## [Targeted Data Augmentation and Class-Aware Training for Bilingual Nonverbal Vocalization Recognition](https://arxiv.org/abs/2612.03742)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-03
+- **一句话贡献**：针对ISCSLP 2026 NVVSpeech Challenge Track 1的中英双语非语言发声识别任务（16类NVV标签、词内容与标签位置需同时输出），本文以Qwen3-ASR-1.7B为底座，从数据、训练、推理三个层面缓解资源碎片化、类别长尾与语言依赖的错误模式。数据层结合带标签语音生成、音色转换与强制对齐的孤立事件插入；训练层在LoRA微调中采用类感知采样与语言-类别相关标签加权；推理
+- **关键技术点**：传统ASR普遍丢弃携带副语言信息的非语言发声。本任务需联合完成lexical转录、NVV分类与标签定位，而公开语料覆盖极不均衡：笑、咳嗽、叹气常见，打哈欠、嗳气、鼾声、哼鸣稀缺；同一事件类在中英文中错误模式差异显著，单一全局策略无法兼顾各类的精确率-召回率平衡。
+- **主要指标**：- 官方得分：中文66.76（第1）、英文63.56（第2）、双语65.16（第2），超官方基线33.32达31.84分 - 整体micro F1：中文0.636、英文0.619；最佳类中文burp 0.970、snore 0.951，英文throat clearing 0.856；最差为breat
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Personalized and Efficient Speech Intelligence via Near-Sensor Hyperdimensional Computing](https://arxiv.org/abs/2612.03244)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-03
+- **一句话贡献**：针对常开式关键词唤醒（KWS）在端侧的算力、能耗与个性化三重约束，本文提出近传感超维计算（HDC）框架：log-Mel特征经免训练固定随机投影编码为双极超向量，个性化通过无梯度的类别超向量在线更新实现，并以ASIC与ReRAM PIM两种近传感架构映射从Mel特征提取到分类的完整流水线。在FSDD/QKSD/GSC v2上，较轻量HDC基线SoundHD精度至多提升11.4%，推理较CNN-HDC
+- **关键技术点**：云端语音方案存在隐私与时延问题，而端侧NN模型（DS-CNN、BC-ResNet等）个性化依赖反向传播与训练算力，常开低功耗设备无法承受；现有语音HDC方法又面临特征层面的精度-效率权衡——MFCC丢失谱细节，CNN特征提取器引入每输入时延与参数。且以往工作只加速分类器，忽略了声学特征前端本身的计算与能耗开销。
+- **主要指标**：- 精度-时延权衡：较SoundHD绝对精度至多+11.4%，较FFT-CNN-HDC快至多2.5倍、较DS-CNN-S快至多1.9倍，FSDD/QKSD上时延最低 - 个性化：QKSD说话人精度89.7%→95.7%（仅8条标注样本），更新额外开销约8ms（RPi 4B） - 端到端时延与加速（A
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Guided Speaker Embedding Based Multiparty VAP](https://arxiv.org/abs/2612.03513)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-03
+- **一句话贡献**：多方轮流说话预测中，MuVAP仅以人脸嵌入作说话人身份线索，脸部被遮挡或移出画面后性能骤降。本文提出gMuVAP：在单声道混合音频上以语音活动标签为条件提取"引导式说话人嵌入"作为音频侧身份档案，与人脸嵌入拼接融合；训练引入identifier dropout模拟两类身份缺失，推理时用自带VAD头自引导迭代更新档案，无需外部日志系统。在AMI上，人脸全部移除时其当前说话人判别准确率52.0%（Mu
+- **关键技术点**：MuVAP以人脸嵌入为唯一身份线索，遮挡、转头或出框即致信号断裂；外接日志/识别模块又引入计算开销与流式误差，需内生可流式的鲁棒方案。
+- **主要指标**：- Drop 1.0（人脸全移除）：当前说话人判别准确率52.0% vs MuVAP 26.3%（+25.7pp），hold准确率51.9% vs 26.1%，F1 73.0% vs 71.7% - 自然遮挡Seen子集（76事件）：loop F1 70.0% vs 66.4%，判别准确率85.5%
+- **代码**：https://github.com/OU-sigma-dis/gmuvap | **Demo**：暂无
+
+---
+## [Paxa PoopeyASR: A Syllable-Rate Speech Recognizer for Thai and English](https://arxiv.org/abs/2612.05198)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-04
+- **一句话贡献**：泰语ASR目前被0.6B–1.7B多语言大模型主导，它们在公开泰语榜上精度不及百兆级FastConformer，且CPU推理慢一至两个数量级。本文提出50.5M参数的音节级识别器PoopeyASR：帧编码器以50Hz运行，大容量音节编码器只在约4.4Hz的音节率上计算，经无词表CTC解码输出泰文与拉丁文本。借助对Qwen3-ASR-1.7B的表示蒸馏、三阶段训练与GRPO强化，其泰语加权CER达1
+- **关键技术点**：大模型微调路线在泰语上精度与效率双输；50Hz帧率计算对信息密度有限的语音音节冗余，论文追求最小计算量与向大教师学习两条路径。
+- **主要指标**：- 泰语加权CER：13.33，优于337M OpenSpeech（13.48）、114M FastConformer（16.61）与1.7B Qwen-ASR微调（19.32），比最强LLM基线少34倍参数领先6.0点 - 效率：2.0 GFLOP/s，8线程CPU 161倍实时（22.3秒/小时
+- **代码**：https://huggingface.co/paxalabs/paxa-poopeyasr-50m | **Demo**：暂无
+
+---
+## [Reveal Time Distribution Distillation: Accelerating Masked Diffusion Text to Speech](https://arxiv.org/abs/2612.05282)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-04
+- **一句话贡献**：掩码离散扩散TTS少步推理存在不可逆承诺问题：每次call按置信度排序永久commit一批cell且不回头，砍步数使每组承诺更多、决策更早，质量崩塌（OmniVoice由32步WER 1.526%恶化到4步7.733%）。本文提出RTD：从教师32步轨迹提取每个cell的异步reveal时间与commit前软后验作为蒸馏目标，训练仅0.054%可训参数的LoRA学生。结果8步WER降至1.604%
+- **关键技术点**：连续流匹配TTS加速靠剪solver步数即可，而掩码离散解码器还必须决定"哪些类别预测已成熟可定稿"。commit数量由固定schedule aN(k)（shift参数δ=0.1）决定，减少N会放大每组承诺规模并提前不可逆决策，这是少步退化的根源，单纯减步无法解决。
+- **主要指标**：- LibriSpeech-PC WER：RTD-8为1.604%（OmniVoice-8为2.332%，改善0.73pp，逼近32步教师1.526%）；RTD-4为2.318%（OmniVoice-4为7.733%，改善5.42pp） - Seed-TTS-en：RTD-8 WER 1.421%，
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [When the Output Goes Silent: Diagnosing Temporal Readout Mismatch in Streaming Sortformer](https://arxiv.org/abs/2612.05889)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-04
+- **一句话贡献**：针对流式端到端说话人日志中"全槽抑制"失效模式——单人语音时四个说话人槽全部被判为不活跃、占基线漏检时间48.2%——本文对Streaming Sortformer读出机制作机理诊断，发现pre-head表征仍保留可区分"被抑制语音"与"真静音"的证据，可经有序时序上下文读出。据此提出HTR（隐证据Top-Slot恢复）：一个挂在冻结骨干上的轻量因果读出器，无需重训练。在0.32s/1.04s/1
+- **关键技术点**：Streaming Sortformer的speaker head将每帧隐状态独立映射为四槽活跃分数，单人语音下会出现全零输出；漏检究竟源于表征丢失语音信息还是读出层未利用已保留信息并不清楚，现有补救手段（调阈值、重训练）未触及根因。
+- **主要指标**：- 池化DER（0.32s/1.04s/10s）：23.41→19.33、23.50→18.86、21.91→17.28，降4.08–4.64点 - 关键对比：Global-Threshold重调落后HTR 2.89–3.36点，Temporal-Logits落后2.39–2.61点；抑制帧漏检削减
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [The Corrupted Yardstick: Clean References Can Mislead Head Attribution under Audio-Pipeline Corruption](https://arxiv.org/abs/2612.07640)

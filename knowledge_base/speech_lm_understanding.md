@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 321 篇
+共 329 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1314,6 +1314,42 @@
 - **关键技术点**：以往基准为二分类标签，假音频常由TTS生成并连带改变时序与唇动；每条片段的多模态真假组合、身份核验任务均付阙如，总体精度无法归因到具体模态线索。
 - **主要指标**：- T1：最佳MLLM Gemini 3.1 Pro仅35.6%（随机25%）；视频伪造检出43.6%对声音伪造7.5% - 训练检测器：PE-AV T1 98.4%、DFD-HR T2 99.9%，较零样本最佳高约63个百分点 - 留出泛化：FaceFusion不参与训练时最佳检测器降至78.3%
 - **代码**：https://github.com/VectorInstitute/mozaic | **Demo**：https://vectorinstitute.github.io/mozaic/
+
+---
+## [What Words Cannot Carry: Paralinguistic Listening Notes for On-Policy Speech Language Model Distillation](https://arxiv.org/abs/2612.01296)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-02
+- **一句话贡献**：针对语音大模型在线蒸馏中纯文本教师抹除副语言信息的问题——同转写不同演绎下教师给出同一目标分布，论文证明这会系统性惩罚学生回复与音频的条件互信息 I(Y;A|T)。作者提出 SN-OPD：先让 SLM 学会生成描述声音演绎的"倾听笔记"，再让师生共享该笔记做反向KL蒸馏。EchoMind-Human Level-2 上 7B 由 65.87% 升至 69.70%（p=0.0014）；金笔记对照显示
+- **关键技术点**：X-OPD、CORD 等在线蒸馏以文本教师给学生反馈，但教师看不到哭泣、耳语等演绎差异，论文从 reverse-KL 期望损失分解出 I(Y;A|T) 惩罚项，说明无声学信息访问的教师会主动侵蚀学生已有的副语言能力。
+- **主要指标**：- Level-2 准确率：7B 65.87%→69.70%、30B→74.13%，回复更新数仅为 X3-OPD（67.13%/71.93%）的一半。 - 金笔记对照：纯文本教师 75.30%→67.77%，共享笔记→78.10%。 - MMSU 零样本：7B 59.52%→62.45%，情感推理单
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Query-Oriented and Reasoning-Aware Perception for Versatile Speech Understanding](https://arxiv.org/abs/2612.01740)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-02
+- **一句话贡献**：针对现有语音大模型中感知与推理隐式纠缠、以及显式感知模块生成与查询无关的通用描述而丢失任务证据的问题，本文提出PERE框架：可训练的Perceiver（由Qwen2.5-Omni-7B初始化）针对当前查询从六维感知体系中选取相关方面并生成推理感知的结构化描述，再由冻结的现成LLM作为Reasoner完成下游推理。Perceiver经双目标SFT与所提QRPO强化学习两阶段训练，以Reasoner答
+- **关键技术点**：多数SLM端到端生成答案，无法检视模型究竟捕捉了哪些声学证据；少数引入独立caption模块的工作生成的描述与查询无关，常漏掉推理所需信息。核心洞察是"应感知什么由推理所需信息决定"，此前语音领域无人桥接该缺口。
+- **主要指标**：- MMAU Test-mini准确率74.47%，较Qwen2.5-Omni-7B基线(70.57%)提升3.9个百分点；MMAR 64.93%超最强基线EvA(63.01)；MMSU平均63.16%。 - Perceiver-blind设定（Perceiver不可见选项）下MMAU 65.47%
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models](https://arxiv.org/abs/2612.05670)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-04
+- **一句话贡献**：Spoken LM 在语音对话中常"听得懂却说不恰当"。本文把该失败拆解为感知、决策、实现三个环节，诊断出副语言信息在隐层可线性解码（第24层 macro AUC 0.798–0.991），但在语音生成末层坍缩、提示引导也无法修复，即瓶颈在"实现"。据此提出 Warning-Elicited DPO：用行为警示提示激化模型自身更优回复作为偏好对训练 Step-Audio2-mini，单轮推理即在 
+- **关键技术点**：现有 SLM 具备副语言感知能力，但生成响应时内容与语气均欠适配；此前工作未定位失败发生在哪个功能环节，也未区分"决策"与"实现"各自的缺陷，导致提示与训练手段收效有限。
+- **主要指标**：- SpeechParaling-Bench 总胜率：WE-DPO(Mixed) 58.1%，对比 Base 37.0%、最强 +Warn+Plan 提示 52.1%（+6.0） - EchoMind 总胜率：53.6% vs Base 33.2%；WE-SFT 41.4%、WE-OPSD 40.5
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs](https://arxiv.org/abs/2612.06192)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-04
+- **一句话贡献**：语音大模型的自回归解码逐 token 生成，推理延迟高；已有 MTP 方案（TiDAR、YLKF）需把训练序列扩为 2×/N+1×，训练开销大且推理依赖草稿-验证两阶段。本文提出 MSMTP：训练时把连续 N 个语音 token 原位替换为 mask token，序列长度保持 1×；推理时丢弃辅助头，仅用原生输出头对末尾追加的 K 个 mask 探针并行预测并直接提交至多 K+1 个 token，
+- **关键技术点**：语音 codec token 序列长，AR 解码是 SLM 交互延迟主瓶颈；现有扩散式或扩展式 MTP 要么改写序列结构、抬高训练成本，要么仍需额外验证前向，收益被抵消。
+- **主要指标**：- 训练效率：VocalNet-8B 4 轮 116.04 GPU 小时，较 TiDAR 省 28%、较 YLKF 省 75%，且 WER 最低（2.816% vs 3.012%/3.285%） - 端到端加速：K=2 时 CosyVoice 2 英文 1.71×、中文 1.77×，CosyVoic
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Right for the Wrong Reasons: Trivial Shortcuts in Audio Deepfake Datasets](https://arxiv.org/abs/2612.07089)
@@ -2871,6 +2907,42 @@
 - **关键技术点**：统一音频模型的自我改进长期依赖外部语料或教师模型，且针对单一能力微调常引发其他能力回退，已有自提升工作也极少同时覆盖生成侧。
 - **主要指标**：- 理解Overall：UNISON 66.73→69.08（+2.35），Audex-2B 59.37→63.40（+4.03） - 评判：UNISON Audio-REL PCC 0.575/SRCC 0.550，Audex-2B Speech-OVL SRCC 0.566 - TTA：CLAP
 - **代码**：https://github.com/YuXiangLin1234/Crossfeed | **Demo**：暂无
+
+---
+## [Where You Put It Matters: Characterizing Positional Sensitivity in Large Audio Language Models](https://arxiv.org/abs/2611.41267)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-01
+- **一句话贡献**：多音频推理要求把多条录音序列化输入，目标录音所在位置随之改变，但位置是否会系统性左右大型音频语言模型的判断此前缺乏隔离度量。本文基于MUGEN基准10个任务、500道题，用随录音移动的中性标识符加拉丁方排列，对5个闭源模型做反事实评测。结果显示所有模型均有显著位置效应，最优与最差位置准确率差距达5.8-13.8个百分点；pitch任务上Gemini 3.8首槽准确率仅44.0%，而P2-P5均值8
+- **关键技术点**：文本LLM的选项顺序敏感（Pezeshkpour 2024）与"lost in the middle"（Liu 2024）已被研究，音频领域Lin et al. 2025只考察文字选项重排；录音本身序列化输入造成的位置效应未被隔离，单一排列下的基准分数可能混淆能力与位置运气。
+- **主要指标**：- 总体准确率64.0%-70.7%（Qwen3.5 Omni Plus最高70.7%），位置差距PG：Doubao 13.8pp、Gemini 3.5 Flash 11.2pp、Gemini 3.1 Pro 5.8pp，p≤0.003 - 排列一致性PC 0.647-0.779；同一提示重复调用不
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Do Fillers Reveal Generator Fingerprints? Shared Traces, Condition Shift and Transfer in Speech Deepfake Attribution](https://arxiv.org/abs/2612.01053)
+
+- **方向**：语音大模型（合成语音检测 | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：语气词（uh/um）几乎不含词汇内容，能否比内容词更纯净地读出语音生成器的指纹？本文在三类生成器臂（声码器复制合成、开源零样本TTS、ElevenLabs商用克隆TTS）上构造语气词、时长匹配内容词、句子与句内裁剪等五种条件，做检测与K路归因，说话人严格划分训练测试。结果显示语气词在自身条件下归因达91-96%，与内容词相当甚至更高；但作为句子检测器的训练材料时全面掉点超5分。作者用条件级特征分布
+- **关键技术点**：溯源研究关注"哪个系统生成了这段合成语音"。若指纹与内容无关，则任意材料都应可读。以往工作或变说话人、或变提示词，从未固定生成器、只改变"说什么"，并同时度量片段的"自身可分性"与"跨条件迁移力"；短片段实验还常被边界伪影与时长混淆污染。
+- **主要指标**：- 条件内归因：SSL特征语气词91-96%（Arm1/2）、94-96%（Arm3），句子99-99.9%；商用臂语气词反超内容词4-14分，TRILLsson偏好语气词10-13分 - 迁移到句子的归因缺口（匹配集）：Arm1为-3.4至-11.6分；Arm2达-12.9至-27.3分；Arm3
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Depth-Wise Reasoning Trajectory Alignment for Extending Large Language Models to Speech](https://arxiv.org/abs/2612.01443)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：本文将LLM扩展为语音大模型（SLM）时仅靠最终输出交叉熵训练、导致骨干文本能力退化且"预测正确但推理过程错误"的问题作为切入点，提出把隐状态随层深的演化定义为深度推理轨迹：由冻结LLM基于等价文本描述生成文本条件参考轨迹，再让语音条件SLM逐层逐token向其对齐，并与交叉熵联合做LoRA微调。在Llama-1B/3B、Qwen-3B三个骨干和四类语音理解任务上一致提升：Llama-1B的ASR
+- **关键技术点**：现有SLM对齐只监督最后一层输出，模型可能走捷径答对而推理路径错误；时间维思维链在训练中无现成推理链可监督，而LLM与SLM逐层隐状态天然存在，提供了迁移内部推理的可行载体。
+- **主要指标**：- ASR WER：3.85降至3.30（Llama-1B，较CE-only基线降0.55） - SER准确率：67.1→70.3；SQA：30.5→33.0；SQQA-LQ：14.3→20.7；SQQA-WQ：20.7→26.0 - 文本能力保持：较骨干退化由SQA -11.0、SQQA-LQ -
+- **代码**：论文称匿名评审后开源，目前暂无 | **Demo**：暂无
+
+---
+## [Speaker Separation via Audio Language Modeling](https://arxiv.org/abs/2612.01470)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-02
+- **一句话贡献**：ETH Zürich 提出 LlaSep，将多说话人分离重构为自回归离散 token 生成：以 LLaSA-1B 为骨干，条件输入 XCodec2 混合音频 token 与冻结 Whisper 语义特征，单次解码顺序生成最多 4 路说话人 token 流，摆脱连续谱掩码与任务专用架构。模型在自建 MLSEE-Conversation（7 语种、15k 小时合成对话）上监督微调，LibriCSS 平
+- **关键技术点**：传统分离依赖连续时频表示、掩码估计、PIT 目标与聚类后处理，架构任务专用且说话人数固定；重叠语音是下游 ASR 主要失效来源。TokenSplit 从零训练专用模型，TSELM 需注册且只能抽取单一说话人，因果 LM 盲分离仍是空白。
+- **主要指标**：- LibriCSS 平均 DER：23.43%，优于 PixIT 32.65%（-9.2 个百分点）、SepFormer 117.99%、SepReformer 87.81% - LibriCSS DNSMOS-OVRL：3.13 vs 最优基线 2.65（+0.48）；ScoreQ-Ref 0.
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Rethinking Text-First Pretraining for Audio Language Models](https://arxiv.org/abs/2612.06721)
