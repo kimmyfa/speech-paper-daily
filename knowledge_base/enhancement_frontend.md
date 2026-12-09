@@ -1,6 +1,6 @@
 # ENHANCEMENT FRONTEND（按评分降序）
 
-共 57 篇
+共 58 篇
 
 ## [faster-enhancer.c: A Dependency-Free int8 Runtime for Streaming Speech Enhancement on Commodity CPUs](https://arxiv.org/abs/2607.25350)
 
@@ -513,5 +513,14 @@
 - **关键技术点**：端到端多通道增强网络多在固定阵列上训练，几何扰动后性能崩塌（SpatialNet大扰动下ΔSI-SDR由22.9 dB跌至9.6 dB）；波束域输入鲁棒但损失低频空间细节，何种输入更利于跨阵列泛化缺乏系统研究。
 - **主要指标**：- FT-JNF随机阵列训练在未见随机阵列测试：B-Dep/B-Ind融合ΔSI-SDR 13.8/13.7 dB，超麦克风基线12.4与波束基线10.5 dB；WER 9.4%对基线15.7/16.0%。 - 参考阵列训练直接泛化时波束输入优势显著：test-random下BF基线8.0 dB对M
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [SWORD: Word-Level Fusion of Enhancement Variants for Noise-Robust Semantic Speech Transmission](https://arxiv.org/abs/2612.11801)
+
+- **方向**：语音前端 | **子方向**：Enhancement | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：语义传输只发转录文本与说话人嵌入以省带宽，但麦克风噪声会让识别器听错，接收端TTS把错词流畅复述且无从察觉。本文提出SWORD：发送端对同一录音生成5个增强变体（原始、MTL-Mimic、TF-GridNet三种观察相加混合），同一Whisper逐一解码后对齐成混淆网络，LambdaMART词级选择器依投票份额、整句置信度、强制对齐声学分等32维特征在分歧槽位选词。在LibriSpeech 109
+- **关键技术点**：语义发送端以转录为唯一载荷，识别器噪声下听错即是成品错误；在识别器前级联增强器常因处理伪影反使WER升高；现有方法要么每条录音只选一路信号（Conf-OA），要么对5份转录多数投票（ROVER），无法利用"某词只被少数变体说对"的词级互补性。
+- **主要指标**：- 全条件WER（Whisper-base）：SWORD 12.41%/12.79%/23.73%（域内A/B、说话人无关），较beam search低1.8–4.0点，较Conf-OA低2.9–6.2点 - 恶劣噪声（0–5dB）：较beam search低3.2–12.0点，较Conf-OA低4
+- **代码**：暂无（论文承诺录用后开源） | **Demo**：暂无
 
 ---

@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 118 篇
+共 123 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -533,6 +533,33 @@
 - **代码**：https://github.com/gabriel-skantze/turnbench-shortcuts | **Demo**：暂无
 
 ---
+## [Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition](https://arxiv.org/abs/2612.10157)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-08
+- **一句话贡献**：ATC陆空通话经VHF信道噪声后转写内容可能悄然改变，而WER等聚合指标无法给出单条消息的风险判断。本文将STT模型视为黑盒，对每条消息独立注入1000次匹配VHF语带宽的带限高斯噪声，用精确二项分布的Clopper-Pearson上界生成置信度1-10⁻⁶的逐消息违规概率证书，对四个模型、两个数据集共产出452,544张证书，并设计全文、呼号、语义三类等价规格。实验显示微调的Whisper-AT
+- **关键技术点**：呼号或指令错听是空管严重事故源（EUROCONTROL统计2018-2022年呼号混淆报告超4000起），而聚合WER掩盖了尾部危险样本；形式化验证对四类神经解码器均空洞无效，运营方缺乏免参考、逐消息的可信风险界。
+- **主要指标**：- ATCOSIM全文规格20dB认证率：Whisper-ATC 0.733 vs Whisper 0.050、QuartzNet 0.007、DeepSpeech2 0.000；对应WER 0.200/0.452/0.573/0.867 - 呼号规格40dB认证率：Whisper-ATC 0.96
+- **代码**：https://zenodo.org/doi/10.5281/zenodo.24513539 | **Demo**：暂无
+
+---
+## [fihrIA-ASR: State-of-the-Art Speech Recognition and Semantic Evaluation for Moroccan Darija](https://arxiv.org/abs/2612.11785)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-09
+- **一句话贡献**：针对摩洛哥Darija（逾3500万使用者、阿法英混用、无标准正字法）的建模与评测困境：通用分词器切碎方言词致解码低效，WER把正字法变体与识别错误混为一谈。本文协同设计两端：在1.51M清洗片段（约10000小时）上微调fihrIA-ASR（0.6B/1.7B），配套89K方言分词器使子词fertility降42%、推理提速1.65倍；提出母语者验证的span级LLM-SER指标，与人工判断ρ=
+- **关键技术点**：高资源标准语言的ASR已趋成熟，无标准正字法的混用方言却很脆弱：Qwen3-ASR基础152K词表把Darija词平均切碎为2.29个子词，解码延迟随输出token数线性膨胀；WER/CER又把附缀拆分、借词跨脚本转写、数字展开等合法变体与真实误识同等惩罚，评测失真。
+- **主要指标**：- 四评审均值SER（held-out）：1.7B 6.09%、0.6B 7.11%、Voxtral 4B 8.35%、MoulSot 11.15%；闭源Gemini 3.8 Flash居首4.95% - DarijaCS CER：1.7B在Prism/Probe上6.24%/8.71%，优于Vox
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Multimodal Keyword Spotting: The UZH-CL Submission to the MISP 2026 Challenge](https://arxiv.org/abs/2612.12641)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-09
+- **一句话贡献**：本文面向MISP 2026挑战赛的开放式词表三模态（文本/音频/视觉）query-by-example关键词 spotting，解决官方基线Whisper-Tiny前端在强噪与未知关键词条件下表征能力不足的问题。系统以冻结的Qwen3-Omni-30B作为统一前端，引入门控WavLM双流融合补足时间分辨率，配合TVA匹配器与四阶段噪声课程训练。盲测集上最佳单模型inset AUC 0.8994（E
+- **关键技术点**：官方基线（XEQ-Matcher+Whisper-Tiny）在低信噪比与开放词表下泛化差，labeled split上unseen EER高达21.49%；核心挑战是如何在4×RTX 3090的有限算力下，把大规模多模态基础模型有效适配到唇动+音频+文本的关键词验证任务。
+- **主要指标**：- 盲测最佳Stage D：inset AUC 0.8994/EER 19.49%，outset AUC 0.9365/EER 15.10%，挑战赛第一 - labeled eval_unseen：AUC 0.9978/EER 2.22%（基线0.8544） - 消融：WavLM融合较Stage A
+- **代码**：https://github.com/NeoCitran-oss/UZH-CL-MISP-QEKS | **Demo**：暂无
+
+---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)
 
 - **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-09-01
@@ -1062,5 +1089,23 @@
 - **关键技术点**：传统 ASR 是纯转写管线，难以融合上下文偏置、去口癖与结构化输出；现有语音大模型在电话窄带与方言场景落后头部工业 API，且大模型自回归解码时延高，难满足全双工实时交互。
 - **主要指标**：- 通用识别：LibriSpeech WER 2.30%，BABEL 24.54%，HKUST 13.39%，GigaSpeechBench 整体 25.48%，WenetSpeech 方言 11.95% - 方言鲁棒性：方言测试集 WER 10.19% 对 Qwen-Audio-3.1 的 20.
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Continual Multilingual Automatic Speech Recognition Expansion via Identity-Guided Acoustic Modulation](https://arxiv.org/abs/2612.10498)
+
+- **方向**：语音大模型（多语ASR持续学习） | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-08
+- **一句话贡献**：本文研究将预训练多语ASR模型按序扩展到新语言时如何不遗忘旧语言，指出两个被忽视的症结：语言无关推理下解码器把新语言误判给声学相似的已见语言，以及增量数据引起声学漂移导致编码器-解码器失配。提出的IGA框架将语言识别与解码解耦：双尺度注意力路由做LID，相似度防御加权抑制易混语言，语言特定声学残差调制在LoRA解码前校正表征。在CL-MASR基准上，Whisper-small与large-v2的平
+- **关键技术点**：多语ASR持续增量既要新语言可学又要旧语言不遗忘。现有方法（ER、A-GEM、LoRA等）在参数或数据层面操作，未显式建模语言身份信号；在语言无关推理下，解码器LID偏向相似已见语言，增量训练进一步造成冻结编码器与解码器表征错位。
+- **主要指标**：- AWER：IGA在Whisper-small/large-v2平均46.92%/37.22%，Two-Stage LoRA为51.38%/39.79%（差4.46/2.57）；FT崩溃（100.90%/99.69%），ER为63.34%/53.58%。 - AACC：DSA路由平均93.76%（
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [cbias: A Unified Toolkit for Benchmarking Contextual Biasing in ASR](https://arxiv.org/abs/2612.12661)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：现有上下文偏置（CB）研究因基座、数据、指标不一致难以公平比较。本文提出开源统一评测工具包 cbias，以统一 API 封装浅融合、深度偏置、提示、后校正四大类七种 CB 方法，在冻结的 Whisper-large-v3 与 Parakeet-CTC-0.6B 上于 LibriSpeech 与真实电话会议的 Contextual Earnings-22 上交叉基准测试。结果：LM 浅融合是唯一全设
+- **关键技术点**：各 CB 方法基座/数据/指标（keyword F-score 与 B-WER 混用）不一，限于朗读域，"最优方法"结论不可比不可复现，自发语音迁移未知。
+- **主要指标**：- LibriSpeech clean（N=1000）：Whisper B-WER 8.02→3.61（Dynamic vocabulary）/3.86（Rank）；Parakeet 8.82→1.92；other 上 Rank 8.17 最优 - Earnings-22：CTC-WS 将 Para
+- **代码**：暂无（承诺 Apache-2.0） | **Demo**：暂无
 
 ---

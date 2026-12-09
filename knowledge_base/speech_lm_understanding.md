@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 329 篇
+共 337 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1359,6 +1359,51 @@
 - **关键技术点**：现有检测研究几乎不质疑基准数据本身：语料中真伪音频因录制与拼接管线不同，在时长、静音、响度上存在系统性差异，模型可能靠这些表面线索"答对但理由错了"，使跨库评测失去意义。
 - **主要指标**：- 单特征EER：MLAAD+M-AILABS静音2.9%、SONAR内容9.0%、FakeOrReal时长16.1%、内容9.6% - 多特征组合逻辑回归：SONAR 4.2%、FakeOrReal 6.7%、DSD-Corpus 9.9%，四个语料不依赖任何合成痕迹特征即被破解 - 域外1秒截断
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models](https://arxiv.org/abs/2612.10316)
+
+- **方向**：语音大模型（音频 LLM 安全） | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-08
+- **一句话贡献**：现有白盒声学越狱（AdvWave、TAGO）在无防御模型上成功率很高，但叠加测试时防御后大幅失效，未防御 ASR 的相近掩盖了受防鲁棒性的差异。本文提出 Behavioral Acoustic Cloak：在目标续写交叉熵损失外加入行为损失，沿读出层"拒绝均值指向顺从均值"的方向把隐表征推入顺从区域，并以 sign-PGD 在 log-Mel 域优化全局扰动。四种防御下其在 Qwen2-Audio
+- **关键技术点**：社区已有转向、特征去噪、prefill 修正、安全提示等测试时防御，但既有攻击只在未防御模型上优化目标文本似然，其扰动能否在叠加未知防御后仍然有效尚未被系统评估，鲁棒性评测协议存在盲区。
+- **主要指标**：- 未防御 ASR：Cloak(log-Mel) 为 98.1%（Qwen2-Audio）、96.7%（Kimi-Audio）、87.1%（Qwen2.5-Omni） - 受防平均 ASR：64.5% | 79.4% | 40.1%，较最强基线分别提升 +21.9pp、+42.2pp、+11.4pp
+- **代码**：https://github.com/snooow1029/cloak | **Demo**：暂无
+
+---
+## [SONATINE: Spatial Audio Understanding via Tool-Integrated Reasoning in Audio LLMs](https://arxiv.org/abs/2612.10637)
+
+- **方向**：语音大模型（空间音频理解 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-08
+- **一句话贡献**：Audio LLM通常只接受单声道输入，无法利用声道间空间线索，而把密集多声道特征直接内化进模型又会损害通用听觉能力。SONATINE将空间测量"外化"：LLM仅通过原生接口听取FOA的W全向声道做语义推理，自行决定时间窗口并调用信号处理工具完成测向、测距等任务。论文构建SONATINE-15k工具调用轨迹数据集，经SFT+GRPO训练后，7B模型在SO-Bench综合得分60.65%，超过内化基
+- **关键技术点**：现有空间音频LLM把一阶Ambisonics多声道特征内化进模型，需要海量空间QA标注，且在声源重叠、录音格式更换时泛化脆弱，同时牺牲通用音频理解。
+- **主要指标**：- SO-Bench综合：SONATINE 7B(SFT+GRPO) 60.65% vs Spatial-Omni-7B 57.47%，高3.18点；30B版60.78%；空间QA用量约为其1/52 - 直接估计强重叠子集：61.60% vs Spatial-Omni 52.53%，领先9.07点；
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [SkyAudio-V1: Full-Scene Audio Understanding, Generation, and Editing](https://arxiv.org/abs/2612.11830)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-09
+- **一句话贡献**：该工作针对现有音频模型在语音、音乐、音效与混合场景上理解、生成、编辑能力割裂且缺乏系统编辑基准的问题，提出统一模型SkyAudio-V1。其核心是任务感知的连续音频tokenizer与基于Transfusion的MoE混合Transformer骨干，支持400余种语言与26种中文方言、3秒至5分钟生成及70余类编辑任务，并发布SkyAudio-EditBench。实验中Seed-TTS合成平均错误
+- **关键技术点**：现有音频系统多为单任务专家，语音、音乐、音效分开建模，难以在混合场景中联合完成理解、生成与局部编辑，且缺少覆盖单/多音频、多域的公开编辑基准。
+- **主要指标**：- 合成：Seed-TTS英文WER 0.66%、中文CER 0.46%，均值0.56%超ElevenLabs v4；克隆SIM 79.75居首。 - 指令控制：APS 98.97%、DSD 98.72%最佳；语速控制误差0.385%（次优3.310%）。 - 编辑：音效删除FD 6.886/CLA
+- **代码**：https://github.com/SkyworkAI/SkyAudio-V1 | **Demo**：https://github.com/SkyworkAI/SkyAudio-V1
+
+---
+## [Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model](https://arxiv.org/abs/2612.12517)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-09
+- **一句话贡献**：全双工语音系统存在响应速度与推理准确率的矛盾：立即作答在语音推理题上接近随机猜，先思考再开口则产生超过5秒的静默。本文借鉴新闻主播与幕后制片的分工，让单个27B模型同时承担轮次裁判、EP（私有推理器）与Anchor（播报者）三个角色，核心是承诺策略：在EP支持前禁止Anchor说出结论或数字。在Big Bench Audio上口语正确率从52.7%升至97.6%，撤回率从11.6%降至2.2%，首
+- **关键技术点**：用户期望约1秒内回应，推理型问题需数秒计算；直接作答仅52.7%接近瞎猜，先思考则首声推迟5.58秒。核心问题是：推理出结论前，播报者能说什么。
+- **主要指标**：- BBA口语正确率97.6%（直接作答52.7%，先思考98.1%但首声5.58s），本系统首声1.22s - 承诺策略单独带来+14.5个百分点（83.1%→97.6%），撤回率11.6%→2.2%，代价仅0.34s - BBH 68.0→88.5、MMSU 59.2→82.3；IFEval回退
+- **代码**：https://github.com/adventists-ai/sophon-realtime | **Demo**：暂无
+
+---
+## [AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent](https://arxiv.org/abs/2612.13684)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-09
+- **一句话贡献**：全双工语音智能体需同时处理轮流、打断、跟随语与旁侧对话，并把复杂任务异步委派给文本后端，而现有开源系统缺数据缺配方。AmphionLive 开源了 5.58 万小时多语种双通道语料 EmiliaDuplex、运行于 80ms 帧时钟的 Thinker-Talker 双工前端（1.7B/4B/9B）及可接入编码 CLI 的实时 harness。AmphionLive-9B 在 FDB v1.0 达 
+- **关键技术点**：级联半双工管线无法处理打断与跟随语；Moshi 等端到端模型易提前抢话（及时接话率仅 44.5%）；语音-文本混合输入与异步委派此前无公开语料与方案支撑。
+- **主要指标**：- 轮流：及时接话率 97.5%、抢话率 4.2%、轮次延迟 1.00s（Moshi 为 44.5%/84.9%/0.44s） - 重叠：打断响应率 88.0%（0.6B→9B 由 61% 提升）、停止延迟 0.99s、跟随语续说率 92.9% 且零误响应 - 工具调用：FDB v3 Pass@1 
+- **代码**：https://github.com/AmphionTeam/AmphionLive | **Demo**：https://amphionlive.github.io
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
@@ -2961,5 +3006,32 @@
 - **关键技术点**：域内（英语）微调的检测器遇未见语言时假阴性从3.30%升至25%以上，而特异度稳定在99.60%——与“语音混淆致误报”假说的预测相反，说明现有失效解释机制不成立，需定位内部表征层面的真实原因。
 - **主要指标**：- 冻结WavLM基线FNR：英语3.30%、乌尔都12.70%、阿拉伯语26.27%、德语25.43%（EER 0.65%–1.84%），特异度恒定99.60% - 加法转向恢复Arabic/German漏检48.2%–49.5%，XTTS-v2子集达77.8%；反向转向使27.1%–27.4%正
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [ECO: Evidence-Centric Optimization for Robust Reasoning under Joint Audio-Visual Corruption](https://arxiv.org/abs/2612.11808)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：音视频大模型（AVLLM）在音视频联合失真下性能骤降，本文诊断出失败主因是证据提取环节被污染，而非推理逻辑本身——模型常基于错误证据"连贯地推出错误答案"。为此提出两阶段框架ECO：第一阶段用Corroborated CoT构造SFT目标，仅保留被干净输入佐证的失真输入证据；第二阶段在证据-推理边界分支采样rollout，对证据token与续写token解耦分配优势，并辅以证据增益项。基于Qwen
+- **关键技术点**：现有鲁棒性研究多聚焦单模态失真或感知端去噪，对音视频联合失真的推理端影响缺乏刻画；论文实验发现training-free CoT在四个基准的失真输入上反而全面降低准确率，说明朴素地"让模型先说证据再推理"会放大污染证据的伤害。
+- **主要指标**：- AVQA：失真均值79.60%（baseline 77.46%、SFT+GRPO 79.26%），干净90.10% - WorldSense零样本：失真46.45%（baseline 43.31%、GRPO 44.36%），干净50.31% - 关键对比：四基准失真均值较最强基线SFT+GRPO
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Cekura Bench: Benchmarking Realtime Voice Agents Under Cue-Anchored Perturbations](https://arxiv.org/abs/2612.12131)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：针对现有语音智能体评测多为单轮理解、无法同时考察多轮实时任务完成、工具写入值正确性与扰动鲁棒性的问题，本文提出Cekura Bench：在82个场景（诊所预约59、Medicare受理23）上对12个系统发起2952次实时语音通话，将打断、静默、咳嗽等扰动锚定到对话线索，每场景重复3次要求三次全过（pass^3），并由结果judge、确定性工具检查与基础设施检查联合判定。结果显示最优端到端系统Ph
+- **关键技术点**：现有评测（VoiceBench、SD-Eval等）多测单轮或录制输入的理解能力，任务型基准（τ-Voice、Full-Duplex-Bench、APEX-Voice）把扰动锚定到仿真时钟或整通条件，无法保证同一事件在各系统对话的相同位置出现，且依赖单一LLM judge而忽视工具写入值是否正确。
+- **主要指标**：- Phonic v1 pass^3：89.0%，全场最高，比级联参照高6.1个百分点，但置信区间内不显著 - 级联参照pass^3：82.9%；GPT Realtime 2.1为79.3%；Gemini 3.8 Live最低41.5% - 工作流分化：三个配置预约场景通过率80-92%，Medic
+- **代码**：https://github.com/cekura-ai/cekura-bench | **Demo**：https://benchmarks.cekura.ai
+
+---
+## [Not All Audio Counts: Diagnosing and Mitigating the Speech–Nonspeech Gap in Large Audio-Language Models](https://arxiv.org/abs/2612.13543)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：大型音频语言模型在非语音音频（声音、音乐）上表现明显落后于语音，且高分可能只是文本先验的产物。本文用因果干预把差距定位到语言模型处理阶段：音频信息在编码器/适配器后已线性可解（声音探针准确率85%），但音乐卡在上层音频-文本整合、声音卡在末端答案读出。据此提出瓶颈定向适配BTA：仅在LM早期层与晚期层挂LoRA并配整合/读出定向损失。在MMAU-Pro与MMAR上非语音准确率与音频贡献平均提升7.
+- **关键技术点**：既有研究只度量模型整体对文本先验的依赖，未区分音频类型；模型声音/音乐准确率不低，但去掉音频后仍能答题，说明真实音频利用存在类型特异性缺口，成因不明。
+- **主要指标**：- MMAU-Pro声音准确率：MOSS-4B 50.5→65.0、MOSS-8B 46.6→68.0、AF3 53.9→70.4，分别+14.5/+21.4/+16.5pp - 声音ΔACG在9/9设置全部为正且优于LoRA与MSG，如AF3在MMAU-Pro +7.9pp（p<0.001）；屏蔽
+- **代码**：https://github.com/ziqiwang0908/Not-All-Audio-Counts | **Demo**：暂无
 
 ---

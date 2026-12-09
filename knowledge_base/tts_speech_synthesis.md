@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 171 篇
+共 173 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -1539,5 +1539,23 @@
 - **关键技术点**：法证场景需要说明录音中哪些片段支撑判决。整句分类器+事后归因的解释与决策路径不一致，且不保证模型真的聚焦局部区域，故需让帧级分数直接构成决策。
 - **主要指标**：- ASV19 LA eval EER：3.81%（original P），略逊 SSL-ASP 2.97% - ASV21 DF hidden EER：8.95%（shuffle E），较基线 12.12% 降 3.17 个百分点；LA hidden 12.28% 对 14.08% - 自然阈值 
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Beyond Mel-Spectrograms: Continuous Codec Latents as Acoustic Targets for Alignment-Free Flow-Matching TTS](https://arxiv.org/abs/2612.12071)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：E2、F5-TTS、A-DMA 等流匹配 TTS 几乎都以 mel 谱作为声学生成目标。本文提出用 AudioDec 编解码器量化前的连续潜变量在 A-DMA 框架内替代 mel 目标，并经冻结的 codec 解码器重建波形。在 LibriSpeech-PC test-clean 上，该方法取得 WER 1.74%、UTMOS 4.16，优于 mel 基线的 2.24% 与 4.05；23 人主观
+- **关键技术点**：现有 alignment-free 流匹配 TTS 的生成目标集中于 mel 谱，而 mel 并非为生成建模设计，还需外接声码器，存在目标与解码器失配问题。论文探讨为波形编码而学习的连续神经 codec 表征能否直接充当流匹配空间的声学目标。
+- **主要指标**：- WER：1.74% vs mel 基线 2.24%；CER 0.54% vs 0.87%（Faster-Whisper large-v3） - UTMOS：4.16 vs 4.05；MOS：4.14±0.35 vs 3.90±0.29（23 人，t(22)=2.23） - SIM：0.564 v
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Beyond Hard Transcripts: A Continuous Interface to Pre-trained TTS for Dysarthric Speech Reconstruction](https://arxiv.org/abs/2612.12745)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-09
+- **一句话贡献**：论文针对构音障碍（dysarthric）语音重建中 ASR-TTS 级联误差传播、直接 S2S 又要同时"猜词+自然生成"的两难，提出 CP-DSR 框架。其核心是以 CTC 对齐把 SSL 编码器特征按连续非空白标签 run 池化为内容锚定的压缩向量，经 adaptor 映射成预训练 TTS 的连续软前缀，再用 ASR 引导的 GRPO 精修可懂度。在 TORGO 上最优变体达 30.43% W
+- **关键技术点**：病理语音构音不精确、时长异常，硬转录文本接口会把识别错误直接灌入合成端；而端到端 S2S 需同时从受损语音恢复目标词并重建韵律，负担过重。已有方法把语言对齐与声学渲染耦合在同一离散瓶颈上，难以兼顾内容忠实与自然度。
+- **主要指标**：- TORGO WER：CP-DSR(CosyVoice2) 30.43%（0.3043），较最强基线 Fine-tuned ASR-TTS 40.51% 绝对降 10.08、相对降 24.9% - UASpeech WER：CP-DSR 57.38%，优于 EA-VAE 62.19%（绝对降 4.
+- **代码**：暂无 | **Demo**：https://mors20.github.io/CP-DSR/
 
 ---
