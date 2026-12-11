@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 173 篇
+共 174 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -801,6 +801,15 @@
 - **关键技术点**：开源多语言零样本TTS要么规模与数据需求巨大（Fish Audio S2为4.6B/10M+小时），要么流式不完整（CosyVoice3仅9语言，OmniVoice非自回归、需完整文本），难以同时满足交互应用对增量文本输入与毫秒级首包延迟的要求。
 - **主要指标**：- 英文：test-en WER 1.52%为全场最低（SIM 0.718），难例hard-en 5.84%亦最低；中文test-zh CER 1.52%。 - 多语言：MiniMax平均2.97%；CV3-Eval平均4.49%，与十倍规模的Fish Audio S2持平；跨语言平均5.42%，不
 - **代码**：https://github.com/herimor/voxtream | **Demo**：暂无
+
+---
+## [Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets](https://arxiv.org/abs/2612.14317)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：论文指出现有语音生成目标的选择准则存在盲区：重建保真度高的表征未必是生成器容易"书写"的目标。作者提出"可写性"（writability）度量 Δ_R = e_R − c_R，即固定预算的 talker 生成误差与该表征自身重建参考 CER 之差，用同一个约 350M 参数的自回归 talker 和统一渲染器横向比较十种目标表征。结果显示重建参考均在 0.2–0.5 CER 内，但可写性差距悬殊：
+- **关键技术点**：TTS/语音对话系统长期以重建质量（codec 或 tokenizer 的 round-trip 保真）选择生成目标，但生成误差同时混杂了渲染器质量与生成难度两个因素，无法回答"哪种表征对语言模型友好"。codec token 重建极佳却生成崩坏的矛盾缺乏受控度量与系统解释。
+- **主要指标**：（Writability 阶梯，zh+en 平均 CER %）： - 最可写：u 回归 +0.44、Qwen2-Audio +0.38、Kimi-Audio +0.75；codec token +2.85、S3 token +1.92、Whisper +2.22 - 消融：codec 连续隐层差距降
+- **代码**：暂无（权重以非商业研究许可发布，无公开仓库链接） | **Demo**：暂无
 
 ---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)

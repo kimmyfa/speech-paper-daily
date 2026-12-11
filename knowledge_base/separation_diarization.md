@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 49 篇
+共 50 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -441,5 +441,14 @@
 - **关键技术点**：现有文本查询分离框架每一步只看混合音频与文本查询，各目标独立恢复，此前已分离出的事件信息完全丢失；多事件重叠时缺乏相互约束，难以判定重叠成分归属，声源数增多时性能退化明显。
 - **主要指标**：- AudioSet 2声源：SDRi 10.320 dB / SI-SDRi 9.359 dB，较最强基线CLAPSep（9.773/8.796）提升约0.55/0.56 dB - VGGSound 2声源：SDRi 9.187 dB / SI-SDRi 8.137 dB，较CLAPSep提升约0
 - **代码**：https://github.com/asip-cslt/chainsep | **Demo**：暂无
+
+---
+## [VESPA: Voice-flexible Ensemble Separation via Pitch-informed Analysis](https://arxiv.org/abs/2612.13907)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：针对人声合唱分离中现有分离器对音高与歌手身份"无感知"、且音高条件系统依赖外部轮廓或固定声部数的局限，本文提出 VESPA——一个"先转录、后分离"框架：复用冻结的 voice-flexible 多基频估计器 M0TET 的身份一致 pitch slot，将其预测的 F0 轨迹转为谐波先验，仅用一个 3.6M 参数的时域掩码头引导波形重建，可同时输出每人的音高、活动、音色嵌入与波形。在 jaCap
+- **关键技术点**：现有无伴奏合唱分离器对音高与歌手身份无感知，人数增多时性能崩坏；已知的音高条件化方案依赖外部参考音高轮廓与固定声部数，缺少能把歌手身份与分离输出绑定、同时输出音高/活动/音色/波形的统一接口。
+- **主要指标**：- jaCappella 平均 SI-SDR：8.9 dB vs TF-GridNet 8.5 dB；分声部 V4/V5 为 4.9/1.9 dB vs 3.0/−0.4 dB - MUSHRA：61.1 vs TF-GridNet 52.6（p=0.007，+8.5 分） - 活跃 slot 人数
+- **代码**：https://github.com/Junst/VESPA | **Demo**：https://junst.github.io/VESPA/
 
 ---

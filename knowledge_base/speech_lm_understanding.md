@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 337 篇
+共 345 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1406,6 +1406,42 @@
 - **代码**：https://github.com/AmphionTeam/AmphionLive | **Demo**：https://amphionlive.github.io
 
 ---
+## [X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents](https://arxiv.org/abs/2612.14829)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：实时语音智能体需要在长时后台任务执行期间维持自然对话，现有"前端-后端"双智能体架构仍把对话与工具控制塞进单条自回归流，产生相互干扰。X-Live 提出动作门控双分支前端模型 X-Live Dual：在冻结的共享语义主干上，由 Action Gate 预测动作类别注入动作嵌入，对话分支与工具分支并行解码；配合异步任务运行时与后端 agent 构成全双工系统，并发布 100 集流的 AsyncVoi
+- **关键技术点**：现有语音智能体框架虽把长任务委托给后端 agent，但前端模型仍在单一生成流内交替产出对话文本与结构化工具调用，二者争抢解码带宽导致对话延迟上升与语义错位；缺乏对"边说边做"这一并发行为的显式建模与评测基准。
+- **主要指标**：- FDB-v3：X-Live Dual Pass@1 0.600、ToolSel 0.887、Take-turn 100%、打断率 7.0%（基座为 8.0%） - 关键对比：Pass@1 0.600 持平 GPT-Realtime（0.600）、超 Gemini Live 3.1（0.540）；
+- **代码**：https://hengtaowu.github.io/xlive | **Demo**：https://hengtaowu.github.io/xlive
+
+---
+## [DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks](https://arxiv.org/abs/2612.14354)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：针对现有评测无法同时覆盖实时音视频流、全双工语音对话与可响应环境的缺口，本文提出 DuplexWorld-Omni：5 个仿真环境（计算机使用、智能家居、Minecraft、步行导航、车载）中 360 个三阶段任务、每任务注入 3 类音视频线索，由 VAP 声学轮次策略与 TTS 模拟用户驱动在线评测。作者以 1133 小时评测 9 个系统：最强音视频系统（闭源级联）三阶段全完成率仅 31.7%，
+- **关键技术点**：个人 AI 助理需同时感知环境、采取行动并维持对话，但现有基准各有盲区：FDB、τ-Voice 等全双工语音基准无视觉输入与可作用环境；OmniMMI、VideoFDB 重放录制流，模型响应无法改变其后续观察；OSWorld 有闭环环境却无语音用户。三者的在线组合此前完全缺失。
+- **主要指标**：- 三阶段全任务完成率：最高为闭源级联 31.7%、GPT Live 1 30.1%；开源全双工 Gander/Venus/DuplexOmni 仅 1.7%/0.0%/1.8% - 线索处理：用户语音线索最佳 49.0%（闭源级联）、正面视觉线索最佳 32.6%，而纯视觉文本系统达 59.6%，说
+- **代码**：https://github.com/duplexworld/duplexworld-benchmark | **Demo**：https://duplexworld.github.io/omni
+
+---
+## [Target-Conditioned Spatial Audio Reasoning in Multi-Event Scenes](https://arxiv.org/abs/2612.14905)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：针对大型音频语言模型（LALM）在多事件双耳混合声中无法对"文本指定的目标事件"做空间推理的问题，本文提出目标条件空间音频推理范式，构建首个双耳空间问答基准 TC-SpARQ（4.4万场景、约6.9万条QA，含12类问题、25%缺失事件拒答查询与3干扰留出测试集），并提出 SMOSS-Audio：在 MOSS-Audio-4B 底座外挂10.55M参数的事件条件空间编码器，帧级估计目标声的活动/方
+- **关键技术点**：现有 LALM 普遍采用单声道编码器，表征不保留 ITD/ILD 等双耳线索；已有空间音频编码器多假设固定声源数、只做场景级全源理解；目标条件定位工作也只覆盖方位，未扩展到方向、距离、仰角与运动轨迹的完整空间 QA，且几乎不评估"目标不存在"时的拒答能力。
+- **主要指标**：- 宏准确率：SMOSS-Audio 静态64.70% / 动态62.77%，对比 BAT+tuning 52.00/55.29、MOSS+LoRA 42.96/42.52、原始 MOSS-Audio 21.40 - 分项增益：Dir8 +25.52pp、仰角 +21.87pp、深度运动 D-Mot
+- **代码**：https://github.com/jackykj/TC-SpARQ | **Demo**：暂无
+
+---
+## [Tracing Shortcut Cues from Corpus to Decision in Speech Deepfake Detection: Usable Information and Interventions](https://arxiv.org/abs/2612.15342)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：语音反欺骗检测器普遍依赖边界静音等非语音捷径，但既有语料库级与检测器级研究都只检查"存储文件"，忽视了训练管线对线索的改造。本文将录音建模为统一生成图，用交付算子描述各阶段对线索的保留/擦除/重编码，以 V-usable information（bits）和配对干预沿"语料→交付→决策"全链追踪捷径。基于 XLS-R-300M+AASIST 的三臂实验显示：原生交付下六个检测器 dev EER 仅
+- **关键技术点**：检测器在跨语料、跨信道和未见合成系统上精度骤降，根源是主流基准中 bonafide 与 synthetic 的信道与制备属性系统性不同。现有证据来自比较存储文件的 corpus studies 和人工增删非语音的 detector studies，但检测器从不直接学习存储文件——加窗、重复、截断、标准化等交付步骤会保留、擦除或重编码线索，"文件所含、训练所交付、评估所探测"是三个不同的线索集合，此前无方法沿该链追踪。
+- **主要指标**：- 原生交付 dev EER：0.04–1%（六检测器全部），但 ρ₋ 下 3 个种子翻转 97–99% bonafide 试验（−6.5~−8.1 bits） - 测试 EER：D₊ 在 ASV19/2021c/MLAAD 为 0.2±0.0/5.0±1.7/23±2.8%，D₋ 在方向保持集升至
+- **代码**：暂无 | **Demo**：暂无
+
+---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
 
 - **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-09-01
@@ -1463,6 +1499,15 @@
 ## [ATTEST: Evidence-Grounded Reinforcement Learning for Long-Audio Temporal Understanding](https://arxiv.org/abs/2610.17149)
 
 - **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：—
+- **一句话贡献**：（仅标题，未精读）
+- **关键技术点**：（仅标题，未精读）
+- **主要指标**：（仅标题，未精读）
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [How Trustworthy Are Partial Spoof Detectors? A Cross-Domain Operational Audit for Speaker Recognition](https://arxiv.org/abs/2612.15384)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：—
 - **一句话贡献**：（仅标题，未精读）
 - **关键技术点**：（仅标题，未精读）
 - **主要指标**：（仅标题，未精读）
@@ -3033,5 +3078,32 @@
 - **关键技术点**：既有研究只度量模型整体对文本先验的依赖，未区分音频类型；模型声音/音乐准确率不低，但去掉音频后仍能答题，说明真实音频利用存在类型特异性缺口，成因不明。
 - **主要指标**：- MMAU-Pro声音准确率：MOSS-4B 50.5→65.0、MOSS-8B 46.6→68.0、AF3 53.9→70.4，分别+14.5/+21.4/+16.5pp - 声音ΔACG在9/9设置全部为正且优于LoRA与MSG，如AF3在MMAU-Pro +7.9pp（p<0.001）；屏蔽
 - **代码**：https://github.com/ziqiwang0908/Not-All-Audio-Counts | **Demo**：暂无
+
+---
+## [Qwen-Audio-3.1-Captioner Technical Report](https://arxiv.org/abs/2612.14740)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文提出 Qwen-Audio-3.1-Captioner，面向长音频生成稠密结构化 caption，输出含五个键的单一 JSON（语音段、音效段、背景段、说话人清单、全局场景），时间戳统一为 160 ms 粒度。模型基于 BEST-RQ 编码器与 MoE 解码头，以 60 秒窗口与 caption 交替的多轮对话解决长音频局部性与全局一致性矛盾，经 CPT、SFT、多头奖励 GRPO 三阶段训练
+- **关键技术点**：早期音频描述仅对短片段生成单句 caption，而真实长音频需同时回答"谁在说什么、怎么说、还有什么声音何时发生、场景整体含义"。逐窗口独立描述会使说话人索引与背景层跨窗口断裂，整段输入则挤占上下文预算、难以分辨细粒度时间戳；且 token 级 SFT 目标无法同时优化定位、归属与事件覆盖。
+- **主要指标**：- Overall（五基准非加权均分）：72.22，较最强基线 Doubao 62.25 高 9.97 分 - 会议日志综合：85.96（LongCap 84.77）；AISHELL-4 DER 5.52%（基线 7.46%，−1.94 pp）、AMI DER 13.32%（−1.22 pp） - 
+- **代码**：暂无（模型权重/训练代码未明确开源） | **Demo**：https://huggingface.co/spaces/Jerrister/Qwen-Audio-3.1-Captioner
+
+---
+## [Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents](https://arxiv.org/abs/2612.14970)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：现有Speech-LLM普遍把音频特征注入冻结LLM的L=0输入嵌入层，需数千小时数据与大规模梯度训练才能完成语音-文本对齐。本文发现注入冻结LLM中间层（L=3~8）后对齐难度骤降：Stage 1仅用封闭形式Ridge回归、零梯度、2.42秒即达76.7%口语QA；Stage 2以约35小时语音、1×L4 GPU约2.5小时/$2训成17.68M参数12.5Hz桥接，Spoken BFCL-v3
+- **关键技术点**：L=0本质是离散子词ID查找表，连续语音特征在此最难与之匹配，故传统方案（如55万小时训练的VoiceChat-11B）代价高昂；同时软件级神经回声消除在全双工场景下不可靠，制约本地语音代理落地。
+- **主要指标**：- Stage 1口语QA：76.7%（L=3 Ridge），较L=0 Ridge 6.7%/L=0 MLP 10.0%提升+66.7pp - Spoken BFCL-v3 Pass@1：Stage-2 L=3直注52.5%，超550k小时训练的VoiceChat-11B（33.0%）+19.5pp
+- **代码**：https://github.com/aswincsekar/l3-voice | **Demo**：暂无
+
+---
+## [Beyond Silence: How Duration and Input Padding Affect the Evaluation of Spoofing Countermeasures Against Voice Clones](https://arxiv.org/abs/2612.14852)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文揭示语音反欺骗评测的一个盲区：固定窗口检测器虽对真实与克隆语音施加相同填充规则，但仅含朗读停顿的真实录音短于窗口而被填充，使填充伪影成为类特异捷径。基于20个英语目标说话人、三种克隆系统（ElevenLabs、XTTS v2、Qwen3-TTS）的语料，作者构造静音匹配、时长匹配、前导段替换与padding切换的受控条件，发现仅用输入窗内非语音占比作免分类器分数即达EER 3.6%，优于14种
+- **关键技术点**：EER只度量分数可分性，不揭示检测器依赖的线索。既往工作已知CM可利用首尾静音，但更隐蔽的情形是：当填充规则完全相同时，仅一类输入系统性被填充，改变padding只改变真实类输入；且跨语料池化排行榜掩盖了按生成器与按固定阈值的真实决策行为。
+- **主要指标**：- ρ非语音占比分数EER（P0）：3.6%（95%CI 1.2–4.7），14个CM最优仅4.7% - P0→S：2019 LA四模型EER上升12.1–35.8个百分点至48.2–54.3%，RawGAT-ST置信下界超50%（劣于随机） - 同文件padding对照：repeat 51.7% 
+- **代码**：https://doi.org/10.5281/zenodo.24539652（评测协议与逐trial分数） | **Demo**：暂无
 
 ---

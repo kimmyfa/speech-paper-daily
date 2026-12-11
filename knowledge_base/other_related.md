@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 179 篇
+共 183 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -657,6 +657,24 @@
 - **关键技术点**：传统分离/聚类话者日志需预知说话人数或锚定目标人，难以应对并发对话、中途加入退出与电话等动态场景；仅依赖发言时序先验的方法在串扰泄漏与ASR错误下性能大幅退化。
 - **主要指标**：- 分离WER（2-4人）：7.8-16.1%（混合信号基线>90%） - 活跃座位exact-match：96.3%（仪表台）/99.0%（车顶），SI-SDRi 14.3/18.5 dB - 分组全对话正确率：82.5%/85.4%，对话数准确率90.4%/90.0% - 关键对比：分离优于DS
 - **代码**：暂无 | **Demo**：https://youtu.be/2xAdnHCugEQ
+
+---
+## [Xing-Audio Technical Report](https://arxiv.org/abs/2612.14389)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：Xing-Audio是星尘AGI实验室与中国电信联合发布的开放语音全栈系统，针对中文方言资源覆盖不均、非语言发声信息丢失与语音表达能力难以评估三大瓶颈，基于模块化分布式数据流水线产出196.5万小时结构化语音资源（覆盖普通话、英语及10个方言组），并发布DialectASR、NVVASR、UniFE等专用模型与ASR 4.0、TTS服务栈，配套TELEVAL、GSREval、REAL-Judge评
+- **关键技术点**：语音技术正从识别合成转向上下文理解与表达交互，但日常语音携带方言、副语言、声学环境等超越词汇的信息，传统CER类指标无法刻画；中文场景还面临方言数据稀缺与普通话-方言混杂的双重挑战，缺乏可靠评估使模型难以闭环迭代。
+- **主要指标**：- DialectASR平均CER：GigaSpeechBench 24.85%、WenetSpeech 12.52%，较FireRedASR2S-AED（25.60/13.68）相对降8.5%（WenetSpeech）；DialectLID在ChinaVoices达84.92%，较FireRedL
+- **代码**：https://github.com/XingChen-AGI/Xing-Audio-DataPipeline 等5仓库 | **Demo**：暂无
+
+---
+## [Decoupled Dual-Consumer Manifold Distillation: Accelerating Frozen Hierarchical Speech Models](https://arxiv.org/abs/2612.13983)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：层级 RVQ 语音大模型（Qwen3-Omni Talker、Sesame CSM-1B）每帧需 Q−1 步串行深度解码，该循环占 CUDA graph 延迟的 65%–82%，单帧 71–82ms 超出 80ms 实时预算；而直接截断深度在闭环中崩溃（K=4 greedy 误差 26%、50% 不出 EOS）。本文提出 DCMD-Bridge：不动任何预训练权重，为自回归骨干与波形解码器各挂一个
+- **关键技术点**：串行深度循环是层级 speech model 的硬件瓶颈，朴素截断因闭环曝光偏差而失败；现有方案各有盲区：codec 重合成只补波形侧、各向同性 L2 桥在浅深度（K=2/K=4/K=8）严重退化、LoRA 改骨干权重且仍需额外波形桥。
+- **主要指标**：- Qwen3-Omni K=4：UTMOS 4.195（原生 4.269）、AVG ERR 3.80%（原生 3.33%）、EOS 100%，1.87×/融合 2.1×–2.8× - 对比最强 L2 基线 Std-NoSkip MLP：K=4 UTMOS +0.18（4.195 vs 4.019）
+- **代码**：https://github.com/tangdoou/DCMD-Bridge | **Demo**：https://huggingface.co/tangdoou/DCMD-Bridge
 
 ---
 ## [Speech Entrainment in Multi-Party Conversations with a Digital Agent](https://arxiv.org/abs/2607.22939)
@@ -1611,5 +1629,23 @@
 - **关键技术点**：短句WER评估系统性高估L2S真实能力：一分钟语音里模型可保持单词可懂却丢失论点、前后矛盾；现有基准与指标均无法刻画这种内容级退化，端到端模型也缺乏段落级语言上下文来纠正视觉识别错误。
 - **主要指标**：- LRS3 VSR WER：15.53%，为仅用公开标注视频方法中最优（USR2.0为17.6%，DLLM-VSR为19.4%） - AVOLA-360离线：WER 13.44%（最优基线DiVISe 22.99%），Fi-loss 5.3 vs 16.1，C 0.97 vs 3.35 - 流式6
 - **代码**：暂无 | **Demo**：https://yuasaiko.github.io/beyond-intelligibility/（项目页）
+
+---
+## [Cross-Lingual Voice-Preservation Evaluation in Speech-to-Speech Translation](https://arxiv.org/abs/2612.14337)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：语音到语音翻译（S2ST）的音色保持评估本质是跨语言比较：源参考与翻译输出语言不同，导致说话人编码器产生语言相关的分数偏移。论文首次系统刻画这种"排序不稳定性"——标准WavLM评估器在切换参考语言时会逆转22.09%的成对偏好。作者提出两阶段评估器适配框架：Stage 1做双语身份适配（监督对比+相似度保持+交替语言域混淆正则），Stage 2将目标语言参考下的教师排序蒸馏到仅用源参考打分的评估
+- **关键技术点**：S2ST评估中说话人相似度必须在不同语言音频间比较，而ASV编码器对语言高度敏感，产生非均匀的跨语言分数偏移，使候选输出相对排序随参考语言切换而翻转；更可靠的做法（用目标语言参考打分）在实际中常不可得，因为新说话人往往没有目标语言录音。
+- **主要指标**：- Human PairAcc：78.53%（WavLM基线71.75%，+6.78pt；优于TidyVoice GRL 69.49、SimAM-ResNet34 73.45） - Proxy PairAcc：75.26%（基线71.44%，+3.82pt） - 排序逆转率：17.73% vs 基线
+- **代码**：https://github.com/QwenAudio/FunResearch/tree/main/S2ST-VoiceEval | **Demo**：暂无
+
+---
+## [TSA²: Trustworthy Speech AI for Traffic Stop Analysis](https://arxiv.org/abs/2612.14149)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文面向LAPD执法记录仪（BWC）交通拦停录音的大规模自动化分析，解决人工审查不可扩展、既有语音管线缺乏LLM事件识别验证的问题。作者标注1,005段真实拦停视频（约226小时），构建"前景/背景说话人分离→ASR→LLM事件识别"级联管线，识别Step Out、戴手铐、假释核查、武器询问、DUI询问五类程序事件。全自动管线宏F1达0.749，反超使用人工转写输入的0.745，证明自动语音处理输
+- **关键技术点**：交通拦停是最常见的警民接触场景，BWC视频量庞大但受隐私访问限制、人工逐段审查成本高昂，难以系统性监督。先前工作虽搭建语音管线，但未引入LLM做事件识别、也未评估现代模型；本文是首个在真实BWC数据上验证"全自动语音管线+LLM事件识别"端到端可行性的研究。
+- **主要指标**：- 全自动管线（FG/BG-ASR+Qwen3.8-27B）：宏F1 0.749；人工转写输入：0.745；oracle ASR：0.697；Always-Yes基线：0.634 - 视频级WER：oracle 23.87% vs 自动59.94%，插入率4.77%→35.41%（分离虚警为主要瓶颈
+- **代码**：https://osf.io/py6md（仅标注手册与培训材料，数据未开源） | **Demo**：暂无
 
 ---

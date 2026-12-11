@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 123 篇
+共 125 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -1107,5 +1107,23 @@
 - **关键技术点**：各 CB 方法基座/数据/指标（keyword F-score 与 B-WER 混用）不一，限于朗读域，"最优方法"结论不可比不可复现，自发语音迁移未知。
 - **主要指标**：- LibriSpeech clean（N=1000）：Whisper B-WER 8.02→3.61（Dynamic vocabulary）/3.86（Rank）；Parakeet 8.82→1.92；other 上 Rank 8.17 最优 - Earnings-22：CTC-WS 将 Para
 - **代码**：暂无（承诺 Apache-2.0） | **Demo**：暂无
+
+---
+## [VoxNexus-ASR-v1: Compact On-Device Streaming Speech Recognition](https://arxiv.org/abs/2612.14803)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文针对紧凑端侧流式 ASR 在噪声、远场、口音、语码转换及儿童/老年语音等真实场景下精度严重退化的问题，发布 28M 中文与 24M 英文两个 Zipformer-RNNT 模型，单套权重经动态 chunk/context masking 统一支持 0.96s 因果流式与全上下文离线解码。同时提出 47 组件、约 1246 小时的 Open VN 基准。英文模型离线 WER 11.81%，超越 
+- **关键技术点**：既有小模型多在干净朗读语料上训练与评测，模型排名在真实场景（噪声、口音、语码转换、儿童/老年语音）并不迁移；同时流式与离线 ASR 通常需双模型部署，挤占低端设备的存储与算力预算。
+- **主要指标**：- 中文流式 CER：12.76%（vs 154M X-ASR 14.44%，↓1.68 点；vs 2B Confucius4 10.85%） - 英文离线 WER：11.81%（vs 980M Canary-1B-v2 12.55%，↓0.74 点；vs Whisper large-v3-turb
+- **代码**：https://github.com/VoxNexusAI/voxnexus-asr-bench | **Demo**：https://huggingface.co/spaces/voxnexusai/voxnexus-asr-demo
+
+---
+## [A Systematic Study of Dysarthric Speech Recognition across Etiologies and Severity Levels](https://arxiv.org/abs/2612.13859)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：针对 ASR 在构音障碍（dysarthria）语音上性能剧烈退化且预训练模型难以泛化的问题，本文基于 Speech Accessibility Project（SAP）约 1500 小时、999 名说话人、五种病因（ALS、脑瘫、唐氏、帕金森、中风）数据，开展首个跨病因、跨严重等级的系统性适配研究。以 Nvidia Parakeet 两个 0.6B FastConformer（TDT/RNNT）
+- **关键技术点**：主流 ASR 在典型语音上错误率已极低，但基于典型语音预训练的模型在病理语音上灾难性失效；现有研究局限于单一语料与单一病因，缺乏统一协议刻画"病因×严重度"两个维度上的变异，且参数高效微调与全量微调对不同病理声学表型的差异化收益未知。
+- **主要指标**：- 预训练基线 SAP 测试 WER：TDT 22.78%、RNNT 24.05%（含不流畅参考约 32.6%） - 最佳系统：TDT+FFT+MTL-S 达 15.54%，较基线降 7.24 个百分点（相对 31.8%） - FFT 对 LoRA（验证集）：CP 19.3% vs 25.8%（相对
+- **代码**：暂无（仅复用开源资源：NVIDIA Parakeet 模型与 NeMo 工具包） | **Demo**：暂无
 
 ---
