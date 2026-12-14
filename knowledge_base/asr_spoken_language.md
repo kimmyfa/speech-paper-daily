@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 125 篇
+共 127 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -558,6 +558,24 @@
 - **关键技术点**：官方基线（XEQ-Matcher+Whisper-Tiny）在低信噪比与开放词表下泛化差，labeled split上unseen EER高达21.49%；核心挑战是如何在4×RTX 3090的有限算力下，把大规模多模态基础模型有效适配到唇动+音频+文本的关键词验证任务。
 - **主要指标**：- 盲测最佳Stage D：inset AUC 0.8994/EER 19.49%，outset AUC 0.9365/EER 15.10%，挑战赛第一 - labeled eval_unseen：AUC 0.9978/EER 2.22%（基线0.8544） - 消融：WavLM融合较Stage A
 - **代码**：https://github.com/NeoCitran-oss/UZH-CL-MISP-QEKS | **Demo**：暂无
+
+---
+## [How to Train a Frontier LLM-based ASR Model](https://arxiv.org/abs/2612.15931)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：本文针对前沿ASR模型训练细节极少公开、社区难以复现的问题，系统披露了Apple约1B参数LLM-based ASR的完整三阶段训练管线与逐级消融：375M参数CTC编码器在48M小时伪标签数据上预训练，经24M适配器接入约600M参数语言模型并用1M小时数据微调，再以GRPO在6k小时人工标注数据上用负WER奖励做强化学习。最终模型在9个英文基准上平均WER达7.67%，超越Parakeet-T
+- **关键技术点**：前沿ASR的进展几乎只以省略训练与消融细节的技术报告形式发布，导致各训练阶段、数据来源与组件设计的实际贡献无法被外界评估与复现。现有开源模型也未同时给出大规模伪标签、编码器设计与LLM后训练的可验证配方，本文旨在以端到端管线加逐级消融的方式填补这一空白。
+- **主要指标**：（test-avg WER，%）： - Ours（RL+Custom LM）：7.67；Ours（SFT）：8.10；仅CTC基线：9.76 - Qwen3-ASR-1.7B：6.81；Qwen3-ASR-0.6B：7.89；Parakeet-TDT v2/v3：8.22/8.39；Canary-1
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Adapting Speech Foundation Models for Target-Speaker ASR via Prefix-Based Enrollment-Mixture Attention](https://arxiv.org/abs/2612.17066)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：针对现有TS-ASR研究只顾设计复杂条件注入模块而忽视骨干模型本身选择的问题，提出FAME框架：其核心PEMA把注册语音帧前缀拼接到混合语音帧，零新增参数地复用SFM预训练自注意力实现双向跨序列交互，产出目标说话人条件表征供冻结的Qwen3-ASR-1.7B解码器转写。系统对比HuBERT/WavLM/Whisper/AuT四种SFM并提出文本级说话人错误率SER。最优FAME-WavLM在Lib
+- **关键技术点**：现有基于SFM的TS-ASR把精力投入cross-attention、Q-Former、prompt等条件注入模块设计，忽略"哪个预训练SFM天生适合TS-ASR"这一基础问题；级联TSE-ASR存在误差传播与目标失配，且WER无法区分说话人混淆与识别错误。
+- **主要指标**：- 整体WER/SER（六合成条件）：FAME-WavLM(PEMA) 4.64%/0.45%，六个子集WER全部最低 - 对比最强基线Xiaomi-CocktailASR-1（8.17%/1.35%）：WER降3.53个百分点（约43%相对），SER降0.90个百分点 - 骨干消融：HuBERT 
+- **代码**：https://github.com/wangyushi2025/FAME | **Demo**：暂无
 
 ---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)

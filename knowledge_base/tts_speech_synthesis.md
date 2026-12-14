@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 174 篇
+共 175 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -810,6 +810,15 @@
 - **关键技术点**：TTS/语音对话系统长期以重建质量（codec 或 tokenizer 的 round-trip 保真）选择生成目标，但生成误差同时混杂了渲染器质量与生成难度两个因素，无法回答"哪种表征对语言模型友好"。codec token 重建极佳却生成崩坏的矛盾缺乏受控度量与系统解释。
 - **主要指标**：（Writability 阶梯，zh+en 平均 CER %）： - 最可写：u 回归 +0.44、Qwen2-Audio +0.38、Kimi-Audio +0.75；codec token +2.85、S3 token +1.92、Whisper +2.22 - 消融：codec 连续隐层差距降
 - **代码**：暂无（权重以非商业研究许可发布，无公开仓库链接） | **Demo**：暂无
+
+---
+## [LongCat-AudioDiT2: Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS](https://arxiv.org/abs/2612.16022)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：美团发布 LongCat-AudioDiT2：面向扩散 TTS 的全无监督统一后训练框架，首次把强化学习（diffusionNFT）与少步蒸馏（D-DMD）融合为同一配方，同时适配 NAR 与 block-wise AR 两类骨干，并用 Self-Forcing 消除 AR 曝光偏差、时长奖励抑制 reward hacking。Seed 基准上 3.5B NAR 两步学生 ZH CER 1.29%
+- **关键技术点**：扩散 TTS 后训练中 RL 与少步蒸馏长期被割裂研究，缺乏统一范式；block-wise AR 扩散的后训练尤其未被探索，直接套用 DMD 会加剧曝光偏差，且 AR 动态预测时长易诱发"拖长音频骗过 ASR"的 reward hacking。
+- **主要指标**：- Seed-ZH CER：NAR-3.5B-NFT teacher 1.08%（SIM 0.822），2 步蒸馏学生 1.29%（SIM 0.793） - Seed-ZH-Hard CER：学生 4.72%，较最强基线 CosyVoice3.5（5.71%）低 0.99pp；EN WER 1.31
+- **代码**：https://github.com/meituan-longcat/LongCat-AudioDiT2 | **Demo**：暂无
 
 ---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)

@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 183 篇
+共 185 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -675,6 +675,15 @@
 - **关键技术点**：串行深度循环是层级 speech model 的硬件瓶颈，朴素截断因闭环曝光偏差而失败；现有方案各有盲区：codec 重合成只补波形侧、各向同性 L2 桥在浅深度（K=2/K=4/K=8）严重退化、LoRA 改骨干权重且仍需额外波形桥。
 - **主要指标**：- Qwen3-Omni K=4：UTMOS 4.195（原生 4.269）、AVG ERR 3.80%（原生 3.33%）、EOS 100%，1.87×/融合 2.1×–2.8× - 对比最强 L2 基线 Std-NoSkip MLP：K=4 UTMOS +0.18（4.195 vs 4.019）
 - **代码**：https://github.com/tangdoou/DCMD-Bridge | **Demo**：https://huggingface.co/tangdoou/DCMD-Bridge
+
+---
+## [Learning Acoustic Scene Decomposition](https://arxiv.org/abs/2612.17263)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：本文提出统一"逆声学"问题：从单条多源混响录音同时恢复每个声源的干声、其对应的房间冲激响应与环境噪声。宾大团队提出扩散/流匹配框架 ASCEND，推理时以已知声学前向模型重渲染当前估计，用重构失配梯度引导采样（CGS），并用全局-局部交替注意力的条件 DiT 建模源-RIR 对。在自建基准 IA-SoundSpaces/IA-Treble 上，EDT 误差由最优基线 105ms 降至 56.6ms
+- **关键技术点**：现有工作把去混响场景拆成 RIR 估计、源分离、去混响三个孤立子任务且基本限于单源：前馈预测模型无法施加重构一致性，带一致性约束的生成式方法只用无条件先验、依赖单源或多麦克风阵列假设，尚无从单条多源混合联合分解全部隐因子的方法。
+- **主要指标**：- EDT（IA-SoundSpaces）：56.6ms，最优基线 TF-GridNet+Rec-RIR 为 105ms（降 48.4ms） - T60 相对误差：6.37%（基线 8.71%）；C50：1.01dB（基线 1.83dB） - PESQi：0.741（TF-GridNet+STORM
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Speech Entrainment in Multi-Party Conversations with a Digital Agent](https://arxiv.org/abs/2607.22939)
@@ -1647,5 +1656,14 @@
 - **关键技术点**：交通拦停是最常见的警民接触场景，BWC视频量庞大但受隐私访问限制、人工逐段审查成本高昂，难以系统性监督。先前工作虽搭建语音管线，但未引入LLM做事件识别、也未评估现代模型；本文是首个在真实BWC数据上验证"全自动语音管线+LLM事件识别"端到端可行性的研究。
 - **主要指标**：- 全自动管线（FG/BG-ASR+Qwen3.8-27B）：宏F1 0.749；人工转写输入：0.745；oracle ASR：0.697；Always-Yes基线：0.634 - 视频级WER：oracle 23.87% vs 自动59.94%，插入率4.77%→35.41%（分离虚警为主要瓶颈
 - **代码**：https://osf.io/py6md（仅标注手册与培训材料，数据未开源） | **Demo**：暂无
+
+---
+## [Gender-Aware Explainable AI for Parkinson's Disease Detection from Speech: A Speaker-Level Re-evaluation with Bias Mitigation](https://arxiv.org/abs/2612.16370)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文针对语音帕金森病（PD）检测中录音级划分导致的指标虚高与性别捷径学习问题，在UCI数据集470（252名说话人、756条录音、752维声学特征）上开展严格的说话人级重评测与性别偏差缓解研究。作者以10次重复的5折嵌套交叉验证对比10个模型家族，并用TreeSHAP做稳定性与性别分层归因分析。结果显示录音级XGBoost准确率0.885在说话人级降至0.829，所有模型AUC虚高0.059–0.
+- **关键技术点**：既有PD语音检测研究多按录音随机划分训练/测试集，同一说话人语音同时出现在两侧造成信息泄漏——原文获奖管线中85.5%的测试录音来自训练集已见说话人。同时PD患病率存在显著性别差异（男性82.3% vs 女性66.4%），声学特征极易携带性别信息，模型可能借性别捷径分类，导致男女错误率不平等。
+- **主要指标**：- 说话人级XGBoost/LightGBM：AUC 0.877（95%CI 0.833–0.916），平衡准确率0.784，敏感度0.80，特异度0.77 - 录音级vs说话人级准确率：0.885 vs 0.829，仅1%的说话人划分能达到0.885；全部10个家族AUC虚高+0.059~+0.1
+- **代码**：https://github.com/ParisaRostaami/gender-aware-pd-speech | **Demo**：暂无
 
 ---

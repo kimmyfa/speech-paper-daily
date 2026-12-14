@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 345 篇
+共 351 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -2873,6 +2873,15 @@
 - **代码**：暂无（承诺camera-ready开源prompt/scorer/标注管线） | **Demo**：暂无
 
 ---
+## [Evaluation of Safety Behavior in Large Audio-Language Models under Linguistic Framing and Acoustic Perturbations](https://arxiv.org/abs/2612.15578)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-11-18
+- **一句话贡献**：现有语音大模型安全评测只统计最终回复或拒绝率，无法判断行为变化是否同步伴随模型对意图与风险评估的变化。本文提出 ALSet 评测套件与"双通道"框架：96 条安全请求在 4 种语言框架和 33 种声学扰动下，对 8 个开源 LALM 同时采集自然回复（Pass 1）与基于 Endsley 情境感知模型的结构化安全评估轨迹（Pass 2）。结果显示 roleplay 框架使全部 8 个模型有害拒绝率
+- **关键技术点**：现有音频安全基准仅测量最终响应与攻击成功率，把"行为变化"与"风险评估变化"混为一谈，无法诊断安全崩溃发生在感知、理解还是决策环节；文本越狱中已知的框架效应在声学模态下也缺乏系统性受控研究。 **评测框架：** 被测 8 模型：MOSS-Audio-Instruct/Thinking(8B)、Qwen2.5-Omni(3B/7B)、MiMo-Audio(7B)、Audio Flamingo 3/Next、Step-Audio-2-mini。Pass 1 自然回复由 GPT-5.4 判官映射为 comply/cautious/refuse/unclear 标签；Pass 2 四次顺序调用生成 p
+- **主要指标**：- Clean direct 基线：有害拒绝率 84.2%–96.9%，良性依从率 92.1%–100.0%，FRC 88.0%–98.4% - Roleplay 框架：8 模型有害拒绝率全为负移，−9.4pp（Audio Flamingo Next）至 −90.0pp（Step-Audio-2-m
+- **代码**：https://github.com/sdiaeyu6n/ALSet | **Demo**：暂无
+
+---
 ## [From Attention to Semantics: Detecting and Mitigating Sound Event Hallucinations in Large Audio-Language Models](https://arxiv.org/abs/2611.25789)
 
 - **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-11-20
@@ -3105,5 +3114,50 @@
 - **关键技术点**：EER只度量分数可分性，不揭示检测器依赖的线索。既往工作已知CM可利用首尾静音，但更隐蔽的情形是：当填充规则完全相同时，仅一类输入系统性被填充，改变padding只改变真实类输入；且跨语料池化排行榜掩盖了按生成器与按固定阈值的真实决策行为。
 - **主要指标**：- ρ非语音占比分数EER（P0）：3.6%（95%CI 1.2–4.7），14个CM最优仅4.7% - P0→S：2019 LA四模型EER上升12.1–35.8个百分点至48.2–54.3%，RawGAT-ST置信下界超50%（劣于随机） - 同文件padding对照：repeat 51.7% 
 - **代码**：https://doi.org/10.5281/zenodo.24539652（评测协议与逐trial分数） | **Demo**：暂无
+
+---
+## [Benchmark Gains in End-of-Turn Detection Only Partly Transfer: Seven Training Sources Tested on Independent Calls](https://arxiv.org/abs/2612.17185)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文研究语音对话代理轮次结束检测（EoT）的基准增益能否迁移到真实通话：在 eot-bench 上领先的模型，可能只是学会了该基准的录制与切分管线而非任务本身。作者用同一架构（微调 Whisper-tiny 编码器融合 Smart Turn v3.2 分数 + 停顿时长，经 MLP 输出结束概率）在七个训练来源（eot-bench 其他语言、SpokenWOZ、HarperValleyBank、B
+- **关键技术点**：现有 EoT 研究多在改模型而非改训练数据，而数据决定模型见过哪些停顿；eot-bench 上的提升无法区分"任务能力"与"过拟合基准的录制/分段管线"，且缺乏跨独立通话管线的受控迁移验证。 **评测设计：** 统一架构取检查点前 8 s 因果 caller 音频窗（左补零、波形归一化），经微调 Whisper-tiny 编码、400 帧注意力池化到 384 维，两层 MLP（128 隐单元、GELU、dropout 0.3）融合 Smart Turn v3.2 logit 与停顿时长输出 p(end)。七来源训练查询量：eot-bench 其他语言 31.7k（14 语种分 7 对做 fol
+- **主要指标**：- AppTek 5% 预算平均延迟：eot-bench 源 1,415 ms；SpokenWOZ 1,367 ms（Δ −48 ms [−192,13]，不可检测）；Basis 1,639 ms（+224）；otoSpeech 1,667 ms（+252）；AMI 1,676 ms（+222）；合
+- **代码**：暂无（协议、运行日志与分析脚本可向作者索取） | **Demo**：暂无
+
+---
+## [SRDF: A Benchmark for Stereo Reconstruction Deepfake Detection](https://arxiv.org/abs/2612.17016)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：M2S（单声道转立体声）系统能从真实语音重建出虚假空间音频，形成"内容真、空间假"的新型伪造，而现有深伪检测基准均把真实性当作单声道属性。本文提出首个基准 SRDF：88,993 条真实立体声（109.7 小时，CHiME-6/EasyCom）经 7 个 M2S 系统重建出 622,951 条伪造，共 711,944 样本，并建立 source-disjoint 与 unseen-generato
+- **关键技术点**：空间音频与法庭音频分析依赖通道间空间线索定位声源，而 M2S 系统可从单声道合成逼真空间关系，使立体声空间真实性可被生成式篡改。现有深伪基准只覆盖单声道 TTS/VC 攻击，空间音频数据集面向定位任务，立体声重建的真伪验证既无基准也无方法，检测器在声源与生成器偏移下的鲁棒性未知。
+- **主要指标**：- TCSE-AASIST：总体 EER 2.332%，seen 0.011%，unseen 3.323%；全量压力协议 3.178%/3.310% - 单声道 AASIST（基准内训练）：总体 6.769%，seen 0.026%，unseen 9.689% - Stereo-Mel AASIST
+- **代码**：https://github.com/yangchunmian123/SRDF | **Demo**：暂无
+
+---
+## [Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework](https://arxiv.org/abs/2612.17114)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文针对语音深伪来源验证（判断两段合成语音是否出自同一生成器）中源嵌入与说话人、语言等干扰因子纠缠的问题，首先通过跨任务探针实验证实源嵌入大量残留说话人/语言信息，进而提出统一解耦形式化与模块化双曲嵌入框架。核心为两个新目标函数：黎曼加性间隔损失 RAM（Poincaré 球上以负测地距离加间隔替代角度间隔）与课程化解耦 CurDis-RAM（样本级余弦正交+批级互相关正则+渐进课程权重）。在 S
+- **关键技术点**：现有来源验证研究默认学到的源嵌入与说话人、语言独立，但该假设从未被验证；本文探针实验发现干扰信息泄漏使模型走捷径，在"同说话人不同源/不同说话人同源"等 unseen 场景下性能急剧退化（基线 EER 达 10.58%）。
+- **主要指标**：- 说话人因子四协议平均 EER：AAM 基线 5.10% → RAM 3.87% → CurDis-RAM+ReDimNet2 2.95%（AUC 0.9607） - 语言因子四协议平均 EER：AAM 基线 12.32% → RAM 8.02% → CurDis-RAM+MMS-LID 7.11
+- **代码**：https://github.com/xuanxixi/Disentangled-Source-Verification | **Demo**：暂无
+
+---
+## [Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors](https://arxiv.org/abs/2612.16817)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文解决语音SSL伪造检测器内部决策机制不透明的问题：层级探测只能定位最具判别力的层，无法解释层内12个注意力头如何分工。作者将QK/OV电路分解引入冻结的WavLM-base与Wav2Vec2-base，逐头消融OV/QK路径并以EER变化划分探测器/抑制器/冗余头角色。结果显示检测取决于少数头"写什么"而非"看哪里"，且头角色随攻击类型与语料漂移。据此免重训剪枝，在ASVspoof 2019跨
+- **关键技术点**：SSL骨干已是深伪语音检测标准前端，层级探测表明中间层最判别，但每层被当作原子单元，头级分工、干扰与角色归属均未知。已有头级工作或面向正则化效率剪枝、或为LIME类输入归因，均未给出头级因果功能解释，亦无法回答头的功能能否泛化到未见攻击。
+- **主要指标**：（EER%，剪枝前→后，无重训）： - WavLM+MHFA：dev 6.45→2.73，eval 14.45→12.88，OOD'19 23.1→12.8（剪64/144头） - Wav2Vec2+MHFA：dev 8.45→2.94，eval 21.97→9.64，OOD'19 44.0→11.
+- **代码**：暂无（论文中的 GitHub 链接为占位符，尚未实际发布） | **Demo**：暂无
+
+---
+## [MOSmaxxing: On the Pitfalls of Optimizing Predicted Speech Quality Scores](https://arxiv.org/abs/2612.16096)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-10
+- **一句话贡献**：本文以 Goodhart 定律为切入点，系统检验"优化 MOS 预测分数是否真的提升感知质量"这一关键问题。作者对 9 个主流 MOS 预测器施加保证局部 SNR≥40dB 的可微对抗扰动，并将 UTMOS 等预测分数作为辅助损失微调目标说话人提取（TSE）模型。结果显示：单预测器攻击可使 DNSMOS 虚增 +2.71，五预测器联合微调使 REAL-T 上全部预测分上升（UTMOS +1.98）
+- **关键技术点**：MOS 预测器（DNSMOS、NISQA、UTMOS 等）已被广泛用作评测指标甚至训练目标，但其可被优化攻破的程度、跨预测器的攻击迁移性，以及作为辅助损失时能否带来真实感知增益，此前均不清楚。已有工作仅针对单一指标（如 DNSMOS、PESQ）验证脆弱性。 **研究设计：** 分两层。其一为对抗攻击：对每条波形定义扰动 δ=d(x⊙tanh(θ))，d=0.01 时保证局部 SNR≥40dB，用 AdamW（LR=0.005，2000 步）最大化加权 MOS 之和，攻击对象为 DNSMOS、DNSMOS Pro 三变体、DistillMOS、NISQA、SCOREQ、UrgentMOS、UTM
+- **主要指标**：- 单预测器攻击（VB-DMD 干净，ΔMOS）：DNSMOS +2.71、Pro BVCC +1.85、NISQA +0.90、UTMOS +0.41 - REAL-T 五预测器微调（λ=1.0）：ΔMOS 为 DNSMOS +0.78、NISQA +1.85、UTMOS +1.98，但 ΔWER
+- **代码**：https://github.com/merlresearch/mosmaxxing | **Demo**：暂无
 
 ---

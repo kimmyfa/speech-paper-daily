@@ -1,6 +1,6 @@
 # ENHANCEMENT FRONTEND（按评分降序）
 
-共 58 篇
+共 59 篇
 
 ## [faster-enhancer.c: A Dependency-Free int8 Runtime for Streaming Speech Enhancement on Commodity CPUs](https://arxiv.org/abs/2607.25350)
 
@@ -207,6 +207,15 @@
 - **关键技术点**：生成式SE大量转向VAE/NAC等学习latent，但其为压缩/合成设计，丢失说话人特质与细粒度谱细节，SSL语义保真不保声学保真；Mel带通结构先验长期未被利用，传统Mel+声码器管线完全抛弃相位先验；多步FM采样推理慢，一步化方法又常在保真与感知间失衡。
 - **主要指标**：- DNS-2020（无混响）：BaME PESQ 3.430、SpkSim 0.957、WER 1.607%、UTMOS 4.119；PESQ较最强基线BSRNN(3.347)+0.083 - EARS-WHAM_v2去噪：PESQ 2.673 vs CleanMel 2.531；EARS-Rev
 - **代码**：https://github.com/Andong-Li-speech/BAME | **Demo**：暂无
+
+---
+## [MT-Sidon: Speaker-Activity-Guided Joint Target Speech Extraction and Restoration](https://arxiv.org/abs/2612.16446)
+
+- **方向**：语音前端 | **子方向**：Enhancement | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：语音对话模型需要干净的逐说话人音轨，而野外单通道录音既被噪声/混响/压缩退化，说话人数量又未知，现有恢复、分离与目标提取方法难以同时应对。本文提出MT-Sidon，将恢复模型Sidon扩展为说话人活动引导的目标语音提取与修复联合建模：用冻结的Sortformer diarizer估计帧级活动，经speaker kernel注入w2v-BERT 2.0编码器，逐帧预测SSL-VAE潜变量并解码出每位
+- **关键技术点**：恢复模型只输出单轨、分离与级联方案在真实噪声下不可靠，统一恢复-分离模型（GENESES、DialogueSidon）又假定恰好两个说话人；传统TSE依赖注册语音、在仿真混合上训练后对真实对话泛化差，且基于时频掩码的方法无法复原丢失频段或压缩损伤。
+- **主要指标**：- LibriTTS test-clean WER：4.18%（test-other 8.88%）；FLEURS CER：8.75% - Switchboard WER：26.62%，OpenDialog WER：26.14% - REAL-T EVAL1+EVAL2 TER：0.361（DEV 0
+- **代码**：https://github.com/sarulab-speech/Sidon | **Demo**：https://hf.co/spaces/sarulab-speech/MT-Sidon-demo
 
 ---
 ## [Separate First, Then Associate: A Two-Stage Approach for Real-World Audio-Visual Speech Enhancement](https://arxiv.org/abs/2608.14812)
