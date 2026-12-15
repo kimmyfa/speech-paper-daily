@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 127 篇
+共 129 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -578,6 +578,15 @@
 - **代码**：https://github.com/wangyushi2025/FAME | **Demo**：暂无
 
 ---
+## [Algorithm-Architecture-Front-End Co-Design for Streaming Keyword Spotting and Barge-In on Non-Cacheable-Memory IoT Microcontrollers](https://arxiv.org/abs/2612.18764)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-14
+- **一句话贡献**：针对流式关键词唤醒与全双工打断在Beken BK7258这类外部PSRAM不可缓存的Cortex-M33F单片机上触发的跨层级联失效问题，本文提出算法-架构-声学前端三层协同设计：算法层用12.5Hz教师经可证明无未来泄漏的8:1分块最大值蒸馏训练100Hz因果MDTC学生ARCH127（39,847参数，3.83 MMAC/s）；架构层以位掩码环形缓冲与INT8 SIMD实现KWS状态零PSRA
+- **关键技术点**：既有工作各层独立优化：KWS模型默认内存驻留cache、TinyML编译器无视不可缓存PSRAM流量、串行声学链迫使待机KWS与播放共用同一前端。在BK7258（480MHz、8MB QSPI PSRAM按MAIR=0x44配置为不可缓存）上，孤立调参引发级联失效：每帧PSRAM流量150,528B、RTF超1.0达138次溢出、封闭腔100-1000Hz增益摆动48.5倍。
+- **主要指标**：- 识别准确率：GSC-12 94.72%±0.09、官方11K 94.27%±0.69（INT8-QAT），计算量仅为DS-CNN-Causal-40K的1/21（3.83 vs 80.43 MMAC/s） - 流式假拒绝率FRR@1.0：41.10%（对比仅硬标签基线46.99%，降5.89个百
+- **代码**：暂无 | **Demo**：暂无
+
+---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)
 
 - **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-09-01
@@ -1143,5 +1152,14 @@
 - **关键技术点**：主流 ASR 在典型语音上错误率已极低，但基于典型语音预训练的模型在病理语音上灾难性失效；现有研究局限于单一语料与单一病因，缺乏统一协议刻画"病因×严重度"两个维度上的变异，且参数高效微调与全量微调对不同病理声学表型的差异化收益未知。
 - **主要指标**：- 预训练基线 SAP 测试 WER：TDT 22.78%、RNNT 24.05%（含不流畅参考约 32.6%） - 最佳系统：TDT+FFT+MTL-S 达 15.54%，较基线降 7.24 个百分点（相对 31.8%） - FFT 对 LoRA（验证集）：CP 19.3% vs 25.8%（相对
 - **代码**：暂无（仅复用开源资源：NVIDIA Parakeet 模型与 NeMo 工具包） | **Demo**：暂无
+
+---
+## [On-Device Adaptation of Whisper to East African Accented English for an Offline Personal Assistant](https://arxiv.org/abs/2612.17480)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-14
+- **一句话贡献**：本文针对商用ASR在东非口音英语上错误率高、而离线手机助手又无法换用更大模型的两难，提出在Whisper tiny/base/small上做"口音适配+个人适配"的两步LoRA方案。在AfriSpeech-200东非子集（728条测试、83位未见说话人、8种口音）上，whisper-small.en LoRA将WER从0.279降至0.169，超过769M的whisper-medium全量微调；再
+- **关键技术点**：非洲口音英语在商业识别器上错误率显著偏高，而离线个人助手受手机算力与内存限制无法部署大模型；现有口音适配研究多用云端大模型全量微调，缺少"小模型+端上持续学习"的完整可部署链路，且微调常以牺牲通用英语为代价。
+- **主要指标**：- small.en+LoRA s=0.5 东非WER：0.153（stock为0.279，绝对降0.126） - 关键对比：244M适配后超过809M的large-v3-turbo清理口径（0.153 vs 0.163），且优于769M medium全量微调（0.178） - LibriSpeec
+- **代码**：https://github.com/JosephWalusimbi-eng/AURA-app/releases/tag/v0.1.1 | **Demo**：https://josephwalusimbi-eng.github.io/AURA-app/
 
 ---

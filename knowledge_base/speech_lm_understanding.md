@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 351 篇
+共 353 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1440,6 +1440,15 @@
 - **关键技术点**：检测器在跨语料、跨信道和未见合成系统上精度骤降，根源是主流基准中 bonafide 与 synthetic 的信道与制备属性系统性不同。现有证据来自比较存储文件的 corpus studies 和人工增删非语音的 detector studies，但检测器从不直接学习存储文件——加窗、重复、截断、标准化等交付步骤会保留、擦除或重编码线索，"文件所含、训练所交付、评估所探测"是三个不同的线索集合，此前无方法沿该链追踪。
 - **主要指标**：- 原生交付 dev EER：0.04–1%（六检测器全部），但 ρ₋ 下 3 个种子翻转 97–99% bonafide 试验（−6.5~−8.1 bits） - 测试 EER：D₊ 在 ASV19/2021c/MLAAD 为 0.2±0.0/5.0±1.7/23±2.8%，D₋ 在方向保持集升至
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models](https://arxiv.org/abs/2612.18324)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-14
+- **一句话贡献**：语音大模型在声学表现力上落后于专用TTS，而传统token级在线蒸馏要求师生共享语音词表，异构tokenizer间无法直接匹配输出分布。本文提出WaveRL：以波形为公共接口，让学生模型生成语音波形、经教师tokenizer重编码后，用教师的条件对数似然作为声学奖励，配合语义评审奖励与五项质量惩罚，通过GRPO把表达性蒸馏进LALM。在Fun-Audio-Chat-8B与StepAudio2-mi
+- **关键技术点**：LALM语音输出的情感与风格控制不及专用TTS；token级在线蒸馏要求师生表示兼容，而不同语音tokenizer在序列长度、codebook结构与时间分辨率上差异巨大，无法直接匹配输出分布。
+- **主要指标**：- VStyle Overall：Fun-Audio-Chat-8B达4.14（Base 3.82，+8.4%），StepAudio2-mini达3.49（Base 3.20，+9.1%） - EchoMind VES：4.34（+5.6%）与4.23（+4.4%）；EmoAlign 42.48，S
+- **代码**：暂无 | **Demo**：https://mm-speech.github.io/WaveRL/
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
@@ -3159,5 +3168,14 @@
 - **关键技术点**：MOS 预测器（DNSMOS、NISQA、UTMOS 等）已被广泛用作评测指标甚至训练目标，但其可被优化攻破的程度、跨预测器的攻击迁移性，以及作为辅助损失时能否带来真实感知增益，此前均不清楚。已有工作仅针对单一指标（如 DNSMOS、PESQ）验证脆弱性。 **研究设计：** 分两层。其一为对抗攻击：对每条波形定义扰动 δ=d(x⊙tanh(θ))，d=0.01 时保证局部 SNR≥40dB，用 AdamW（LR=0.005，2000 步）最大化加权 MOS 之和，攻击对象为 DNSMOS、DNSMOS Pro 三变体、DistillMOS、NISQA、SCOREQ、UrgentMOS、UTM
 - **主要指标**：- 单预测器攻击（VB-DMD 干净，ΔMOS）：DNSMOS +2.71、Pro BVCC +1.85、NISQA +0.90、UTMOS +0.41 - REAL-T 五预测器微调（λ=1.0）：ΔMOS 为 DNSMOS +0.78、NISQA +1.85、UTMOS +1.98，但 ΔWER
 - **代码**：https://github.com/merlresearch/mosmaxxing | **Demo**：暂无
+
+---
+## [NIQIA: A General Non-Intrusive Framework for Speech Quality and Intelligibility Assessment](https://arxiv.org/abs/2612.17884)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-14
+- **一句话贡献**：针对侵入式客观指标依赖干净参考信号、现有非侵入式深度模型又与单一指标绑定难以迁移的问题，本文提出通用非侵入式语音质量与可懂度评估框架NIQIA：保持同一网络结构、仅更换训练标签即可预测STOI、ESTOI、HASPI、PESQ、VISQOL、HASQI六类指标。框架融合STFT频谱与SincNet可学习滤波器组特征，以纯音听阈图（audiogram）作听力损失条件输入，经Maxout卷积、Tran
+- **关键技术点**：主观听测成本高、难规模化；PESQ、STOI等侵入式指标必须配对干净参考信号，真实场景常不可得。已有深度非侵入方法多为单指标定制架构且依赖SSL特征，跨评估目标时缺乏柔性；同时注意力模块中固定函数形式的相对位置编码难以适配不同指标所需的时序建模模式。
+- **主要指标**：（未见测试集SRCC）： - HASQI：0.9900（RMSE 0.0263），HASA-Net为0.9666（RMSE 0.0574），提升0.023 - HASPI：0.8276，HASA-Net 0.7912；已见集0.9472较HASA-Net 0.8470提升0.100 - STOI：0
+- **代码**：暂无 | **Demo**：暂无
 
 ---

@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 50 篇
+共 51 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -171,6 +171,15 @@
 - **关键技术点**：判别式掩码法感知质量受限，生成式重合成上限更高，但现有流式方案绑定固定块长，且识别误差会沿管线传入生成分支。
 - **主要指标**：- 560ms块：WER 9.1%，dWER 6.5%，DNSMOS OVL 3.327，NISQA 4.130，SpeechBERTScore 0.918，WeSpeaker SIM 0.875 - 对比流式基线StarTSE（560ms）：WER低4.7pp，SpeechBERT高0.071；缩
 - **代码**：https://github.com/AmphionTeam/Listen-Then-Resynthesize | **Demo**：暂无
+
+---
+## [Low-Complexity Multi-Channel Target Speaker Extraction on Hearables with Seamless Speaker Enrollment](https://arxiv.org/abs/2612.18019)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：8/10 | **日期**：2026-12-14
+- **一句话贡献**：针对噪声混响多说话人环境中实时选择性聆听任意（含未注册）说话人的需求，本文提出无缝说话人注册（SSE）范式，并在8麦克风 hearable 上构建全因果超低复杂度多通道目标说话人提取系统 MC-TSE-SSE。系统由轻量因果注册网络、频率感知说话人嵌入与去除自注意力的因果 TFGridNet 三部分组成，以±30°前向空间先验在线增强并同步提取嵌入。模拟与8小时真实录音实验表明：V1 注册/提取网
+- **关键技术点**：Look Once to Hear 范式依赖非因果 TFGridNet 处理完整注册语音生成全局嵌入，计算与内存开销大，难以在耳戴设备运行；全局向量抹除了频率相关的说话人特征；且离线注册与在线提取割裂，无法边听边注册。
+- **主要指标**：- 模拟 TSE0 SI-SDR：9.52 dB vs LookOnceToHear-V1 5.22 dB（+4.3 dB），目标存在各集均提升超3 dB - 真实 TSE0/TSE1 SI-SDR：10.64/9.92 dB vs 7.91/6.14 dB；真实注册阶段 EE0 8.85 vs 6
+- **代码**：暂无 | **Demo**：https://rickltt.github.io/seamless_tse/
 
 ---
 ## [Music-Source-Separation-Training (MSST): A Unified Framework for Training and Evaluating Music Demixing Models](https://arxiv.org/abs/2607.23395)
