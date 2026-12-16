@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 353 篇
+共 355 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -3176,6 +3176,24 @@
 - **一句话贡献**：针对侵入式客观指标依赖干净参考信号、现有非侵入式深度模型又与单一指标绑定难以迁移的问题，本文提出通用非侵入式语音质量与可懂度评估框架NIQIA：保持同一网络结构、仅更换训练标签即可预测STOI、ESTOI、HASPI、PESQ、VISQOL、HASQI六类指标。框架融合STFT频谱与SincNet可学习滤波器组特征，以纯音听阈图（audiogram）作听力损失条件输入，经Maxout卷积、Tran
 - **关键技术点**：主观听测成本高、难规模化；PESQ、STOI等侵入式指标必须配对干净参考信号，真实场景常不可得。已有深度非侵入方法多为单指标定制架构且依赖SSL特征，跨评估目标时缺乏柔性；同时注意力模块中固定函数形式的相对位置编码难以适配不同指标所需的时序建模模式。
 - **主要指标**：（未见测试集SRCC）： - HASQI：0.9900（RMSE 0.0263），HASA-Net为0.9666（RMSE 0.0574），提升0.023 - HASPI：0.8276，HASA-Net 0.7912；已见集0.9472较HASA-Net 0.8470提升0.100 - STOI：0
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [SpaceSlot: Source-Aware Perception and Language Reasoning for Dynamic Binaural Scenes](https://arxiv.org/abs/2612.22501)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：针对动态双耳场景下多源运动重叠时语言模型难以获得源级空间对应、现有数据集缺乏完整三维轨迹与运动模式标注的问题，本文提出渲染数据集 BinaSpace（333K 条 10 秒双耳音频、610K QA 对、10 种受控运动模式、方位/俯仰/距离逐帧标注）与 SpaceSlot 框架：以竞争式时间源槽建立源对应，并将槽级隐式声学特征与显式预测 token 一并提供给 Qwen2.5-7B 语言模型。Sp
+- **关键技术点**：现有空间音频基准在双耳格式下很少同时提供源级三维轨迹、结构化运动模式标注、多源场景与语言监督；建模上，纯隐式时序特征使源对应关系保持隐式，而只喂显式预测又会丢弃残余声学证据并继承感知误差。
+- **主要指标**：- 单源/双源 DoA 误差：9.88°/28.55°；距离 MAE 0.67/1.36m，运动准确率 91.77%/76.43% - BinaSpace-QA 总体准确率：82.25%，较同骨干无竞争槽 78.88%、全局 token 76.37%、BAT-Finetuned 39.90% 全面提
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [ReplayBench: Can Audio Large Language Models Detect Speech Deepfakes and Replay Attacks?](https://arxiv.org/abs/2612.20888)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：语音助手在全双工对话中需即时识别合成与重放攻击，但现有 ALLM 评测集中于音频深伪检测（ADD），几乎忽视重放攻击检测（RAD）：二分类"作弊"判定可能只靠合成线索得出，掩盖重放盲区。本文提出 ReplayBench 三级音频问答基准——L1 独立判断来源/呈现/真实性，L2 四分类联合识别，L3 度量跨任务一致性。评测五个 ALLM 零样本与 EchoFake 任务级 SFT：联合 macro
+- **关键技术点**：人声与合成语音均可被重放，物理重放会引入设备、麦克风与混响线索，同时遮蔽合成痕迹（ReplayDF 上 W2V2-AASIST EER 从 4.7% 升至 18.2%）。此前 ALLM 的 ADD 评测用单一真伪判定，无法回答模型是否真正"认出重放"，且跨库泛化能力未知。
+- **主要指标**：- L2 联合 macro-F1（EchoFake Open）：SFT 后均值 69.33%（零样本 13.52%），Step-Audio-2-mini 最高 81.03%，较 ReplayFactor 高 4.59 点，增益几乎全部来自 RR 类 - 跨库联合识别：SALMONN-2 在 Repl
 - **代码**：暂无 | **Demo**：暂无
 
 ---

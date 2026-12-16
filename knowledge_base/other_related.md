@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 189 篇
+共 195 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -686,6 +686,33 @@
 - **代码**：暂无 | **Demo**：暂无
 
 ---
+## [Fish Audio Realtime1-Mini Technical Report](https://arxiv.org/abs/2612.21664)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：Fish Audio 发布 Realtime1-Mini，为其全双工语音客服智能体背后的语音输入-文本输出推理模型，旨在解决级联 ASR 丢失音频信息、双向音频编码器无法满足实时低延迟的痛点。它将预训练非因果编码器改造为因果流式编码器，接入 35B-A3B 混合线性注意力 MoE 语言模型 Thinker，经中训练、两阶段 SFT 与三阶段 RL（末阶段在含打断的噪声模拟通话上以单一结果奖励训练）
+- **关键技术点**：ASR 级联会丢失转录遗漏的信息，听错一个号码即可毁掉整通电话；而现有音频大模型编码器多需观察未来帧（整句或数秒分块），必须等语音结束或随音频到达重复编码，难以支撑持续倾听、随时被打断的全双工实时交互。
+- **主要指标**：- AA S2S 指数 84.9：23 系统第 5、大厂旗舰实时系统第 3（落后 Gemini 4 Live High 86.6 达 1.7 分、Grok Voice 3.0 85.5 达 0.6 分） - Big Bench Audio 99.7（对比表最高，超 Gemini 4 Live 1.8
+- **代码**：https://github.com/fishaudio/fish-realtime | **Demo**：https://fish.audio
+
+---
+## [Fish Audio Automatic Turn Detection Technical Report](https://arxiv.org/abs/2612.21921)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：Fish Audio 发布开源权重多语流式轮次检测器 ATD，解决现有 VAD 与转写分类方法无法依据语义、韵律与对话上下文决定何时说话、等待或让出话轮的问题。ATD 由 0.6B 因果音频编码器与 4B 混合语言模型骨干组成，以 320ms 分块读取用户音频与助手状态 token，单次非自回归前向输出 8 类轮次 token，支持可撤销的投机回复草拟、backchannel 与打断区分及第三方声
+- **关键技术点**：Silero VAD 类固定静音端点法只能在打断停顿与延迟应答间二选一；转写分类丢韵律且绑定 ASR；Smart Turn 仍受 VAD 停顿门控；端到端全双工模型替换整条管线，缺少只读流式音频、与 ASR/TTS 解耦的模块化轮次决策组件。
+- **主要指标**：- end-of-turn F1 92.5%（较 raw argmax +5.7pp），backchannel 92.3%，eager end 90.7% - FDB v1.5 打断 Respond 0.81、非打断 Resume 0.86~0.95；GPT-Realtime 2.1 third-p
+- **代码**：https://github.com/fishaudio/fish-realtime | **Demo**：https://fish.ai
+
+---
+## [LISTEN: A General Listwise Speech Reward Model with Test-Time Position Debiasing](https://arxiv.org/abs/2612.20609)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：针对语音质量评估中现有点对点/成对判分的局部视角、输入基数固定与位置偏置三大缺陷，提出 LISTEN——基于 Qwen2.5-Omni 的列表式（listwise）语音质量奖励模型，输入文本 prompt 与任意数量（1-8 条）候选语音，一次输出可解释分析、逐条打分与全局排序。方法融合三要素：列表式判分、混合基数 SFT 加异构监督 GRPO（低基数用人标、高基数用 Gemini-3-Pro 教
+- **关键技术点**：TTS 的 WER/SpkSim 已趋饱和，瓶颈转向韵律、情感、自然度等高阶表现力评估。MOS 预测器（UTMOS、NISQA 等）只回传不可解释标量；专有多模态 LLM 昂贵、封闭且不可训练；现有专用语音奖励模型（SpeechJudge、WavReward、SQ-LLM）局限于 pointwise/pairwise，输入基数在设计期固定，且对候选顺序敏感，独立成对比较无法保证全局排序传递性。更现实的是，listwise 人标极难获取，专家标注几乎全是成对形式。
+- **主要指标**：- 分数一致性：LISTEN-General SFT+GRPO w/TPD 达 Pearson 0.397、ICC 0.397，与人类评分者一致性上限仅差 0.025。 - 排序一致性：无 TPD 时 Spearman 0.317，较 Gemini-3-Pro listwise（0.217）提升 4
+- **代码**：承诺将 TTS GRPO 配方合入 ms-swift 开源，扩展版见 https://doi.org/10.5281/zenodo.25115395 | **Demo**：暂无
+
+---
 ## [Speech Entrainment in Multi-Party Conversations with a Digital Agent](https://arxiv.org/abs/2607.22939)
 
 - **方向**：语音前端 | **子方向**：Other | **评分**：8/10 | **日期**：—
@@ -707,6 +734,24 @@
 ## [Self-Supervised Speech Representations for Cross-Speaker Dysarthria Detection During Awake Craniotomy](https://arxiv.org/abs/2610.11825)
 
 - **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：—
+- **一句话贡献**：（仅标题，未精读）
+- **关键技术点**：（仅标题，未精读）
+- **主要指标**：（仅标题，未精读）
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Think Acoustically, Speak Expressively: Zero-Resource Agent-Driven Synthesis for Controllable Speech Dialogue](https://arxiv.org/abs/2612.21454)
+
+- **方向**： | **子方向**：Other | **评分**：7/10 | **日期**：—
+- **一句话贡献**：（仅标题，未精读）
+- **关键技术点**：（仅标题，未精读）
+- **主要指标**：（仅标题，未精读）
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Distance-Selective Auditory Augmentation on Wireless Hearables](https://arxiv.org/abs/2612.22680)
+
+- **方向**：不同距离说话人的问题，面向噪声多人场景的目标听取。 | **子方向**：Other | **评分**：7/10 | **日期**：—
 - **一句话贡献**：（仅标题，未精读）
 - **关键技术点**：（仅标题，未精读）
 - **主要指标**：（仅标题，未精读）
@@ -1701,5 +1746,14 @@
 - **关键技术点**：传统麦克风阵列处理仅在固定几何下优化波束成形系数，无法摆脱位姿先天声学不利导致的性能上限；音视频导航以抵达声源为目标，不直接优化提取质量且依赖视觉输入；现有主动听觉工作未将纯音频多通道观测与波束成形提取联合建模。
 - **主要指标**：- ΔSI-SDR：12.754 dB（T60=200毫秒；Oracle为15.965 dB，DOA为2.905 dB） - ΔSIR：11.988 dB（MVDR为5.371 dB） - 成功率SR：90.0%（AV-Nav为58.5%，Oracle为98.9%） - 碰撞率：3.7%（Rando
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [One Detector Can Catch Them All: Unified On-device AI Audio Detection](https://arxiv.org/abs/2612.19189)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：针对AI音频检测器类型割裂、对变换脆弱、资源开销大三大部署障碍，本文提出首个覆盖语音/音乐/音效的统一检测框架。作者聚合15个基准构建300万样本、230+生成器的统一数据集，测量发现现有架构AUROC虽达0.91，但0.5%FPR工作点下TPR仅约30%。为此提出模型无关、免数据的训练挂具Rubato，将采样率与codec元数据作为可学习输入并保留48kHz高频信号，使低FPR检测提升逾13%，
+- **关键技术点**：现有检测器只针对语音deepfake或AI音乐单一类型，音效完全空白；真实音频到达用户前经历压缩、重采样、编辑等多轮变换，低误报约束下检测率骤降；而鲁棒的SSL基础模型需数GB显存，迫使数据上云，端侧部署不可行。
+- **主要指标**：- 基线最优Wav2Vec2-BERT：平衡总体AUROC 0.94、EER 0.13，TPR@0.5%FPR仅0.39；语音子集TPR低至0.06 - LCNN+Rubato：总体TPR@0.5%FPR由0.26升至0.39（+13点），音乐0.45→0.58、音效0.46→0.61，AUROC/
+- **代码**：暂无（承诺论文接收后开源复现脚本） | **Demo**：暂无
 
 ---

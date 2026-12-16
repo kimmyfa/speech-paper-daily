@@ -1,6 +1,6 @@
 # ENHANCEMENT FRONTEND（按评分降序）
 
-共 59 篇
+共 61 篇
 
 ## [faster-enhancer.c: A Dependency-Free int8 Runtime for Streaming Speech Enhancement on Commodity CPUs](https://arxiv.org/abs/2607.25350)
 
@@ -242,6 +242,24 @@
 - **一句话贡献**：StrixAE面向真实世界中噪声、混响、干扰说话人等多失真耦合与个性化增强并存的难题，提出以MLLM（Audio-Reasoner）为控制器、编排多个开源专家增强模型作为工具的音频增强智能体范式。采用"CoT监督微调+音频感知强化学习（APRL）"两阶段训练。在真实盲测集上全面超越TF-GridNet等开源方法，多数指标优于部分闭源方案。
 - **关键技术点**：现有音频增强要么单任务方法、要么全一模型，二者均无法同时应对真实场景未知组合的复合失真与按人定制需求；标注含混合失真的配对数据稀缺，且缺乏统一基准评测泛化性。
 - **主要指标**：- Real Recordings：DNSMOS 3.18/NISQA 3.67/UTMOS 2.84/SCOREQ 3.59 - URGENT 2025 track1 Rank1：DNSMOS 2.88/NISQA 3.22、全面超越Rank2/3 - 较TF-GridNet：+0.17 (DNS
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Open-Ear Active Noise Cancellation on Wireless Smart Glasses](https://arxiv.org/abs/2612.22696)
+
+- **方向**： | **子方向**：Enhancement | **评分**：7/10 | **日期**：—
+- **一句话贡献**：（仅标题，未精读）
+- **关键技术点**：（仅标题，未精读）
+- **主要指标**：（仅标题，未精读）
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Bringing Wireless Lookahead to Open-Ear Active Noise Control](https://arxiv.org/abs/2612.20022)
+
+- **方向**： | **子方向**：Enhancement | **评分**：7/10 | **日期**：—
+- **一句话贡献**：（仅标题，未精读）
+- **关键技术点**：（仅标题，未精读）
+- **主要指标**：（仅标题，未精读）
 - **代码**：暂无 | **Demo**：暂无
 
 ---

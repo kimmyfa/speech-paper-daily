@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 175 篇
+共 178 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -821,6 +821,24 @@
 - **代码**：https://github.com/meituan-longcat/LongCat-AudioDiT2 | **Demo**：暂无
 
 ---
+## [Hojo-TTS-Light V2 Technical Report](https://arxiv.org/abs/2612.20795)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：本文提出 Hojo-TTS-Light V2，一个基于自回归扩散建模（ARDM）的轻量流式零样本音色克隆 TTS 系统，针对离散语音 token 量化丢失声学细节、连续特征自回归易受曝光偏差与累积漂移影响的问题。模型以冻结 Audio-VAE 将 24kHz 音频编码为 12.5Hz、64 维连续 latent，由 80M 参数的 Qwen3 剪枝主干自回归建模，经 DiT 流匹配头生成 late
+- **关键技术点**：离散 token 类 AR TTS（CosyVoice、IndexTTS）依赖 RVQ/FSQ 量化，训练复杂或码本容量受限，且离散采样阻断梯度，使 LLM 与声码器只能割裂优化；现有连续特征方法虽免量化，却受曝光偏差与表征漂移制约，在轻量模型上稳定性尤难保证。
+- **主要指标**：- Seed-ZH CER 1.19%、Seed-EN WER 1.85%、LS-PC WER 1.96%、Seed-Hard CER 14.67%，克隆类全集最优（PocketTTS EN 1.86%、CuteTTS EN 2.36%） - SIM：Seed-ZH 0.754、Seed-EN 0.
+- **代码**：https://github.com/HojoAI/Hojo-TTS-Light-V2 | **Demo**：暂无
+
+---
+## [AFTER: Intrinsic Alignment Feedback for Robust and Alignment-Aware Text-to-Speech](https://arxiv.org/abs/2612.21839)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：针对自回归TTS在全双工对话中的两大痛点——难文本/长文本下漏字、重复、提前终止，以及打断时系统不知已说到何处——本文提出AFTER框架：完全冻结预训练模型，为每个注意力头拟合三分量高斯混合隐马尔可夫模型（GMM-HMM），在线提取内在对齐反馈。ACI²用推断文本位置生成软掩码引导解码，轻量校准器复用同一状态映射物理时间戳。四个AR-TTS家族上，困难输入识别错误相对raw解码最多降25.7%（英
+- **关键技术点**：ELLA-V、RALL-E等对齐监督训练需外部音素对齐且重训成本高，大规模TTS系统很少采用；ACI/LACI的硬注意力窗会抑制窗口外有用注意力，LACI回滚修复还需缓冲音频、损害流式低延迟；外部强制对齐器要求完整语音、额外部署开销，均无法兼顾鲁棒性与进度跟踪。
+- **主要指标**：- 英文hard WER：VoxCPM2 9.56%→7.10%，Qwen3-TTS-1.7B 7.93%→6.87%（相对raw最高降25.7%） - 中文hard CER：VoxCPM2 6.58%→3.60%，CosyVoice3-RL 3.73%→2.69%（相对降最高45.2%）；普通集与
+- **代码**：https://x-lance.github.io/AFTER/ | **Demo**：https://x-lance.github.io/AFTER/
+
+---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)
 
 - **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-07-19
@@ -1575,5 +1593,14 @@
 - **关键技术点**：病理语音构音不精确、时长异常，硬转录文本接口会把识别错误直接灌入合成端；而端到端 S2S 需同时从受损语音恢复目标词并重建韵律，负担过重。已有方法把语言对齐与声学渲染耦合在同一离散瓶颈上，难以兼顾内容忠实与自然度。
 - **主要指标**：- TORGO WER：CP-DSR(CosyVoice2) 30.43%（0.3043），较最强基线 Fine-tuned ASR-TTS 40.51% 绝对降 10.08、相对降 24.9% - UASpeech WER：CP-DSR 57.38%，优于 EA-VAE 62.19%（绝对降 4.
 - **代码**：暂无 | **Demo**：https://mors20.github.io/CP-DSR/
+
+---
+## [Irodori-TTS v5 Technical Report](https://arxiv.org/abs/2612.20156)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：本文提出开源日语TTS系统Irodori-TTS v5，针对现有开放模型汉字多音误读频发、日语表现力控制欠缺的问题。采用流匹配扩散Transformer生成32维语义对齐audio VAE的连续latent，单模型统一零样本音色克隆（≤120秒参考）、文本描述voice design、风格caption、文内标签与录音续写五种控制。训练数据约12.3万小时，caption/tag由微调的Qwen3
+- **关键技术点**：当前开放TTS多为离散token自回归语言模型；日语汉字读音高度依赖上下文，模型不经phonemizer直读原文时多音误读成为特征性错误，且voice/style自然语言控制在日语上远落后于英中。
+- **主要指标**：- 朗读准确率（无参考）：95.09%，超次优Fish Audio Drama 3的92.88%达2.21个百分点；有参考95.00% vs 94.03% - 特殊读法准确率：88.60%，显著高于全部基线（最高83.01%）；Text CER 3.96% - 音色克隆：参考1条至120秒，CAM+
+- **代码**：https://github.com/Aratako/Irodori-TTS | **Demo**：暂无
 
 ---

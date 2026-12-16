@@ -1,6 +1,6 @@
 # SPEECH LM CODEC（按评分降序）
 
-共 46 篇
+共 47 篇
 
 ## [EntangleCodec: A Unified Discrete Audio Tokenizer via Semantic-Acoustic Entanglement](https://arxiv.org/abs/2606.02739)
 
@@ -414,5 +414,14 @@
 - **关键技术点**：Opus/EVS 等传统码率多在数 kbps 以上；SoundStream、EnCodec、DAC、BigCodec 等波形域神经码本计算代价大；APCodec、MDCTCodec、Spectral Codec 虽在频谱域降低建模负担但码率仍偏高；WavTokenizer、Mimi、SNAC 用较复杂结构压码率；FlowMAC、FMelCodec 用流匹配迭代精修但增加推理步数；SemantiCodec、FocalCodec 靠大预训练模型降码率却使模型体积暴涨并牺牲声学细节。
 - **主要指标**：（325 bps）： - 参数量：19.67 M（最低） - MACs：1.93 G（最低） - RTF：GPU 0.006（156.37× 实时，RTX 3090）；CPU 0.120（8.36× 实时，Xeon E5-2680 v3） - test-clean：ViSQOL 3.80、LSD 0
 - **代码**：暂无 | **Demo**：https://redmist328.github.io/UMelCodecdemo/
+
+---
+## [EchoSeal: Robust Message-Conditioned Generative Speech Watermarking across Frozen Neural Vocoders](https://arxiv.org/abs/2612.21367)
+
+- **方向**：语音前端 | **子方向**：Codec | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：EchoSeal 针对冻结神经声码器难以在不重训的前提下扩展溯源水印能力的问题，提出轻量消息条件化生成水印框架：三层 MLP 将 16-bit 二进制消息编码为连续水印 token，经门控交叉注意力把消息条件化残差注入冻结声码器中间特征，配合时间广播与 logit 共识解码实现鲁棒恢复。在 BigVGAN/DiffWave/HiFi-GAN 上干净语音比特准确率达 100%/99.95%/99.6
+- **关键技术点**：现有语音水印要么是 AudioSeal、WavMark 等波形级后处理，无法利用合成器内部声学表征；要么如 GROOT 与扩散生成机制深度绑定。预训练声码器被部署为固定合成器，全量微调代价高且会改变合成行为，缺乏跨异构冻结声码器的可复用生成内水印接口。
+- **主要指标**：- 干净比特 ACC：BigVGAN 100%、DiffWave 99.95%、HiFi-GAN 99.68% - 鲁棒性平均 ACC：16 种声学攻击 0.9810-0.9912；14 种 codec（MP3/Opus/AAC/EnCodec）0.9703-0.9820；复合攻击 0.9525-0
+- **代码**：暂无 | **Demo**：暂无
 
 ---

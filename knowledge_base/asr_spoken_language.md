@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 129 篇
+共 131 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -587,6 +587,15 @@
 - **代码**：暂无 | **Demo**：暂无
 
 ---
+## [cohere-transcribe-2.0: Robust speech recognition with timestamps](https://arxiv.org/abs/2612.19230)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：开源ASR长期需要在转写、词级时间戳与强制对齐三者间拼凑不同模型，且时间戳在噪声/混响下急剧退化。本文提出cohere-transcribe-2.0家族（2B与0.5B参数，支持14语言，Apache 2.0），基于FastConformer编码器+轻量AED解码器重设计，在同一次encoder前向中以80ms CTC粗对齐+10ms边界头细化输出词级时间戳，编码器还可独立充当强制对齐器。2B模型
+- **关键技术点**：此前开源ASR、时间戳、强制对齐三个任务的SOTA分属不同模型；WhisperX、Qwen3-ASR等需外挂独立对齐器，Nemotron-3.5的CTC头无精化机制。80ms encoder帧限制时间戳分辨率，且现有对齐器在强噪声/混响下词边界误差可达0.3-2.7秒，同时精度-吞吐难以兼顾。
+- **主要指标**：- 短-form英文WER：9集平均4.97%，开源第一、总榜第三（nano 5.77%仅0.5B） - 时间戳：FA-Bench ASR+TS词级F1@20ms平均68.5%（TIMIT clean 73.8%），开源第一且强于多数商用API；最难噪声/混响下仍达46.8-68.6%，远超竞品（<
+- **代码**：https://huggingface.co/CohereLabs/cohere-transcribe-2.0 （权重，Apache 2.0；另见 -nano） | **Demo**：暂无
+
+---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)
 
 - **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-09-01
@@ -1161,5 +1170,14 @@
 - **关键技术点**：非洲口音英语在商业识别器上错误率显著偏高，而离线个人助手受手机算力与内存限制无法部署大模型；现有口音适配研究多用云端大模型全量微调，缺少"小模型+端上持续学习"的完整可部署链路，且微调常以牺牲通用英语为代价。
 - **主要指标**：- small.en+LoRA s=0.5 东非WER：0.153（stock为0.279，绝对降0.126） - 关键对比：244M适配后超过809M的large-v3-turbo清理口径（0.153 vs 0.163），且优于769M medium全量微调（0.178） - LibriSpeec
 - **代码**：https://github.com/JosephWalusimbi-eng/AURA-app/releases/tag/v0.1.1 | **Demo**：https://josephwalusimbi-eng.github.io/AURA-app/
+
+---
+## [RepMAP: Representation-Space MAP Training for ASR-Oriented Speech Enhancement](https://arxiv.org/abs/2612.20486)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：针对语音增强处理伪影反而恶化ASR的问题，提出RepMAP：在冻结编码器表示空间中的最大后验训练目标，把常规表示MSE重释为ML估计，再以"部分含噪参考"表示为中心的条件先验与之组合，仅两个MSE项、推理零开销。TF-GridNet+DNS3下Whisper WER从4.43%降至3.69%（相对16.7%），未见后端收益更明显；机理上约94%-98.7%语句以轻微残余噪声换取伪影能量下降。
+- **关键技术点**：传统增强目标侧重降噪与信号重建，与下游识别错位：非线性增强引入伪影、破坏识别线索，增强指标提升未必降低WER。联合训练与mimic loss又把增强耦合到训练期识别器；SSL表示MSE本质是干净参考的极大似然匹配，无先验约束，易为"绝对干净"引入新失真。
+- **主要指标**：- WER（TF-GridNet+DNS3，[-5,15]dB）：HuBERT 3.28%、Parakeet 3.19%、Whisper 3.69% - WER（WHAM!失配）：HuBERT 6.97%、Whisper 5.90%；CoFi-Lite低SNR段Whisper由18.78%降至16.
+- **代码**：暂无（承诺录用后开源） | **Demo**：暂无
 
 ---
