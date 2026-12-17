@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 131 篇
+共 132 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -594,6 +594,15 @@
 - **关键技术点**：此前开源ASR、时间戳、强制对齐三个任务的SOTA分属不同模型；WhisperX、Qwen3-ASR等需外挂独立对齐器，Nemotron-3.5的CTC头无精化机制。80ms encoder帧限制时间戳分辨率，且现有对齐器在强噪声/混响下词边界误差可达0.3-2.7秒，同时精度-吞吐难以兼顾。
 - **主要指标**：- 短-form英文WER：9集平均4.97%，开源第一、总榜第三（nano 5.77%仅0.5B） - 时间戳：FA-Bench ASR+TS词级F1@20ms平均68.5%（TIMIT clean 73.8%），开源第一且强于多数商用API；最难噪声/混响下仍达46.8-68.6%，远超竞品（<
 - **代码**：https://huggingface.co/CohereLabs/cohere-transcribe-2.0 （权重，Apache 2.0；另见 -nano） | **Demo**：暂无
+
+---
+## [Note to Self: Grounded Entity Memory for Conversational ASR](https://arxiv.org/abs/2612.23471)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：对话场景实体无法预先枚举，而把系统自身历史假设作文本上下文回填不仅无增益、跨域时甚至有害。本文提出假设写入记忆HWM：在冻结speech-LLM的共享文本-音频嵌入空间中，从模型自身ASR假设在线提取实体写入实体存储，轻量检索头用投影音频帧查询存储，将匹配条目作为软token注入解码。无需预知词表或ground-truth前轮，batch与流式统一支持。仅新增4.5M可训练参数，Fisher干净条
+- **关键技术点**：对话ASR是开放世界的，有用实体只在通话中出现。现有偏置与上下文方法依赖有限预设词表；论文量化发现相同音频下ground-truth前轮文本仅带来约1%相对WER降低，用系统自身转录替代从未显著帮助且跨类型时有害。多话语音频拼接还受训练上下文长度限制，长前缀引发删除错误。
+- **主要指标**：- Fisher batch：HWM 9.04/12.07（clean/10dB），无上下文基线10.40/14.14，降1.36/2.07点，相对WERR 13.1% - AgentCalls：11.28/21.94，基线12.00/22.93，降0.72/0.99点 - Canary跨骨干：Fi
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Soft Posterior Speaker Injection for Multi-Talker Speech Recognition](https://arxiv.org/abs/2609.01287)

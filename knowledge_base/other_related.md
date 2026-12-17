@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 195 篇
+共 196 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -711,6 +711,15 @@
 - **关键技术点**：TTS 的 WER/SpkSim 已趋饱和，瓶颈转向韵律、情感、自然度等高阶表现力评估。MOS 预测器（UTMOS、NISQA 等）只回传不可解释标量；专有多模态 LLM 昂贵、封闭且不可训练；现有专用语音奖励模型（SpeechJudge、WavReward、SQ-LLM）局限于 pointwise/pairwise，输入基数在设计期固定，且对候选顺序敏感，独立成对比较无法保证全局排序传递性。更现实的是，listwise 人标极难获取，专家标注几乎全是成对形式。
 - **主要指标**：- 分数一致性：LISTEN-General SFT+GRPO w/TPD 达 Pearson 0.397、ICC 0.397，与人类评分者一致性上限仅差 0.025。 - 排序一致性：无 TPD 时 Spearman 0.317，较 Gemini-3-Pro listwise（0.217）提升 4
 - **代码**：承诺将 TTS GRPO 配方合入 ms-swift 开源，扩展版见 https://doi.org/10.5281/zenodo.25115395 | **Demo**：暂无
+
+---
+## [Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry](https://arxiv.org/abs/2612.25128)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：音频大模型能命名单个音符，却在音程、和弦、旋律轮廓等相对音高关系上系统性失败：GPT-6.3 Astra判断音高方向达85.0%，但音程题仅13.3%，大三和弦识别率为0%。作者指出瓶颈是结构性的——音频token缺乏对数频率平移对称性。为此提出Pitch-RoPE旁路：仅36M参数、零额外上下文token，融合音高旋转编码、三阶chroma双谱与问题条件门控。在Qwen2.5-Omni-7B上将
+- **关键技术点**：前沿音频模型（Qwen-3.5 Omni Plus单音命名91.6%）与微调后的Qwen2.5-Omni-7B（12项相对任务仅36.3%）均无法泛化相对音高推理，根因在于移调不变性缺失（大/小三和弦共享同一组两两音程{3,4,7}）、模型依赖绝对音高减法捷径，以及同一音频在不同问题下需选择性调用音高流以免干扰语音与音色。
+- **主要指标**：- PitchBench相对音高（12任务）：51.9%±2.5，vs同数据SFT 36.3%（+15.6） - PitchBench和声（4任务）：53.5%±4.4，vs SFT 23.2%（+30.3） - 官方音程题D6：92.2%，vs GPT-6.3 Astra 13.3%（+78.9）
+- **代码**：https://github.com/Haochen-Luo/pitch-rope | **Demo**：https://haochen-luo.github.io/pitch-rope
 
 ---
 ## [Speech Entrainment in Multi-Party Conversations with a Digital Agent](https://arxiv.org/abs/2607.22939)

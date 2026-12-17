@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 355 篇
+共 358 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -162,6 +162,15 @@
 - **关键技术点**：标准普通话ASR已趋成熟，但真实语音方言众多，方言类别判定与内容转写仍是难点。既有研究使用各方言语料但清单、训练资源与评测集各不相同，缺乏公开可复现、可公平比较的统一平台，同时需评测"识别方言"与"准确转写"两种相关但不同的能力。 **任务与数据：** 16个方言标签，数据约320小时（每方言约20小时），分参考集、开放评测集、隐藏评测集，三集严格说话人不相交，真值转写全部人工生成并质检。识别用macro ACC，ASR用macro CER；每任务设受限与开放双赛道。基线基于Qwen3-ASR-1.7B，LoRA只更新语言模型，把"方言标签+转写"统一为条件生成任务，开放集达到53.62% A
 - **主要指标**：- 识别macro ACC：scy919 83.19%＞Optima 78.47%＞zenava.ai 73.42%（基线53.62%） - ASR macro CER：TeleASR 11.08%＜Mlslabs 11.22%＜Kyoto-Tsinghua 11.75%（基线18.10%） - 方
 - **代码**：https://github.com/ASLP-lab/ChinaVoices-Challenge | **Demo**：https://aslp-lab.github.io/ChinaVoices-Challenge/
+
+---
+## [AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://arxiv.org/abs/2612.23279)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：9/10 | **日期**：2026-12-14
+- **一句话贡献**：针对现有语音深度伪造检测器同时改动前端、后端、数据与增强导致泛化因素无法归因的问题，本文提出AASIST4：以W2V-BERT 2.0为前端、扩展AASIST图后端为分类器，在42个语料库、41种语言、26,222小时数据上训练。系统在15个公开基准上取得4.05%池化micro EER，比最佳已发布检测器（16.3%）低四倍，在20个测试集上16个居首。基于80余个对照训练模型的大规模研究进一步
+- **关键技术点**：主流检测器多在ASVspoof 2019 LA单一语料上训练，跨域时池化EER恶化至10-44%；新系统同时更换前端、后端、训练数据与增强且评分口径不一、检查点常不公开，社区无法判定哪些设计真正驱动泛化，也缺乏统一的大规模对照证据。
+- **主要指标**：- 15基准池化EER：micro 4.05% / macro 2.15%，比最佳已发布系统（XLSR-SLS，16.3%）低约4倍（绝对差12.25个百分点） - 代表性单集EER：ASVspoof 2019 LA 0.05%、CD-ADD与DFADD 0.00%、ADD2023 R1 0.97%
+- **代码**：https://github.com/lab260ai/AASIST4 | **Demo**：https://bitmanagerai-speech-lab.github.io/aasist4_release/
 
 ---
 ## [DAMOS: Learning Distortion-Aware Speech Quality Assessment through Explicit Distortion Localization](https://arxiv.org/abs/2608.21176)
@@ -1449,6 +1458,15 @@
 - **关键技术点**：LALM语音输出的情感与风格控制不及专用TTS；token级在线蒸馏要求师生表示兼容，而不同语音tokenizer在序列长度、codebook结构与时间分辨率上差异巨大，无法直接匹配输出分布。
 - **主要指标**：- VStyle Overall：Fun-Audio-Chat-8B达4.14（Base 3.82，+8.4%），StepAudio2-mini达3.49（Base 3.20，+9.1%） - EchoMind VES：4.34（+5.6%）与4.23（+4.4%）；EmoAlign 42.48，S
 - **代码**：暂无 | **Demo**：https://mm-speech.github.io/WaveRL/
+
+---
+## [Bridge-Duplex: Bridging Semantic and Generative Streams for Full-Duplex Speech-to-Speech Dialogue](https://arxiv.org/abs/2612.23558)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-15
+- **一句话贡献**：针对全双工语音对话中语义状态难以跨轮次持久维护并有效指导连续生成的问题，本文提出 Bridge-Duplex：在共享因果时间轴上并行运行语义流与生成流，通过桥接注意力（Bridge Attention）让生成流检索持久语义记忆，并以 Dialogue NextLat 正则化语义状态演化。进一步提出受 MiniMax 稀疏注意力启发的选择性桥接注意力，在几乎不损失性能的前提下降低推理开销。在 MTR
+- **关键技术点**：级联管线（ASR→LLM→TTS）存在组件级延迟且丢失副语言信息，端到端全双工模型在知识密集与复杂推理上仍落后文本 LLM；现有语义增强方法未解决对话级语义状态如何跨轮持久、如何持续影响生成、如何随交互演化三个问题。
+- **主要指标**：- MTR-DB 对话质量：BD(F-Actor) 3.03、BD(Moshi) 3.01，对比 F-Actor 2.73、Moshi 1.99（+0.30/+1.02） - MTR-DB 上下文一致性：BD(Moshi) 4.34 vs Moshi 2.64（+1.70）；BD(F-Actor) 
+- **代码**：暂无 | **Demo**：https://anonymous77077.github.io/Bridge-Duplex_Demo/
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
@@ -3194,6 +3212,15 @@
 - **一句话贡献**：语音助手在全双工对话中需即时识别合成与重放攻击，但现有 ALLM 评测集中于音频深伪检测（ADD），几乎忽视重放攻击检测（RAD）：二分类"作弊"判定可能只靠合成线索得出，掩盖重放盲区。本文提出 ReplayBench 三级音频问答基准——L1 独立判断来源/呈现/真实性，L2 四分类联合识别，L3 度量跨任务一致性。评测五个 ALLM 零样本与 EchoFake 任务级 SFT：联合 macro
 - **关键技术点**：人声与合成语音均可被重放，物理重放会引入设备、麦克风与混响线索，同时遮蔽合成痕迹（ReplayDF 上 W2V2-AASIST EER 从 4.7% 升至 18.2%）。此前 ALLM 的 ADD 评测用单一真伪判定，无法回答模型是否真正"认出重放"，且跨库泛化能力未知。
 - **主要指标**：- L2 联合 macro-F1（EchoFake Open）：SFT 后均值 69.33%（零样本 13.52%），Step-Audio-2-mini 最高 81.03%，较 ReplayFactor 高 4.59 点，增益几乎全部来自 RR 类 - 跨库联合识别：SALMONN-2 在 Repl
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Who Speaks, How They Feel, and What Lies Between: TriAD for Speaker-Emotion Disentanglement](https://arxiv.org/abs/2612.23634)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：说话人身份与情感共享声学线索，导致说话人验证（SV）对情感敏感、情感识别（SER）受说话人干扰，联合训练并不天然解耦二者。本文提出TriAD（三嵌入对抗解耦）框架：在冻结SSL骨干（768维均值池化特征）上并联说话人/情感/残差三个MLP编码器，通过双向GRL对称对抗、双交叉干扰监督对比学习与残差重建独立性正则实现解耦。在7语料训练、IEMOCAP留出测试下，EER较Joint-MTL降低2.25
+- **关键技术点**：SV与SER共享韵律、频谱等声学线索，单任务表征互相污染；现有多数联合解耦工作只面向SER或说话人识别单侧（如EX-Vector、EmoSpeechAuth），HCLD的两任务表征缺乏专用残差路径容纳两种监督属性之外的变化，联合MTL亦不提供显式解耦机制。
+- **主要指标**：- EER（WavLM/HuBERT/WavJEPA/wav2vec2骨干）：28.38/27.07/28.07/33.54% - UAR：58.84/56.81/56.23/46.80% - JBSR：36.44/37.84/39.51/29.76%，较Joint-MTL提升3.32–6.52个百
 - **代码**：暂无 | **Demo**：暂无
 
 ---

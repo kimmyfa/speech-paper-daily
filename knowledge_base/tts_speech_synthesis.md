@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 178 篇
+共 179 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -1602,5 +1602,14 @@
 - **关键技术点**：当前开放TTS多为离散token自回归语言模型；日语汉字读音高度依赖上下文，模型不经phonemizer直读原文时多音误读成为特征性错误，且voice/style自然语言控制在日语上远落后于英中。
 - **主要指标**：- 朗读准确率（无参考）：95.09%，超次优Fish Audio Drama 3的92.88%达2.21个百分点；有参考95.00% vs 94.03% - 特殊读法准确率：88.60%，显著高于全部基线（最高83.01%）；Text CER 3.96% - 音色克隆：参考1条至120秒，CAM+
 - **代码**：https://github.com/Aratako/Irodori-TTS | **Demo**：暂无
+
+---
+## [Small Enough for One Core: Multilingual Streaming TTS with 4.6M Parameters](https://arxiv.org/abs/2612.24460)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-15
+- **一句话贡献**：本文提出仅460万参数的多语言流式TTS系统，解决大模型克隆TTS需GPU、小模型仅支持单语言固定音色且必须整句输入的两难。架构含音素编码器、时长/韵律预测器、声学栈与可微软源-滤波器声码器，声音与语言以嵌入表行注入，123小时免费授权数据训练8语言88音色。平均WER 2.4%，单核CPU达16–69倍实时、首音频延迟13–32毫秒；5.0M克隆变体在零样本WER上优于XTTS-v2与OmniV
+- **关键技术点**：XTTS-v2、OmniVoice等克隆系统需数亿参数与GPU；1–20M级CPU模型则单语言、固定音色、非流式。三大障碍：同一权重须容纳8语言发音与88音色而无双语数据；整句注意力在部分文本下输出不一致；无网络上采样时帧内数百参数须承载全部声学属性。
+- **主要指标**：- 平均WER：2.37%（阿拉伯语最差5.1%，西班牙语最优0.8%） - 推理：单核16–69倍实时，首音频13–32ms - 对比Piper（≤16M）：WER低0.92点；对比MMS-TTS（36.3M）：低6.73点 - 零样本克隆：mean WER 2.5%/3.7% vs XTTS-v
+- **代码**：https://github.com/andrijaster/small_tts | **Demo**：https://arxiv.org/audio/2612.24460
 
 ---
