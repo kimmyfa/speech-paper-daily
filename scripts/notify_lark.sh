@@ -1,8 +1,9 @@
 #!/bin/bash
-# 飞书通知封装：使用「SSE小组」群内应用发送每日论文速递通知。
+# 飞书通知封装：bot 私信「柯善发」（P2P）。
 # 用法: notify_lark.sh YYYY-MM-DD [--force]
-# 说明: 必须使用 ~/.lark-cli 配置（应用 cli_aae2b74130789bd3，已在群内），
-#       禁止使用 vagent runtime-home 默认配置（cli_aac993d952a3dbed，不在群内，报 230002）。
+# 说明: 必须使用 ~/.lark-cli 配置（应用 cli_aae2b74130789bd3）。
+#       2026-12-17 起改为私信：原「SSE小组」群已解散（发送报 232009 chat dissolved）。
+#       如日后建新群，设 LARK_CHAT_ID=oc_xxx 即切回群发。
 set -euo pipefail
 
 DATE="${1:-}"
@@ -17,7 +18,8 @@ fi
 
 LARK_CLI="${LARK_CLI:-$HOME/.config/vagent/runtime-home/lark-cli/darwin-arm64/lark-cli}"
 LARK_CONFIG_DIR="${LARK_CONFIG_DIR:-$HOME/.lark-cli}"
-CHAT_ID="${LARK_CHAT_ID:-oc_6167c48a3ad5662413abab93b359d183}"
+CHAT_ID="${LARK_CHAT_ID:-}"
+USER_OPEN_ID="${LARK_USER_OPEN_ID:-ou_8e21bc3c2e4f28a104e8c6b6995fa965}"
 SENTINEL="$HOME/.vagent-speech/log/.notified_$(echo "$DATE" | tr -d '-')"
 FORCE="${2:-}"
 FORCE_BOOL=0
@@ -38,8 +40,13 @@ MSG=$(printf '📚 语音论文速递（%s）%s🔗 GitHub链接：https://githu
 APPID=$(LARKSUITE_CLI_CONFIG_DIR="$LARK_CONFIG_DIR" "$LARK_CLI" config show 2>/dev/null | grep '"appId"' | head -1 | sed -E 's/.*"appId"[^"]*"([^"]+)".*/\1/' || true)
 echo "[notify_lark] 使用应用: ${APPID:-unknown}（应为 cli_aae2b74130789bd3）"
 
+if [ -n "$CHAT_ID" ]; then
+  DEST_ARGS=(--chat-id "$CHAT_ID")
+else
+  DEST_ARGS=(--user-id "$USER_OPEN_ID")
+fi
 if LARKSUITE_CLI_CONFIG_DIR="$LARK_CONFIG_DIR" "$LARK_CLI" im +messages-send \
-   --chat-id "$CHAT_ID" --msg-type text --text "$MSG" --as bot; then
+   "${DEST_ARGS[@]}" --msg-type text --text "$MSG" --as bot; then
   mkdir -p "$HOME/.vagent-speech/log"
   touch "$SENTINEL"
   echo "[notify_lark] 通知发送成功，哨兵已写入 $SENTINEL"
