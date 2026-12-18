@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 132 篇
+共 133 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -1188,5 +1188,14 @@
 - **关键技术点**：传统增强目标侧重降噪与信号重建，与下游识别错位：非线性增强引入伪影、破坏识别线索，增强指标提升未必降低WER。联合训练与mimic loss又把增强耦合到训练期识别器；SSL表示MSE本质是干净参考的极大似然匹配，无先验约束，易为"绝对干净"引入新失真。
 - **主要指标**：- WER（TF-GridNet+DNS3，[-5,15]dB）：HuBERT 3.28%、Parakeet 3.19%、Whisper 3.69% - WER（WHAM!失配）：HuBERT 6.97%、Whisper 5.90%；CoFi-Lite低SNR段Whisper由18.78%降至16.
 - **代码**：暂无（承诺录用后开源） | **Demo**：暂无
+
+---
+## [Better Selection, Worse Recognition? Joint Relative and Absolute Supervision for N-Best ASR Distillation](https://arxiv.org/abs/2612.26096)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-17
+- **一句话贡献**：论文发现N-best知识蒸馏存在"选择-识别背离"现象：listwise KL蒸馏使transducer在15候选中把正确转译排到第一，但自由解码时反而大量漏读（诊断集CER从6.16%升至8.60%，44个严重案例目标句对数似然从-4.63崩到-51.58 nats）。作者提出联合相对与绝对监督：在KL排序损失外加入融合目标的Top-1 NLL项，恢复绝对似然锚定。在72M Zipformer 
+- **关键技术点**：N-best蒸馏只在候选列表内部做相对排序，学生模型可生成从未进入列表的输出，导致分布位移：列表内选择变好而自由解码崩溃。现有listwise KD忽视了目标序列的绝对概率下界，学生甚至偏好自身产生的错误短输出，且该失效模式在不同种子间可复现。
+- **主要指标**：- Core-5 CER：No KD 7.02%，纯KL 8.13%，联合KL+Top-1 NLL 6.68% - All-8 CER：联合6.68%方案达8.10%（No KD 8.49%，纯KL 9.49%）；AISHELL-4 14.82% - 严重漏读事件：纯KL 1,995次，仅Top-1
+- **代码**：暂无 | **Demo**：暂无
 
 ---

@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 196 篇
+共 199 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -1764,5 +1764,32 @@
 - **关键技术点**：现有检测器只针对语音deepfake或AI音乐单一类型，音效完全空白；真实音频到达用户前经历压缩、重采样、编辑等多轮变换，低误报约束下检测率骤降；而鲁棒的SSL基础模型需数GB显存，迫使数据上云，端侧部署不可行。
 - **主要指标**：- 基线最优Wav2Vec2-BERT：平衡总体AUROC 0.94、EER 0.13，TPR@0.5%FPR仅0.39；语音子集TPR低至0.06 - LCNN+Rubato：总体TPR@0.5%FPR由0.26升至0.39（+13点），音乐0.45→0.58、音效0.46→0.61，AUROC/
 - **代码**：暂无（承诺论文接收后开源复现脚本） | **Demo**：暂无
+
+---
+## [Audio-Compass: Reference-free Component-wise Evaluator for Audio-Text Semantic Alignment](https://arxiv.org/abs/2612.26688)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-17
+- **一句话贡献**：针对现有音频-文本对齐指标只关注"出现了什么声音"、忽视"声音如何呈现及时间关系"、且分量级评估方法（如X-ACE）依赖昂贵人工参考文本的问题，本文提出Audio-Compass：基于Qwen3-Omni-30B-A3B构建的30B免参考分量级音频评委，对声音事件、声源、声学属性、时间关系四个语义分量及总体对齐打分，并输出结构化理由。团队先用"感知-推理"级联管线构建Compass-105k训练集
+- **关键技术点**：BLEU/CIDEr等词面指标只度量文本重叠，CLAPScore难以捕捉细粒度语义；X-ACE虽能做分量级评估但需要人工参考caption，而生成音频通常无参考可用。现有指标系统性漏检"如何发声"（属性）与"何时发生"（时间关系）类错误。
+- **主要指标**：- Compass-Hallucination成对准确率：声学属性81.25%、时间关系79.93%、宏平均87.27%，均为免参考方法最高 - 关键对比：宏平均较最强免参考基线Qwen3-Omni(FLEUR)的84.89%提升2.38个百分点；时间关系较MS-CLAP的45.60%提升34.33
+- **代码**：暂无（计划ICLR 2027评审结束后开源模型、Compass-105k数据集与评测代码） | **Demo**：暂无
+
+---
+## [SyDH: An Audiovisual Speech Corpus of Audio-Driven Digital Humans](https://arxiv.org/abs/2612.26353)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-17
+- **一句话贡献**：本文发布 SyDH——首个面向语音感知与识别研究的音频驱动数字人（audio-driven talking-head）视听语料库。语料以 GRID 句子语音为驱动源，通过工业级流水线（Character Creator 4 建模 + NVIDIA Audio2Face 生成 52 维 ARKit blendshape + Unity 1080p/60fps 渲染）合成 27,200 段 3 秒视频
+- **关键技术点**：音频驱动数字人已大量部署于视频通话、客服等场景，但现有说话人头像数据集（VOCA、MEAD、DDH-QA 等）多服务于美学生成，合成流程重观感轻功能性，缺乏可系统研究"合成视觉语音如何影响人类/机器语音理解"的公开视听语料；真实人脸数据又涉及肖像权与采集成本问题。
+- **主要指标**：- 视频质量：CPBD 0.537、NIQE 10.77、VSFA 3.46/5、SimpleVQA 4.17/5、UVQ 4.22/5 - 唇音同步：LSE-C 4.20、LSE-D 8.96 - 表情消融平均 WER：k=0 时 7.92% → k=1.75 时 2.12%（最优区间 k≈1.2
+- **代码**：https://github.com/mtec-TUB/SyDH | **Demo**：暂无
+
+---
+## [Structured Cross-Modal Bottleneck for Robust Active Speaker Detection](https://arxiv.org/abs/2612.26002)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-17
+- **一句话贡献**：本文针对主动说话人检测（ASD）中现有模型过度依赖唇部运动形成"捷径偏置"、在遮挡与模糊等退化场景下性能骤降的问题，提出结构化跨模态信息瓶颈框架：将视觉特征经双 MLP 投影拆分为说话人相关与无关两个子空间，并以三个互信息目标（最大化与音频的对齐、最小化无关分量泄漏、最小子空间冗余）结合随机掩码训练加以正则。模型仅 1.07M 参数、0.62G FLOPs，在 Columbia/Talkies/W
+- **关键技术点**：TalkNet、LoCoNet 等 ASD 方法虽精度较高，但主要依赖唇部区域这一强判别局部特征，形成捷径学习；一旦出现唇部遮挡、模糊或跨域分布偏移，性能大幅崩塌（如 TalkNet 在 Columbia 唇部 COCO 遮挡下跌 29.2 点）。轻量方法 Light-ASD/LR-ASD 改善了泛化但未从表征结构上消除对固定区域的依赖。
+- **主要指标**：- AVA-ActiveSpeaker in-domain mAP：93.9%（Light-ASD 复现 93.6，基本持平） - 跨域（无微调）：Columbia F1 85.1、Talkies mAP 89.2、WASD mAP 85.6，较最强基线 LR-ASD/Light-ASD 分别 +2
+- **代码**：暂无 | **Demo**：暂无
 
 ---

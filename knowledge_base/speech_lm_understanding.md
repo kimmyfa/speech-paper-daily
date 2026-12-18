@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 358 篇
+共 360 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1467,6 +1467,24 @@
 - **关键技术点**：级联管线（ASR→LLM→TTS）存在组件级延迟且丢失副语言信息，端到端全双工模型在知识密集与复杂推理上仍落后文本 LLM；现有语义增强方法未解决对话级语义状态如何跨轮持久、如何持续影响生成、如何随交互演化三个问题。
 - **主要指标**：- MTR-DB 对话质量：BD(F-Actor) 3.03、BD(Moshi) 3.01，对比 F-Actor 2.73、Moshi 1.99（+0.30/+1.02） - MTR-DB 上下文一致性：BD(Moshi) 4.34 vs Moshi 2.64（+1.70）；BD(F-Actor) 
 - **代码**：暂无 | **Demo**：https://anonymous77077.github.io/Bridge-Duplex_Demo/
+
+---
+## [How Synthetic Sounds Steer Chain-of-Thought in Large Audio-Language Models](https://arxiv.org/abs/2612.25904)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-17
+- **一句话贡献**：本文发现非语音音频并非只会干扰大音频语言模型（LALM），而是可以双向引导其显式推理：在10个开源LALM上，1秒静音常抑制思维链（CoT）输出，而选定的1秒合成音无需任何文本指令即可恢复甚至增强CoT。机制分析表明有效声音沿文本"逐步思考"指令所诱发的隐层方向移动末位prompt表示，且效应主要由首输出token介导。基于该方向，作者用免梯度CMA-ES演化搜索合成出稳定诱发CoT的声音，最优设
+- **关键技术点**：既有研究把非语音音频输入视为LALM的纯破坏性失败模式，认为其只会削弱推理；同时文本CoT指令的效果已被广泛证实，但音频模态能否充当推理控制信号尚无人系统验证，缺乏行为与内部表征层面的因果证据。
+- **主要指标**：- CoT率提升（held-out）：选定声音较静音在10/12设置显著提升，最大+22.96点（Qwen3-Omni P1，recede_band1500_s0），其次+21.96（Gemma-4-12B am_1000_32）、+17.12（Qwen2.5-Omni） - 准确率提升：7/12设
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Internalizing the Unspoken: Test-Time Self-Distillation for Implicit Response Control in Speech Language Models](https://arxiv.org/abs/2612.25816)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-17
+- **一句话贡献**：针对语音大模型（SLM）在多轮口语对话中难以追踪用户未明说的隐性状态（漂移的情绪、变化的韵律、早期偏好）的问题，本文提出SOFT：一种无标签的测试时自蒸馏框架，把会话状态"内化"到0.08M–0.13M的快权重中——冻结教师读全历史，短窗口学生通过匹配教师分布学习，学生生成的回复回写历史形成自增强循环。在Qwen3-Omni与MiMo-Audio两个backbone上，SOFT在情绪、韵律、长程偏
+- **关键技术点**：现有SLM依赖上下文窗口承载会话历史，长对话中未被复述的副语言线索与隐性偏好会随上下文膨胀而稀释；文本摘要式"记忆"（Memo）丢失韵律信息，而全上下文解码成本高且并非最优——缺乏一种无需标注、能把隐性状态持久化进模型参数的机制。
+- **主要指标**：- 情绪控制（DeepSeek-V4-Flash评审）：SOFT 3.55 vs 全上下文3.27（+0.28）、短窗3.15；人类评审3.64 vs 3.43 - 韵律控制：DeepSeek 3.93 vs 3.78；人类3.86 vs 3.64 - 软偏好控制：人类3.04 vs 全上下文2.1
+- **代码**：https://github.com/JensenYX/SOFT | **Demo**：暂无
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
