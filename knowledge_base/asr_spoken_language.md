@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 133 篇
+共 134 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -1197,5 +1197,14 @@
 - **关键技术点**：N-best蒸馏只在候选列表内部做相对排序，学生模型可生成从未进入列表的输出，导致分布位移：列表内选择变好而自由解码崩溃。现有listwise KD忽视了目标序列的绝对概率下界，学生甚至偏好自身产生的错误短输出，且该失效模式在不同种子间可复现。
 - **主要指标**：- Core-5 CER：No KD 7.02%，纯KL 8.13%，联合KL+Top-1 NLL 6.68% - All-8 CER：联合6.68%方案达8.10%（No KD 8.49%，纯KL 9.49%）；AISHELL-4 14.82% - 严重漏读事件：纯KL 1,995次，仅Top-1
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Chao Phraya ASR: Open Thai and Isan Speech Recognition from Public Data](https://arxiv.org/abs/2612.28904)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：针对泰语及Isan方言识别中公开语音大多缺人工转写、训练配方不透明的问题，本文提出Chao Phraya ASR（618M参数）：在15,074小时公开语音上微调开放泰语Transducer模型Pathumma ASR RNNT 0.6B，机器标签经双教师一致性过滤并统一口语拼写，微调权重再与初始权重插值得到发布模型。贪婪解码下六个公开泰语测试集加权CER达12.80%，优于起点模型14.55%与
+- **关键技术点**：现有强泰语系统部分使用私有数据训练，单项训练决策的贡献很少被量化，难以复现归因。泰语无词间空格、大量同音的标准与口语拼写并存、句中混用英文，CER评分易受拼写变体惩罚；且可下载的泰语语音几乎没有人工转写，大规模训练集必须依赖质量参差的机器标签。
+- **主要指标**：- 加权CER（六集、贪婪解码）：12.80%，较起点Pathumma 14.55%降低1.76点（95% CI 1.59–1.93） - 对比VISAI OpenSpeech（beam search）13.47%：优0.67点，且本模型不用语言模型 - Isan方言CER：7.44%→4.83%（
+- **代码**：https://huggingface.co/Mahasamut-Lab/chaophraya-asr-th-large 与 https://huggingface.co/Mahasamut-Lab/chaophraya-asr-th-edge（权重发布，无独立代码库） | **Demo**：暂无
 
 ---

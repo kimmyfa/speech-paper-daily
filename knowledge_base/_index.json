@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-18",
-  "total_papers": 1030,
+  "generated_at": "2026-12-21",
+  "total_papers": 1041,
   "min_score": 7.0,
   "by_file": {
     "tts_speech_synthesis.md": 179,
-    "asr_spoken_language.md": 133,
+    "asr_spoken_language.md": 134,
     "speech_lm_codec.md": 47,
-    "speech_lm_understanding.md": 360,
+    "speech_lm_understanding.md": 369,
     "enhancement_frontend.md": 61,
     "separation_diarization.md": 51,
-    "other_related.md": 199
+    "other_related.md": 200
   }
 }

@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 360 篇
+共 369 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1485,6 +1485,42 @@
 - **关键技术点**：现有SLM依赖上下文窗口承载会话历史，长对话中未被复述的副语言线索与隐性偏好会随上下文膨胀而稀释；文本摘要式"记忆"（Memo）丢失韵律信息，而全上下文解码成本高且并非最优——缺乏一种无需标注、能把隐性状态持久化进模型参数的机制。
 - **主要指标**：- 情绪控制（DeepSeek-V4-Flash评审）：SOFT 3.55 vs 全上下文3.27（+0.28）、短窗3.15；人类评审3.64 vs 3.43 - 韵律控制：DeepSeek 3.93 vs 3.78；人类3.86 vs 3.64 - 软偏好控制：人类3.04 vs 全上下文2.1
 - **代码**：https://github.com/JensenYX/SOFT | **Demo**：暂无
+
+---
+## [Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech](https://arxiv.org/abs/2612.28911)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-18
+- **一句话贡献**：ALICE针对全双工语音代理既要亚秒级打断响应、又要秒级推理与工具调用的核心矛盾，提出一个模块化级联语音运行时：用单一epoch索引控制器把"投机起草"与"承诺提交"解耦，并行协调全双工语音核心、语音代理、长期记忆与表现力TTS四大模块。结果显示：FDB v1.5打断响应90.5%、FDB v3不流利工具pass@1达72.0%、FDB v2对话均分4.212/5，应答轮首音频p50仅0.589s
+- **关键技术点**：端到端紧凑模型（Moshi、PersonaPlex）能以0.17–0.27s开口起话，但推理与工具能力弱（BBA仅4.4–19.1%）；朴素级联保留语言智能，却因阻塞式工具调用卡死播放、固定静音计时器误切犹豫、背景人声触发虚假轮次。句中修正、附和语与非指向性语音要求更细粒度的轮流控制，长期陪伴还需按人格隔离的记忆与稳定可控的声音。
+- **主要指标**：- FDB v1.5打断响应90.5%、附和续播98.0%，应答轮首音频0.589s p50/0.595s p90 - FDB v3工具pass@1 72.0%、Tool F1 94.1%；FDB v2对话均分4.212/5（官方Gemini-2.5-Flash评审） - 关键对比：pass@1超T
+- **代码**：https://github.com/kkcc-1/Alicization | **Demo**：暂无（模型权重见 https://huggingface.co/kkcc-x/Alice-Live ）
+
+---
+## [DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models](https://arxiv.org/abs/2612.29415)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-18
+- **一句话贡献**：全双工模型每帧都为双方音频写KV缓存，显存随时长线性增长，而既有驱逐只看新近度与注意力，忽视内容与声道。本文在两个主干MiniCPM-o 4.5与Raon-SpeechChat上分析，发现轮控token丢失代价最高、next-token损失对回复劣化失明；提出轻量L0-Gate（8193参数）在预算下与主干联合训练，推理融合gate、注意力与新近度，并以裁判判决微调（JET）。DuplexKV+J
+- **关键技术点**：商用服务只能靠滑窗或截旧限定缓存，而全双工缓存每帧含静默都追加KV，长会话需有界。现有判据源自文本LLM，刻画不了双声道交错缓存中内容与声道的代价差异；训练损失也对"仍抢轮但回复丢内容"不敏感。
+- **主要指标**：- FDB judge score：MiniCPM M=32时DuplexKV+JET 4.46（TOR=1.00），超最强基线AudioKV 4.28与Full KV 4.03；M=64得4.44（TrimKV 4.35） - Raon：M=32时+JET 3.90（TOR 0.98），3.78的
+- **代码**：https://github.com/jungwon-choi/DuplexKV | **Demo**：暂无
+
+---
+## [Streaming Contextual Biasing for On-Device Speech LLMs](https://arxiv.org/abs/2612.27663)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-18
+- **一句话贡献**：本文解决基于提示的上下文偏置依赖长实体列表时模型太大、解码太慢，无法部署到可穿戴设备的问题。作者在一个417M参数的流式语音LLM上并行推进精度与效率：精度侧先用"真实体+大量干扰项"混合列表做偏置SFT，再用偏置感知RL奖励写对列表项、惩罚错误插入；效率侧用批次共享列表、掩码列表注意力（列表仅对14层中的4层可见）与免训练逐步top-k检索。1000条列表下六个公开测试集WER相对降低10%、实
+- **关键技术点**：传统偏置方法（WFST浅融合、神经列表编码器、二次rescoring）围绕转写文本设计，无法适配直接从音频做工具调用与NLU的端到端语音LLM；现有prompt偏置语音LLM又大又离线。列表即使缓存KV，流式解码器每步仍需attend全部列表token：在先前一个每层全局注意力的端侧模型上，1000名列表使每步解码慢10倍，长列表因此完全不可用。
+- **主要指标**：- 六集均值（带1000列表）：WER 8.26% vs 无偏置RL基线9.22%（相对降10.4%），B-WER 5.45% vs 17.83%（相对降69%），实体召回94.1% - top-32检索：WER 8.39%、B-WER 6.83%，仅损1.4个B-WER点；无列表时WER 9.42
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Ungrounded Spans and Unverified Claims: Auditing and Aligning Explain-then-Decide Models for Partial Audio Deepfake Detection](https://arxiv.org/abs/2612.28147)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：8/10 | **日期**：2026-12-18
+- **一句话贡献**：针对局部音频深度伪造检测中"先解释后判决"（E2D）音频大模型的虚假定位与未验证判决问题，本文对 VeriSpoof（2.85B）与 ThinkOmni（7B）开展因果审计，发现表征-报告解离（隐状态线性可读出伪造帧 AUROC 达 0.930，但时间戳 94.5% 坍缩至 0 秒）与"声明存在性"判决捷径（488/488 移位虚假声明被接受）。进而提出 PVF* 三向忠实度指标与冻结编码器两阶段
+- **关键技术点**：司法级局部伪造检测要求判决被所引用的时间区段声学支持，但现有 E2D 模型的标准监督使"非空定位声明"与"伪造"标签完全共线，判决只检查是否写出时间戳而从不核对波形。传统音频擦除审计在多段拼接语料上被残留伪造段混淆（删除被引区段后仍有 35%–62% 文件判伪造），无法度量真实的跨度验证能力。
+- **主要指标**：- VeriSpoof 域内：IoU_nat 0.1768（Base）→0.4377（Stage A）→0.4119（2-Stage），近零起始率 94.5%→1.0%，native PVF* 1.07%→25.24%、swap ERS* 2.94%→35.44%，较最强单阶段 SFT+CF（IoU
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
@@ -3240,5 +3276,50 @@
 - **关键技术点**：SV与SER共享韵律、频谱等声学线索，单任务表征互相污染；现有多数联合解耦工作只面向SER或说话人识别单侧（如EX-Vector、EmoSpeechAuth），HCLD的两任务表征缺乏专用残差路径容纳两种监督属性之外的变化，联合MTL亦不提供显式解耦机制。
 - **主要指标**：- EER（WavLM/HuBERT/WavJEPA/wav2vec2骨干）：28.38/27.07/28.07/33.54% - UAR：58.84/56.81/56.23/46.80% - JBSR：36.44/37.84/39.51/29.76%，较Joint-MTL提升3.32–6.52个百
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [Audio-NSP: Data-Centric Semi-Autoregressive Generation for Large Audio-Language Models](https://arxiv.org/abs/2612.28142)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：大型语音-语言模型（LALM）因音频序列极长、逐token自回归解码而推理延迟高。本文提出Audio-NSP（Next Sequence Prediction），仅通过数据中心化的监督微调（SFT）——重排训练序列、追加锚点-掩码块并定制分块注意力掩码——在零参数、零结构改动下激活预训练LALM的半自回归并行生成。针对文本低熵与音频高熵造成的"解码困境"，提出模态感知动态截断：文本用严格阈值τ=0
+- **关键技术点**：LALM部署受限于音频token序列比文本长数个量级导致的解码延迟。现有方案中，原生NAR架构需从头预训练、破坏基座跨模态推理能力；MTP与投机解码虽保留骨干，但引入额外草稿头/模型带来显存开销，且轻量头难以建模连续声学映射，在音频任务上造成严重质量退化。
+- **主要指标**：- ASR平均WER：Audio-NSP 5.71%（基线4.51%，退化+1.20），MTP退化+2.14；平均加速3.11×，最高LibriSpeech-clean 3.42× - AIShell-test：WER 2.29%（+0.35）对MTP 4.72%（+2.78），加速3.17× - 
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [MMAX-ja: A Japanese Audio Benchmark that Localizes, Extends, and Audits Its Source Benchmarks](https://arxiv.org/abs/2612.28201)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：现有音频大模型（LALM）评测基准（MMAU、MMAU-Pro、MMAR）均为英文，无法评估区域语音理解，且直接翻译会退化为考本地常识而非真实听力。本文提出 MMAX-ja：含 8080 题的日语音频理解基准套件，将三大基准翻译本地化（7305 题）并以日本本土音频扩展 775 题，采用 LLM-人类双重质量门的人机协同管线构建。评测五个 LALM 表明翻译前后得分高度一致（|Δ|≤0.057），
+- **关键技术点**：LALM 评测依赖英文全局基准，区域音频理解不在其覆盖范围；文本基准的机器翻译已被证明会引入噪声损害效度，而朴素的区域化改编可能只考"教条式本地常识"而非听觉感知。既有音频区域基准（韩、波斯语等）均非三大标准基准的忠实对应物，人工审计工作 ORCA 仅覆盖小部分且未检查选项。
+- **主要指标**：- 翻译一致性：日语与英语配对得分差 |Δ|≤0.057（除 Qwen2.5 外 ≤0.033）；Qwen3 单语言才答对的题目仅 13.6%，接近选项重排的 11.8% - 最佳模型（Gemini 3.1 Pro）：MMAR-ja 0.846、MMAU-ja 0.818（人类英文基线 0.822）
+- **代码**：https://huggingface.co/datasets/noetra/MMAX-ja | **Demo**：暂无
+
+---
+## [Are the Judges Really Listening? Causal Acoustic Grounding for Reliable Long-Audio Evaluation](https://arxiv.org/abs/2612.28509)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：本文揭示长音频评测链路的隐蔽失效：随着生成长度增加，生成器与LLM评审都逐渐脱离声学证据、依赖语言先验，导致榜单奖励"只会流畅写作却没在听"的系统。作者将该现象形式化为文本先验主导（TPD），提出因果声学锚定（CAG）闭环框架：生成端用文本先验抑制解码（TPSD）在声学区分度衰减时自适应压制无音频影子路径；评审端用反事实因果扰动置信度（CCPC）以分段掩蔽与20dB噪声扰动的差分响应审计评审，并据
+- **关键技术点**：现有"生成器—评审—排行榜"范式假定模型忠实利用录音、评审能感知音频，但此前工作只优化单点组件而从未检验两者耦合：生成器与评审可共享同一文本先验捷径，产生流畅却无音频依据的答案并获得稳定高分；当所有评审犯同样错误时，一致性与置信度指标也无法纠错，榜单表面稳定实则排序失真。
+- **主要指标**：- TPD诊断：17组设置D_t随生成位置相关性全为负，均值ρ=−0.908，首末bin平均降幅92% - TPSD vs Vanilla：LRR 0.016→0.008，ACG 0.716→0.786（+0.070，95%CI[0.033,0.111]）；vs DoLa LRR −0.042[−0
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks](https://arxiv.org/abs/2612.28729)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：本文提出基于Qwen3-4B-Instruct-2507的全双工语言模型Duplex-Qwen3-4B，解决轮次式语音助手无法边听边说（抢话、让话、附和、耐等）的问题。模型跑在80ms帧时钟上，双token通道，分解式输出头解耦"何时说"与"说什么"；用397个话轮案例注册表合成4,237段对话（65.8h）加1,000段合成碰撞，单一权重可扮演双方并自对弈。结果：受"先说"指令时1s内开口率99
+- **关键技术点**：现有全双工系统（dGSLM、Moshi、LSLM等）直接建模音频，把"何时说"与"怎么说"耦合，难以归因与训练；真实双声道语料稀缺、无指令跟随、不体现时序决策动机。本文将时序剥离到token层，用文本作语音的最窄接口。
+- **主要指标**：- 开场可控性：speak-first下1s内开口100%（助手）/98.9%（用户），中位首词0.24s；wait下0%；无行消融仅27.3%/66.7% - 自对弈碰撞：14次同时开口12次归一、9次口头条让，中位重叠0.48s（训练碰撞0.56s）；约70分钟自对弈60次让话（36次紧跟3s内
+- **代码**：https://huggingface.co/aradhye/duplex-qwen3-4b（含inference.py） | **Demo**：暂无
+
+---
+## [DECIDE Benchmark: Decision Evaluation in Calls](https://arxiv.org/abs/2612.28106)
+
+- **方向**：语音前端 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：本文提出 DECIDE，首个基于真实生产环境 AI 语音外呼通话构建的"音频决策"基准，用于评测语音智能体在通话中直接依据声学信号做出决策的能力。基准由 570 通生产通话构成 1081 个 3–25 秒音频片段、4867 道题目，覆盖业务意图、图路由、工具选择、轮换发言、语音属性等 6 大家族 32 项任务，并要求模型对给定选项输出概率。作者评测了 25 个模型（19 个直接输入音频、6 个 S
+- **关键技术点**：主流语音 AI 采用级联架构，ASR 转写后由文本模型决策，Prosody、重叠语音、语调情绪等声学线索在转写中丢失；而全双工 LALM 成本与延迟过高难以生产部署。现有语音基准（SUPERB、MMSU、VoiceBench 等）侧重理解与问答，未针对"通话中某时刻智能体必须做出的有限选项决策"这一评测需求。
+- **主要指标**：- DBS 榜首 Tazo Large：71.70（准确率 74.34%、平均延迟 474ms、全量成本 $3.12）；第二 Gemini Decision 1：DBS 70.27（71.56%、892ms、$1.21） - 最高准确率 Gemini 2.5 Flash：77.83%，但延迟 535
+- **代码**：https://github.com/tazolabs/DECIDE | **Demo**：https://benchmark.tazolabs.com/leaderboard
 
 ---

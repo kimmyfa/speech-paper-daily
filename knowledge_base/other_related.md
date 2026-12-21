@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 199 篇
+共 200 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -1790,6 +1790,15 @@
 - **一句话贡献**：本文针对主动说话人检测（ASD）中现有模型过度依赖唇部运动形成"捷径偏置"、在遮挡与模糊等退化场景下性能骤降的问题，提出结构化跨模态信息瓶颈框架：将视觉特征经双 MLP 投影拆分为说话人相关与无关两个子空间，并以三个互信息目标（最大化与音频的对齐、最小化无关分量泄漏、最小子空间冗余）结合随机掩码训练加以正则。模型仅 1.07M 参数、0.62G FLOPs，在 Columbia/Talkies/W
 - **关键技术点**：TalkNet、LoCoNet 等 ASD 方法虽精度较高，但主要依赖唇部区域这一强判别局部特征，形成捷径学习；一旦出现唇部遮挡、模糊或跨域分布偏移，性能大幅崩塌（如 TalkNet 在 Columbia 唇部 COCO 遮挡下跌 29.2 点）。轻量方法 Light-ASD/LR-ASD 改善了泛化但未从表征结构上消除对固定区域的依赖。
 - **主要指标**：- AVA-ActiveSpeaker in-domain mAP：93.9%（Light-ASD 复现 93.6，基本持平） - 跨域（无微调）：Columbia F1 85.1、Talkies mAP 89.2、WASD mAP 85.6，较最强基线 LR-ASD/Light-ASD 分别 +2
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Gemjev-EG2: Extensible Single-Pass Audio Decisions with Typed Decision Tokens on EmbeddingGemma 2](https://arxiv.org/abs/2612.27526)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-18
+- **一句话贡献**：手机端常需对同一段音频同时输出质量评分、说话人验证、噪声类型与SNR等多种决策，传统方案要么每个任务一个专家模型，要么用自回归音频大模型逐token解码，成本高且新增任务会扰动已有输出。本文提出Gemjev-EG2：在开放端侧多模态嵌入模型EmbeddingGemma 2（EG2）上，以冻结的Gemma 4 E2B Conformer为音频编码器、EG2文本主干为双向决策trunk，为每个决策附加
+- **关键技术点**：共享编码器+独立head的方案每个head只能看到池化统计量，无法定位时间上的证据（如词间噪声、间歇卡车声）；音频LLM以文本作答需多步串行解码、MOS/SNR等连续目标须离散化，且微调新任务会改变所有已有答案。DETR/Q-Former式学习型query因互相注意而不满足"加任务不动旧输出"。
+- **主要指标**：- 空间质量：平均PCC 0.770；单声道质量：0.864（外部集0.738） - 说话人验证：VoxCeleb1-O EER 1.85%（AS-Norm后1.74%），495人全对评估TPR@FAR=1e-4为70.6% - 噪声：检测准确率99.28%、6类类型准确率87.5%、盲SNR MA
 - **代码**：暂无 | **Demo**：暂无
 
 ---
