@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 369 篇
+共 370 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -3321,5 +3321,14 @@
 - **关键技术点**：主流语音 AI 采用级联架构，ASR 转写后由文本模型决策，Prosody、重叠语音、语调情绪等声学线索在转写中丢失；而全双工 LALM 成本与延迟过高难以生产部署。现有语音基准（SUPERB、MMSU、VoiceBench 等）侧重理解与问答，未针对"通话中某时刻智能体必须做出的有限选项决策"这一评测需求。
 - **主要指标**：- DBS 榜首 Tazo Large：71.70（准确率 74.34%、平均延迟 474ms、全量成本 $3.12）；第二 Gemini Decision 1：DBS 70.27（71.56%、892ms、$1.21） - 最高准确率 Gemini 2.5 Flash：77.83%，但延迟 535
 - **代码**：https://github.com/tazolabs/DECIDE | **Demo**：https://benchmark.tazolabs.com/leaderboard
+
+---
+## [Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation](https://arxiv.org/abs/2612.30247)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-21
+- **一句话贡献**：多说话人会议对话的语音到语音翻译（S2ST）长期依赖"说话人分离+ASR+MT+TTS"级联，存在误差累积、跨轮上下文缺失与音色不一致问题。本文提出COMUS，基于Qwen3-Omni-30B-A3B的端到端框架：仅输入原始录音，在单次自回归生成中预测说话人数、每位说话人的全局profile token及带说话人标签的语义token，经BiCodec解码器合成目标语言语音。在AMI/AliMeet
+- **关键技术点**：完整对话的S2ST需同时解决"谁在何时说了什么"的理解与"用同一人声音说译文库"的生成。现有级联/混合方案逐段处理，误差传播且各段独立估计音色导致同一说话人跨轮声音不一致；真正端到端联合建模归属、翻译与语音生成的工作仍属空白。
+- **主要指标**：- SAtASR-BLEU：英中31.9 / 中英20.4；SAtBLEU：34.9 / 24.3 - DER：9.3 / 4.1，不足任何专用日志化系统的一半 - UTMOS：3.38 / 3.79（全场最高）；SIM：0.82 / 0.89 - 重叠语音：SAtBLEU 31.6 / 27.1，
+- **代码**：暂无 | **Demo**：https://demopage-1.github.io/s2st-rebuttal-samples/
 
 ---

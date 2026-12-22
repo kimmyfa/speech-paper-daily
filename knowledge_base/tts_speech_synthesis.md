@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 179 篇
+共 180 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -1611,5 +1611,14 @@
 - **关键技术点**：XTTS-v2、OmniVoice等克隆系统需数亿参数与GPU；1–20M级CPU模型则单语言、固定音色、非流式。三大障碍：同一权重须容纳8语言发音与88音色而无双语数据；整句注意力在部分文本下输出不一致；无网络上采样时帧内数百参数须承载全部声学属性。
 - **主要指标**：- 平均WER：2.37%（阿拉伯语最差5.1%，西班牙语最优0.8%） - 推理：单核16–69倍实时，首音频13–32ms - 对比Piper（≤16M）：WER低0.92点；对比MMS-TTS（36.3M）：低6.73点 - 零样本克隆：mean WER 2.5%/3.7% vs XTTS-v
 - **代码**：https://github.com/andrijaster/small_tts | **Demo**：https://arxiv.org/audio/2612.24460
+
+---
+## [PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis](https://arxiv.org/abs/2612.29967)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：7/10 | **日期**：2026-12-21
+- **一句话贡献**：针对表现力配音重合成依赖静态情绪标签或纯文本提示、难以复现源表演情绪弧线的问题，本文提出 PromptDub：一个多模态"配音导演"流水线，将视频、源音频与剧本两阶段转换为简洁可编辑的自然语言导演提示，再条件化 LLM 基 TTS 进行表现力合成。在 MELD-ST 基准上，全局情绪相似度 EmoSim 升至 0.90（基线 0.87），情绪轨迹 DTW 距离最多降低 54%，人类 ABX 偏好率
+- **关键技术点**：现有表现力 TTS 以离散标签、全局提示或话语级风格嵌入控制情感，存在三大缺口：缺乏多模态证据支撑、难建模句内情绪演化、控制信号不可解释/不可迁移；而人类配音正是依靠场景视觉与声音演绎线索完成表演。
+- **主要指标**：- EmoSim：0.90（两基线均 0.87） - 情绪轨迹 DTW：15.75，较 EmoVoice 34.07 降 54%、较 ParlerTTS 30.12 降 48% - Valence DTW 1.32/MAE 0.18，Arousal DTW 1.39/MAE 0.14 - AutoP
+- **代码**：暂无 | **Demo**：https://anonymousis23.github.io/demos/promptdub/
 
 ---

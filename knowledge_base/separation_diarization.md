@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 51 篇
+共 52 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -459,5 +459,14 @@
 - **关键技术点**：现有无伴奏合唱分离器对音高与歌手身份无感知，人数增多时性能崩坏；已知的音高条件化方案依赖外部参考音高轮廓与固定声部数，缺少能把歌手身份与分离输出绑定、同时输出音高/活动/音色/波形的统一接口。
 - **主要指标**：- jaCappella 平均 SI-SDR：8.9 dB vs TF-GridNet 8.5 dB；分声部 V4/V5 为 4.9/1.9 dB vs 3.0/−0.4 dB - MUSHRA：61.1 vs TF-GridNet 52.6（p=0.007，+8.5 分） - 活跃 slot 人数
 - **代码**：https://github.com/Junst/VESPA | **Demo**：https://junst.github.io/VESPA/
+
+---
+## [RAESep: Shaping Latent Representations for Language-Queried Target Sound Extraction](https://arxiv.org/abs/2612.30088)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-12-21
+- **一句话贡献**：本文研究语言查询目标声抽取，指出现有工作重分隔器设计、轻音频表征选择。作者发现同等架构下，AudioMAE/BEATs/Dasheng等SSL特征虽重构误差更高，抽取效果却显著优于幅值谱，遂提出两阶段框架RAESep：以重构加三个辅助目标（特征蒸馏、描述对齐、辅助抽取）训练约束表征自编码器C-RAE，再冻结并用flow matching分隔器生成目标潜变量。C-RAE以12.5Hz低帧率编码32k
+- **关键技术点**：语言查询抽取近年聚焦分隔器（TF掩码或潜空间生成），但表征本身对可抽取性的作用被忽视。幅值谱重构最优却抽取最差，说明重构保真度并非抽取的良好准则，需回答何种表征性质促进抽取及如何显式优化。
+- **主要指标**：- AudioCaps SAJ总体：RAESep 3.213 / +CFG 3.359，纯声学AE基线（R0）3.050，FlowSep 2.641，SAM Audio 2.812 - DCASE SAJ总体：RAESep+CFG 3.667，AudioSep 3.456、SAM Audio 3.3
+- **代码**：暂无 | **Demo**：https://aisaka0v0.github.io/RAESep_demo/
 
 ---
