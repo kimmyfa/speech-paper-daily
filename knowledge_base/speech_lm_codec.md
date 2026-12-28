@@ -1,6 +1,6 @@
 # SPEECH LM CODEC（按评分降序）
 
-共 47 篇
+共 49 篇
 
 ## [EntangleCodec: A Unified Discrete Audio Tokenizer via Semantic-Acoustic Entanglement](https://arxiv.org/abs/2606.02739)
 
@@ -243,6 +243,24 @@
 - **关键技术点**：常规RVQ在潜域逐级量化残差，解码器只能看到聚合后的量化潜码，前级量化造成的实际波形失配无法被后续量化针对性修正，导致低码率时感知质量与说话人相似度受损。
 - **主要指标**：- 联合编码增强（SoundStream，噪声条件）：PESQ 1.88 vs RVQ 1.74，WER 12.7% vs 15.4%，SPK-Sim 0.636 vs 0.550 - 主观评测：噪声MOS 3.51±0.11 vs 3.23±0.12（p=0.0004）；混响MOS 2.32 vs
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [I, ERICA: Intelligent Embodied Real-time Interactive Codec Agents](https://arxiv.org/abs/2612.41148)
+
+- **方向**：语音大模型 | **子方向**：Codec | **评分**：8/10 | **日期**：2026-12-10
+- **一句话贡献**：本文提出 ERICA，首个端到端的光照真实、全身实时的 VR Codec Agent 系统，解决现有语音对话模型仅以"声音或平面屏幕头像"存在、无法与用户共享 3D 空间的问题。系统串联语音引擎（VAD→ASR→1B LLM→扩散头 TTS）、面部 GAN、身体 DiT 与 256k 高斯头像解码器，贯通 12.5Hz 音频、25Hz 面部、30Hz 身体至 120Hz 渲染的多时钟域。TTS 实
+- **关键技术点**：语音对话模型虽流利，但以音频或 2D 屏幕呈现，存在"蒙娜丽莎效应"（面部无法随用户移动互向注视）；SARAH 使用现成语音而非协同设计模型，MIBURI 无 3D 用户追踪，缺少跨模态协同设计的一体化具身方案。
+- **主要指标**：- TTS：自训练版 WER 1.14%、UTMOS 4.09、SpSim 0.954，对比基线 CSM（WER 2.10%/UTMOS 3.72）与 Kyutai（WER 1.07%/UTMOS 3.26），音质大幅领先 - 面部：Sync 0.906（基线 Fallingwater 0.696、
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [LatentAttack: A Black-Box Framework for Audio Watermark Removal in Neural Codec Latent Spaces](https://arxiv.org/abs/2612.40493)
+
+- **方向**：语音大模型 | **子方向**：Codec | **评分**：8/10 | **日期**：2026-12-24
+- **一句话贡献**：针对现有音频水印（尤其是嵌入神经编解码器潜空间、抗重合成型水印）的安全假设，本文提出LatentAttack：首个在黑盒设定下（仅需公开的嵌入器，无需检测器）于神经 codec 连续潜空间中去除水印的框架。其核心是训练一个轻量 Conformer 残差生成器，从带水印潜码中预测并减去水印残差，再经解码器重建音频。仅用 AlignMark、VoiceMark、NeuMark 三种潜空间水印的成对数据
+- **关键技术点**：业界普遍将鲁棒水印直接嵌入 neural codec 的潜空间，认为"检测器闭源、嵌入方式不透明"即可防去除；而传统信号级扰动或端到端重合成攻击对这类水印效果有限。现有攻击要么需要访问检测器/嵌入密钥，要么以严重音质损失换取去除率，潜空间水印的"黑盒不可破"假设从未被系统检验。
+- **主要指标**：- 检测攻击：Mimi 版 LatentAttack 使 VoiceMark/NeuMark/AudioSeal/WavMark 的 TPR 降至 0.00–0.01、BER≈0.50；Fish S2 版 AlignMark TPR 0.04、Perth 0.00 - 音质：平均 PESQ 3.23
+- **代码**：暂无 | **Demo**：https://latentattack.github.io/latentattack-demo/
 
 ---
 ## [P2PSynCodec: An Ultra-Low-Bitrate Neural Speech Codec with Plain-to-Pseudo Synergistic Vector Quantization](https://arxiv.org/abs/2606.05876)

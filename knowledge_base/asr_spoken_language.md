@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 134 篇
+共 137 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -1206,5 +1206,32 @@
 - **关键技术点**：现有强泰语系统部分使用私有数据训练，单项训练决策的贡献很少被量化，难以复现归因。泰语无词间空格、大量同音的标准与口语拼写并存、句中混用英文，CER评分易受拼写变体惩罚；且可下载的泰语语音几乎没有人工转写，大规模训练集必须依赖质量参差的机器标签。
 - **主要指标**：- 加权CER（六集、贪婪解码）：12.80%，较起点Pathumma 14.55%降低1.76点（95% CI 1.59–1.93） - 对比VISAI OpenSpeech（beam search）13.47%：优0.67点，且本模型不用语言模型 - Isan方言CER：7.44%→4.83%（
 - **代码**：https://huggingface.co/Mahasamut-Lab/chaophraya-asr-th-large 与 https://huggingface.co/Mahasamut-Lab/chaophraya-asr-th-edge（权重发布，无独立代码库） | **Demo**：暂无
+
+---
+## [Detecting Alzheimer's Disease from Speech with Whisper: Dual Acoustic-Linguistic Analysis and Contextual Coherence via Full-Transcript Prompting](https://arxiv.org/abs/2612.40611)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-24
+- **一句话贡献**：针对阿尔茨海默病（AD）临床筛查手段昂贵、语音检测方法割裂声学-语言信息且分段转写丢失全局语境的问题，本文基于 Whisper（39M–1.55B）提出双模态分析与全转写提示（FTP）框架：FTP 将整段录音的完整转写作为上下文注入解码器，实现端到端 P(ŷᵢ|𝒯,𝒳ᵢ) 条件分类。ADReSSo 上达 85.92% 准确率、86.11% F1（较 FTP 前提升 8.46 个百分点），低资源希腊
+- **关键技术点**：现有语音 AD 检测要么依赖手工声学特征（eGeMAPS）或独立 ASR+文本分类管线，误差逐级累积；要么把长录音切成 30 秒片段独立分类，片段间语境割裂，难以捕捉贯穿整段话语的连贯性衰退（如具体名词减少、功能词增多），且缺乏无需结构改造的统一迁移方案。
+- **主要指标**：- ADReSSo 最佳：85.92% acc / 86.11% F1（Whisper-TL-FTP Medium，vote） - 关键对比：超过 eGeMAPS+SVM（64.79%）21.13 个百分点，超过 wav2vec2+BERT+pauses（83.10%）2.82 个百分点；FTP 使
+- **代码**：暂无（仅引用公开数据集 NCMMSC-AD @ https://github.com/THUsatlab/AD2021 与 Ivanova 语料） | **Demo**：暂无
+
+---
+## [RoboHEARD: An Audio-Visual Dataset for Multi-Speaker Speech Recognition in Real-World Human–Robot Interaction](https://arxiv.org/abs/2612.40614)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-24
+- **一句话贡献**：现有远场/第一人称语料无法刻画服务机器人"感知平台+对话参与者+干扰源"三重身份下的多说话人识别难题。RoboHEARD 由实体机器人板载传感器采集，含 62.75 小时普通话、91 名说话人、314 场会话、82,662 条 utterance，配 6 麦阵列（16kHz，含 2 路回声参考）与 6 路同步视频，覆盖家庭陪伴与导航购物两场景，人-人重叠占语音时长 34.3%。论文建立离线（WPE
+- **关键技术点**：人机交互中机器人与人相对位置持续变化、语音频繁重叠、机器人自身回声与运动噪声干扰、视觉遮挡并存，现有语料库很少同时捕捉这些因素的联合效应，机器人作为声学干扰源的角色在传统远场识别与 egocentric 数据集中均缺位。
+- **主要指标**：- 离线 Qwen3-ASR-1.7B 零样本：Dev tcpCER 67.19% - 离线+微调：Dev tcpCER 63.36%（相对降 5.70%），Test tcpCER 64.40% - 流式 Paraformer：Test tcpCER 82.25%，ED 0.538s，TTFST 4
+- **代码**：https://github.com/robohead-smiip/robohead_baseline | **Demo**：https://roboheard.github.io/
+
+---
+## [Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis-Aspirated-Fortis Contrast](https://arxiv.org/abs/2612.41034)
+
+- **方向**：语音前端 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-24
+- **一句话贡献**：针对首尔韩语松开音对立正从VOT向F0迁移、Whisper对韩语三套塞音（松/送气/紧）混淆罕见的现象，本文提出"线索加权测量+语音学知识注入"双重检验：用合成语音的强制选择打分测得Whisper三个规模的F0线索权重达0.61–0.66，显著偏向F0；再以后验头（+3,076参数）和F0适配器（+2,304参数）向whisper-small注入显式知识。结果显示系列混淆率仅0.58–1.01%，
+- **关键技术点**：韩语松-送气-紧对立是ASR的已知难点，但Whisper经68万小时训练后此类错误已极少。现有研究缺少"识别器究竟依赖哪种声学线索"的可测量化手段，也未系统检验显式音系知识注入能否带来增益。
+- **主要指标**：- 系列混淆率：large-v3 干净0.58%、babble 0.81%；turbo 0.78%/1.01%，理论CER上限仅0.04–0.13 pp - 线索权重：w_F0 small/large-v3/turbo = 0.61/0.61/0.66，Holm p=0.0015 - 文本纠错（ge
+- **代码**：https://doi.org/10.5281/zenodo.25226881 | **Demo**：暂无
 
 ---

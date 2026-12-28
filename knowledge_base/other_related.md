@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 200 篇
+共 202 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -1800,5 +1800,23 @@
 - **关键技术点**：共享编码器+独立head的方案每个head只能看到池化统计量，无法定位时间上的证据（如词间噪声、间歇卡车声）；音频LLM以文本作答需多步串行解码、MOS/SNR等连续目标须离散化，且微调新任务会改变所有已有答案。DETR/Q-Former式学习型query因互相注意而不满足"加任务不动旧输出"。
 - **主要指标**：- 空间质量：平均PCC 0.770；单声道质量：0.864（外部集0.738） - 说话人验证：VoxCeleb1-O EER 1.85%（AS-Norm后1.74%），495人全对评估TPR@FAR=1e-4为70.6% - 噪声：检测准确率99.28%、6类类型准确率87.5%、盲SNR MA
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [From Zero-Shot to Fine-Tuned: Speech-in-Noise Intelligibility Benefits Across Open-Source Voice-Cloning Systems](https://arxiv.org/abs/2612.40385)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-24
+- **一句话贡献**：本文解决克隆语音噪声可懂度收益此前仅来自单一商业系统（ElevenLabs）、且从未对比零样本与说话人微调策略的问题。作者在ARU语料10名英音说话人、80句IEEE句子上，对XTTS-v2、F5-TTS、Fun-CosyVoice3、Fish Audio S2 Pro四个开源系统各生成零样本与微调克隆，混入 speech-shaped 噪声（SNR −6/−3/0/+3 dB）共32,000条刺
+- **关键技术点**：已有克隆可懂度研究几乎全部依赖闭源 ElevenLabs 或单一说话人对比，架构与版本不可复现；且全部只做零样本合成，说话人参数自适应（微调）对噪声可懂度的影响未知，此前仅验证过干净语音 WER/CER 层面。
+- **主要指标**：- 人声对比：−6 dB 时五条件显著占优（+3.6%~+16.2%），−3 dB 八条件占优（+4.3%~+16.0%），0/+3 dB 九条件全部占优但收窄至+1.3%~+6.3%与+1.3%~+2.2% - 微调效应：XTTS-v2 −6 dB +8.3%；Fun-CosyVoice3 −4.
+- **代码**：https://github.com/YangCHAO-src/tts-voice-cloning-intelligibility | **Demo**：https://huggingface.co/datasets/yang-chao/voice-cloning-tts-intelligibility-stimuli
+
+---
+## [Pretraining Objective, Not Input Representation, Shapes Item-Level Severity Classification of Korean Articulation Disorders](https://arxiv.org/abs/2612.40546)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-24
+- **一句话贡献**：本文研究小规模韩语构音障碍语料中"词条级"错误严重度分类（PCC≤50 判为高错误项）究竟由输入表征还是预训练目标决定。作者在固定分类器、数据划分与标签的前提下，系统对比 Log-mel CNN-BiLSTM、AST、XLS-R、HuBERT、WavLM、韩语 ASR 微调 wav2vec2、Whisper 系列及手工组合特征共十种表征，并用匹配 checkpoint 对分离预训练目标与模型规模的
+- **关键技术点**：临床语音严重度分类可用谱特征、自监督编码器或 ASR 编码器等多种前端，但既有文献混用模型、分类器与数据划分，无法判断性能差异来自预训练目标还是表征本身；且韩语儿童构音障碍数据极少，缺乏词条级（而非说话人级）证据。
+- **主要指标**：（item 级 AUC）： - 最佳表征：Whisper-large-v3 CV 0.955 / 留出 0.960；Whisper-medium 0.953；韩语 wav2vec2 0.941；WavLM 0.888；HuBERT 0.896；Log-mel CNN-BiLSTM 0.794；AST
+- **代码**：暂无（分析代码可向通讯作者索取，临床数据因儿童隐私不公开） | **Demo**：暂无
 
 ---

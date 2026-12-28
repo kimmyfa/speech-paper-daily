@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 370 篇
+共 372 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -1521,6 +1521,15 @@
 - **关键技术点**：司法级局部伪造检测要求判决被所引用的时间区段声学支持，但现有 E2D 模型的标准监督使"非空定位声明"与"伪造"标签完全共线，判决只检查是否写出时间戳而从不核对波形。传统音频擦除审计在多段拼接语料上被残留伪造段混淆（删除被引区段后仍有 35%–62% 文件判伪造），无法度量真实的跨度验证能力。
 - **主要指标**：- VeriSpoof 域内：IoU_nat 0.1768（Base）→0.4377（Stage A）→0.4119（2-Stage），近零起始率 94.5%→1.0%，native PVF* 1.07%→25.24%、swap ERS* 2.94%→35.44%，较最强单阶段 SFT+CF（IoU
 - **代码**：暂无 | **Demo**：暂无
+
+---
+## [SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It](https://arxiv.org/abs/2612.39974)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-23
+- **一句话贡献**：本文提出"让语音适应 LLM，而非让 LLM 适应语音"的新范式：设计一种纯文本的声学表示 SpectroText，用无参数编码器把语音描述为带时长、基频、响度、共振峰与谱形状等物理量单位的音素文本序列，再由重建训练的解码器合回波形。冻结的前沿文本 LLM 无需任何微调即可阅读理解、指令编辑与音色克隆语音。实验显示 GPT-6 Astra 在 MMAU test-mini 语音问题上达 83.7%
+- **关键技术点**：现有语音 LLM 需将文本 LLM 适配到学习得到的语音潜码，依赖海量配对数据与算力，且常损害原本文本能力；而谱图完整但 LLM 不可读、丰富转写可读但不完整，完整性与可读性难以兼得。
+- **主要指标**：- 重建：WER 2.43/6.20/15.43/7.19，SIM 0.86/0.81/0.77/0.75，与 2.2kbps Mimi 相当且显著优于 ProsodyLM、TaDiCodec 等文本码表基线 - 理解：GPT-6 Astra 零样本 MMAU 语音类 83.7%（总体 71.8%）
+- **代码**：暂无 | **Demo**：https://atosystem.github.io/SpeechReader-Demo
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)
@@ -3330,5 +3339,14 @@
 - **关键技术点**：完整对话的S2ST需同时解决"谁在何时说了什么"的理解与"用同一人声音说译文库"的生成。现有级联/混合方案逐段处理，误差传播且各段独立估计音色导致同一说话人跨轮声音不一致；真正端到端联合建模归属、翻译与语音生成的工作仍属空白。
 - **主要指标**：- SAtASR-BLEU：英中31.9 / 中英20.4；SAtBLEU：34.9 / 24.3 - DER：9.3 / 4.1，不足任何专用日志化系统的一半 - UTMOS：3.38 / 3.79（全场最高）；SIM：0.82 / 0.89 - 重叠语音：SAtBLEU 31.6 / 27.1，
 - **代码**：暂无 | **Demo**：https://demopage-1.github.io/s2st-rebuttal-samples/
+
+---
+## [AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents](https://arxiv.org/abs/2612.40235)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：7/10 | **日期**：2026-12-24
+- **一句话贡献**：现有语音大模型基准多把音频当作识别/问答对象，忽视环境音频应作为调节代理行为的上下文。AAC-BENCH 提出"音频即上下文"评测：用户提出主请求，周边声音决定助手应如何调整主动性、详尽度、音量、应答对象与信息披露五类交互策略。基准含 168 场景合成的 2254 条 16kHz 音频、48 组反事实对与 523 条人工标注，并以五种音频-文本匹配条件定位失败环节。最强模型 MiMo-V2.6-F
+- **关键技术点**：MMAU、VoxSafeBench、Hear2Act 等或让模型回答音频本身，或仅测安全规范/二元插话决策，且感知-行为差距只在总体层面被证实，无法定位具体模型差距源自感知、整合还是策略理解。日常交互中"听到环境后如何调整行为"缺乏细粒度基准。
+- **主要指标**：（条件A，AAC-F1，百分制）： - 人类多数投票 73.5；MiMo-V2.6-Flash 55.6（R 48.6/P 70.9/FAR 2.9）；Gemini 3.8 Live 45.8；Qwen3-Omni-30B 43.9；Step-Audio-R1.1 43.7；Phi-4-MM 11.
+- **代码**：暂无（仅公开 Demo 页） | **Demo**：页）
 
 ---
