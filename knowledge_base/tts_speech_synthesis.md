@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 180 篇
+共 183 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -837,6 +837,33 @@
 - **关键技术点**：ELLA-V、RALL-E等对齐监督训练需外部音素对齐且重训成本高，大规模TTS系统很少采用；ACI/LACI的硬注意力窗会抑制窗口外有用注意力，LACI回滚修复还需缓冲音频、损害流式低延迟；外部强制对齐器要求完整语音、额外部署开销，均无法兼顾鲁棒性与进度跟踪。
 - **主要指标**：- 英文hard WER：VoxCPM2 9.56%→7.10%，Qwen3-TTS-1.7B 7.93%→6.87%（相对raw最高降25.7%） - 中文hard CER：VoxCPM2 6.58%→3.60%，CosyVoice3-RL 3.73%→2.69%（相对降最高45.2%）；普通集与
 - **代码**：https://x-lance.github.io/AFTER/ | **Demo**：https://x-lance.github.io/AFTER/
+
+---
+## [SpeechScript: Text-to-Speech as Program Generation](https://arxiv.org/abs/2612.42632)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-26
+- **一句话贡献**：本文提出 SpeechScript，将 TTS 重构为"程序生成"问题：让纯文本 LLM 不预测频谱或 codec token，而是输出人类可读、可执行的声学控制程序，再由可微源-滤波器渲染器合成波形。系统以 0.8B 文本 LLM 生成包含音素序列、时长-音高计划、声源电平与共振峰轨迹的结构化程序，配合约 1M 参数的 Klatt 式渲染器在 22.05kHz 合成。在 LJSpeech 上 W
+- **关键技术点**：主流语音 LLM 依赖频谱或离散 codec token 作中间表征，可解释性与可控性差、编辑需重跑模型；作者探索"预测与计算解耦"：语言模型只负责预测高层声学意图，物理可解释的合成量由确定性渲染器计算。
+- **主要指标**：- WER：1.34%（录音参考 1.59%）；SIM-o：0.810；UTMOS：4.47 - 关键对比：比最强基线 F5-TTS（WER 2.47%、UTMOS 4.16）WER 低 1.13 个百分点，UTMOS 高 0.31；比 VoiceCraft（WER 5.22%）低 3.88 个百分
+- **代码**：暂无 | **Demo**：https://zhishengzheng.com/speechscript
+
+---
+## [PACT-TTS: Learning to Coordinate Parallel Decisions for One-Pass Speech Synthesis](https://arxiv.org/abs/2612.43749)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-27
+- **一句话贡献**：一次性（one-pass）非自回归语音合成需在单次前向中协调数千个声学 token 的并行决策，但文本只规定词序不规定时序，且大规模并行预测使信用分配极为困难。PACT-TTS 基于 OmniVoice 的 Qwen3-0.6B 骨干，提出词对齐并行生成、经验证的局部蒸馏与多步到单步自蒸馏三项机制，让模型学会协调并行决策。最终系统在 19 个对比系统中延迟最低：单次前向合成 4-5 分钟语音不到 
+- **关键技术点**：25fps、8 码本的 codec 下 10 秒语音需同时预测 2000 个 token；自回归模型靠历史 token 追踪进度、迭代模型多轮修订，长文本延迟都很大。并行生成时时序、音高、重音差异使大量 token 偏离参考录音，难判断哪个决策出错，信用分配是核心瓶颈。
+- **主要指标**：- WER：1.47%（Seed 1.16 / Libri-S 1.93 / Libri-L 1.32 / Gutenberg 1.45） - NISQA：4.28（四基准 4.24-4.31） - 短句延迟：46.2ms；长文 0.63s，为 19 系统最低 - 关键对比：比 32 步 OmniV
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [LongSpeak: Mitigating Error Accumulation in Continuous Autoregressive Models for Long-Form TTS](https://arxiv.org/abs/2612.42061)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-29
+- **一句话贡献**：针对连续自回归 TTS（如 DiTAR 类架构）在长文本朗读中出现的"文字超前于语音"错位与自条件导致的音色漂移两类误差累积问题，本文提出 LongSpeak：以自适应交错（Adaptive Interleaving）让模型按自身节奏主动请求下一段文本，并用以真实续读为监督目标的在线策略续读训练（On-Policy Continuation Training）对齐训练与推理分布。在自建 Long-
+- **关键技术点**：连续 AR TTS 依赖 LM 状态携带近期声学 patch 与文本进行自回归生成，长文本下出现漏读/错读与渐进式音色漂移两种退化。固定文本-语音调度无法响应停顿导致的节奏偏移，且训练只见真实语音历史、推理却以自生成历史为条件，造成分布失配放大误差。
+- **主要指标**：- CER：LongSpeak 7.29%，VoxCPM2 7.57%，dots.tts-soar 58.35%，固定 2:1 交错 53.24% - 平均 SIM：0.7474（VoxCPM2 为 0.6219）；SIM Drop：0.0513（VoxCPM2 为 0.2413，缩小 79%） -
+- **代码**：暂无 | **Demo**：https://glue-yqlu.github.io/LongSpeakDemo/
 
 ---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)

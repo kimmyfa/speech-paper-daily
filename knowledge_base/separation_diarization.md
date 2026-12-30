@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 52 篇
+共 54 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -180,6 +180,24 @@
 - **关键技术点**：Look Once to Hear 范式依赖非因果 TFGridNet 处理完整注册语音生成全局嵌入，计算与内存开销大，难以在耳戴设备运行；全局向量抹除了频率相关的说话人特征；且离线注册与在线提取割裂，无法边听边注册。
 - **主要指标**：- 模拟 TSE0 SI-SDR：9.52 dB vs LookOnceToHear-V1 5.22 dB（+4.3 dB），目标存在各集均提升超3 dB - 真实 TSE0/TSE1 SI-SDR：10.64/9.92 dB vs 7.91/6.14 dB；真实注册阶段 EE0 8.85 vs 6
 - **代码**：暂无 | **Demo**：https://rickltt.github.io/seamless_tse/
+
+---
+## [StreamFlowTSE: Flow-Based Streaming Target Speaker Extraction with Role-Aware History Conditioning](https://arxiv.org/abs/2612.42954)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：8/10 | **日期**：2026-12-26
+- **一句话贡献**：流式目标说话人提取（TSE）要求因果、低延迟地从重叠语音中隔离注册说话人，但判别式方法缺少干净语音先验、扩散模型无法低延迟运行、codec 语言模型存在时序漂移，而已有的整流流方法仅限离线。本文提出 StreamFlowTSE：一个 403M 参数的块式流式整流流框架，在复数 STFT 域直接将混合谱精炼为目标谱，并以有界因果双历史（过去输出+混合残差）驱动角色感知身份自适应细化说话人条件，配合两
+- **关键技术点**：流式 TSE 需在因果分块下利用生成式先验，但短块独立处理会丢失跨边界声学上下文并削弱目标说话人一致性；将过去输出回喂作为条件又引入训练-推理不匹配。扩散/codec-LM 方案分别受限于多步采样与离散 token 的时长漂移。
+- **主要指标**：- Noisy Libri2Mix @512ms：PESQ 2.32 / SI-SDR 12.90dB / WER 8.61% / WeSpk SIM 0.892，对比最强流式基线 MeanFlowTSE 滑窗版（1.74/5.84dB/11.32%）分别提升 +0.58、+7.06dB、−2.71
+- **代码**：暂无 | **Demo**：https://jinming00.github.io/StreamFlowTSE/
+
+---
+## [CoReSep: Input Composition for Unifying Speech Separation and Target Speaker Extraction with a Pretrained Speech Foundation Model](https://arxiv.org/abs/2612.43705)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：8/10 | **日期**：2026-12-27
+- **一句话贡献**：语音分离（SS）与目标说话人提取（TSE）长期依赖声学驱动骨干或需级联多次推理的语言模型方案，易出现干扰泄漏、目标遗漏与说话人交换等归因错误。CoReSep提出直接由预训练语音基础模型WavLM执行分离，并以"输入组合"机制完全通过输入构造区分任务：SS将混合信号表征复制K份拼接，TSE将注册语音表征与混合表征拼接，单次前向即统一两种任务。在Libri2Mix上，SS的dWER达0.85%/3.6
+- **关键技术点**：现有统一模型或在声学分离骨干上外挂说话人选择机制，易受源归因错误影响；或用单流LM逐说话人级联生成，多说话人SS需重复推理、错误累积。预训练语音基础模型（SFM）通常仅被当作特征提取器，其上下文先验未参与分离过程。
+- **主要指标**：- Libri2Mix SS dWER：0.85%（Mix-Clean）/3.65%（Mix-Both），较最优基线TF-GridNet（1.10%/4.99%）降低0.25/1.34个百分点 - Libri2Mix TSE dWER：1.22%/3.93%，优于MeanFlow-TSE（1.78%
+- **代码**：https://github.com/Toujours777/CoReSep | **Demo**：暂无
 
 ---
 ## [Music-Source-Separation-Training (MSST): A Unified Framework for Training and Evaluating Music Demixing Models](https://arxiv.org/abs/2607.23395)

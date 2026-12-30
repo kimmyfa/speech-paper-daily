@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 137 篇
+共 138 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -1233,5 +1233,14 @@
 - **关键技术点**：韩语松-送气-紧对立是ASR的已知难点，但Whisper经68万小时训练后此类错误已极少。现有研究缺少"识别器究竟依赖哪种声学线索"的可测量化手段，也未系统检验显式音系知识注入能否带来增益。
 - **主要指标**：- 系列混淆率：large-v3 干净0.58%、babble 0.81%；turbo 0.78%/1.01%，理论CER上限仅0.04–0.13 pp - 线索权重：w_F0 small/large-v3/turbo = 0.61/0.61/0.66，Holm p=0.0015 - 文本纠错（ge
 - **代码**：https://doi.org/10.5281/zenodo.25226881 | **Demo**：暂无
+
+---
+## [Diversity-aware Sequential Speaker Enumeration for Efficient Hypothesis Clustering and Merging in Multi-talker ASR](https://arxiv.org/abs/2612.41905)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-29
+- **一句话贡献**：针对多说话人 ASR 中假设聚类合并（HCM）方法需大量解码通道（通常 20-32 条）导致开销过高的问题，本文提出免训练的 HCM-SSE：将独立 top-k 采样替换为"顺序说话人枚举"，利用解码器说话人后验与基于离线 k-means 质心的多样性惩罚项进行贪心重排序（GDR），使少量假设覆盖不同说话人。在 LibriMix + Whisper-medium 上，仅 4 次解码即将 noisy
+- **关键技术点**：HCM 通过过完备说话人条件假设集解码再聚类合并，规避 PIT 的阶乘复杂度与 SOT 的解码串增长/说话人计数退化问题，但盲目减少假设数会因独立采样无法促进说话人多样性而显著掉点，效率与精度难以兼得。
+- **主要指标**：- noisy 3-mix，N_hyp=4：WER 30.8% vs HCM 34.9%（降 4.1 个百分点）；clean 3-mix：19.2% vs 23.8%（降 4.6） - N_hyp=20 时与 HCM 完全持平（noisy 3-mix 均 30.2%），RTF 0.18 vs 0.8
+- **代码**：暂无（沿用 ESPnet LibriMix SOT 配方） | **Demo**：暂无
 
 ---

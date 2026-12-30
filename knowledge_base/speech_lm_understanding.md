@@ -1,6 +1,6 @@
 # SPEECH LM UNDERSTANDING（按评分降序）
 
-共 372 篇
+共 376 篇
 
 ## [VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models](https://arxiv.org/abs/2601.19956)
 
@@ -171,6 +171,15 @@
 - **关键技术点**：主流检测器多在ASVspoof 2019 LA单一语料上训练，跨域时池化EER恶化至10-44%；新系统同时更换前端、后端、训练数据与增强且评分口径不一、检查点常不公开，社区无法判定哪些设计真正驱动泛化，也缺乏统一的大规模对照证据。
 - **主要指标**：- 15基准池化EER：micro 4.05% / macro 2.15%，比最佳已发布系统（XLSR-SLS，16.3%）低约4倍（绝对差12.25个百分点） - 代表性单集EER：ASVspoof 2019 LA 0.05%、CD-ADD与DFADD 0.00%、ADD2023 R1 0.97%
 - **代码**：https://github.com/lab260ai/AASIST4 | **Demo**：https://bitmanagerai-speech-lab.github.io/aasist4_release/
+
+---
+## [LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex](https://arxiv.org/abs/2612.44721)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：9/10 | **日期**：2026-12-29
+- **一句话贡献**：针对现有语音智能体多为半双工、无法处理抢话/插话/附和等真实对话现象的问题，本文提出开源全双工语音到语音模型LLaDA3.0-Live：以流式编码器（0.6B）、7.9B MoE Thinker（激活1.3B，块扩散自投机解码）与Qwen3-TTS基底的流式Talker构成统一因果时间线上的听-说-委派框架。模型在Artificial Analysis对话动态指数达94.3、Full-Duplex
+- **关键技术点**：主流语音智能体本质是轮流式半双工，难以容纳犹豫、重叠语音、backchannel与打断；已有全双工方案要么牺牲推理能力，要么依赖外部VAD级联导致延迟与状态不一致。
+- **主要指标**：- 对话动态指数：94.3（轮次0.97、backchannel 0.97、打断0.91） - Full-Duplex-Bench v3 Pass@1：53.0%，工具选择F1 92.6–93.8% - MMAU：78.90（最优）；BBA：98.10（较最强双工基线+31.0） - 延迟：打断60
+- **代码**：https://github.com/inclusionAI/LLaDA3.0-Live | **Demo**：https://huggingface.co/inclusionAI/LLaDA3.0-Live
 
 ---
 ## [DAMOS: Learning Distortion-Aware Speech Quality Assessment through Explicit Distortion Localization](https://arxiv.org/abs/2608.21176)
@@ -1530,6 +1539,33 @@
 - **关键技术点**：现有语音 LLM 需将文本 LLM 适配到学习得到的语音潜码，依赖海量配对数据与算力，且常损害原本文本能力；而谱图完整但 LLM 不可读、丰富转写可读但不完整，完整性与可读性难以兼得。
 - **主要指标**：- 重建：WER 2.43/6.20/15.43/7.19，SIM 0.86/0.81/0.77/0.75，与 2.2kbps Mimi 相当且显著优于 ProsodyLM、TaDiCodec 等文本码表基线 - 理解：GPT-6 Astra 零样本 MMAU 语音类 83.7%（总体 71.8%）
 - **代码**：暂无 | **Demo**：https://atosystem.github.io/SpeechReader-Demo
+
+---
+## [Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents](https://arxiv.org/abs/2612.41890)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-25
+- **一句话贡献**：Chronicle 针对实时语音智能体"快思考前端+异步后端"双脑架构缺乏统一基准、数据构造方法与超越SFT的后训练手段三大瓶颈，提出覆盖数据合成、后训练与评测的一体化框架，并构建含1,007个实时沙箱实例的WavAgentBench。框架包含全双工前端、可插拔后端与协调harness，配合反事实在线RL（谓词图过程奖励+兄弟分支回放）。Chronicle-Gander达54.7%单任务E2E成功
+- **关键技术点**：现有双脑语音智能体评测割裂、无法在真实沙箱中公平对比协调行为；缺乏系统化交互数据构造方法论；后训练基本止步于SFT，无法优化多轮委托-调解链条中的因果错误归因。
+- **主要指标**：- 单任务E2E成功率：Chronicle-Gander（RL）54.7%，vs 基座Gander 38.5%（+16.2pp），vs GPT-Realtime-2.1 54.3%，文本上限78.0% - Turn级评分66.6%，UX 3.72（基座Gander仅2.38） - RL消融：SFT基
+- **代码**：https://github.com/NARUTO-2024/Chronicle | **Demo**：https://naruto-2024.github.io/chronicle.github.io/
+
+---
+## [Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations](https://arxiv.org/abs/2612.43503)
+
+- **方向**：语音大模型 | **子方向**：SpeechLM | **评分**：8/10 | **日期**：2026-12-27
+- **一句话贡献**：音频大模型（Audio-LLM）在做语音情绪识别时常以"语调、重音"等韵律理由解释预测，但这些流畅的解释是否真实反映模型对韵律的依赖尚无验证。本文提出 T/A/R/F 四条件反事实审计协议：对同一语音构造文本-only、原始音频、保留韵律的重合成（R）与音高能量扁平化（F）四种输入，以 JS 散度度量韵律依赖 mPR 并用 A–R 差扣除声码器伪影，得到校正边际 Δ。审计 6 个 5.6B–13B
+- **关键技术点**：Audio-LLM 的情绪解释常声称"说话方式传达愤怒"，但缺乏因果证据证明韵律确实驱动了预测。已有工作只测准确率或表面一致性，无法区分真实韵律利用与模板化话术，也无法排除重合成声码器伪影的干扰。
+- **主要指标**：- 声学敏感度（同文本准确率）：Qwen2-Audio RAVDESS 0.92 / CREMA-D 0.77；Kimi-Audio 0.67 / 0.43 - 韵律依赖边际 Δ：Kimi-Audio IEMOCAP +0.110 [0.088, 0.131]、CREMA-D +0.088（p<10
+- **代码**：https://github.com/hjbyun25/prosodic-faithfulness-audit | **Demo**：暂无
+
+---
+## [FlaxSpeaker: An Open-Source Speaker Verification Framework in JAX and Flax](https://arxiv.org/abs/2612.45261)
+
+- **方向**：语音前端 | **子方向**：Speaker/Verification | **评分**：8/10 | **日期**：2026-12-29
+- **一句话贡献**：针对主流开源说话人验证工具链均为PyTorch实现、GE2E/Dr-Vectors/ATP/PFAS等方法缺乏统一公开参考实现的问题，本文提出FlaxSpeaker v0.9.0——完全基于JAX/Flax的Apache-2.0开源说话人验证与分离框架，统一多语料（含重叠扣除的会议音频）数据接入、7种掩码不变骨干、10种池化头、10项目标函数与4种打分器，并提出SimAM-ERes2Conform
+- **关键技术点**：开源说话人验证生态由PyTorch主导，JAX/Flax侧缺少训练-校准-导出一体化的参考框架，大量已发表方法无公开实现、难以复现。同时，宽带朗读数据上训练的标准编码器在窄带电话与混响多人会议片段上性能显著退化，现有工具链对这类领域多样性缺乏统一支持。
+- **主要指标**：- VoxCeleb1-O EER：旗舰XL-Diar-Adapt（64.38M）0.39%，对比WavLM+ECAPA 316.6M的0.38%，参数少4.9倍仅差0.01点 - 严格零VoxCeleb1：XL-Vox2-Diar 0.74%、仅7.25M的Base-Diar 0.98% - CN
+- **代码**：托管于GitHub wq2012） | **Demo**：暂无
 
 ---
 ## [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://arxiv.org/abs/2609.00276)

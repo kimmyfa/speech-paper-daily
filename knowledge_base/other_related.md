@@ -1,6 +1,6 @@
 # OTHER RELATED（按评分降序）
 
-共 202 篇
+共 205 篇
 
 ## [Autoregressive Guidance of Deep Spatially Selective Filters using Bayesian Tracking for Efficient Extraction of Moving Speakers](https://arxiv.org/abs/2603.23723)
 
@@ -720,6 +720,24 @@
 - **关键技术点**：前沿音频模型（Qwen-3.5 Omni Plus单音命名91.6%）与微调后的Qwen2.5-Omni-7B（12项相对任务仅36.3%）均无法泛化相对音高推理，根因在于移调不变性缺失（大/小三和弦共享同一组两两音程{3,4,7}）、模型依赖绝对音高减法捷径，以及同一音频在不同问题下需选择性调用音高流以免干扰语音与音色。
 - **主要指标**：- PitchBench相对音高（12任务）：51.9%±2.5，vs同数据SFT 36.3%（+15.6） - PitchBench和声（4任务）：53.5%±4.4，vs SFT 23.2%（+30.3） - 官方音程题D6：92.2%，vs GPT-6.3 Astra 13.3%（+78.9）
 - **代码**：https://github.com/Haochen-Luo/pitch-rope | **Demo**：https://haochen-luo.github.io/pitch-rope
+
+---
+## [OMNIVIA Technical Report](https://arxiv.org/abs/2612.45296)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-29
+- **一句话贡献**：针对俄语实时全双工语音对话中"边听边说、附和与插话区分、响应时机"三大难题，OMNIVIA 提出模块化 Thinker+Talker 串联架构：外部 LLM（Thinker）负责内容生成，约 3B 的 Talker 以 80ms 步长同步完成流式识别、语音合成与 8 类对话状态控制。配套自然对话标注与合成全双工两条数据管线，并用帧级奖励 GRPO 强化对话动态。在自建的俄语 Full-Duplex
+- **关键技术点**：半双工轮替系统无法处理重叠语音：附和误判为插话会打断自身输出，响应过早截断用户、过晚则延迟增大。现有全双工模型将内容与话轮控制耦合在同一 LLM 内，难以替换语言模型且缺乏俄语资源与低算力部署方案。
+- **主要指标**：- 平均回合得分：4.48/5（适宜及时 4.61、指令遵循 4.35、安全 1.99/2） - 平均响应延迟：1.00s；漏请求率 0.21%；83.06% 情形在用户说完后才开口 - 音质：NISQA 3.44，UTMOSv2 1.74；INT8 相对 BF16 无统计显著差异 - RL 消融：
+- **代码**：https://github.com/ai-forever/russian-omni-duplex | **Demo**：https://mlrnd.ru/?technology=omnivia
+
+---
+## [Diagnosing and Mitigating the Intonation Bottleneck in Semantic Audio Tokens](https://arxiv.org/abs/2612.42612)
+
+- **方向**：语音大模型 | **子方向**：Other | **评分**：8/10 | **日期**：2026-12-29
+- **一句话贡献**：针对语义音频token在离散化后超音段信息丢失的问题（Mimi第一码本5类核调探测仅37.23%，远低于连续表征85.20%），本文提出Hybrid MCST：在语义量化器前插入identity初始化残差适配器，用"调型相似与说话人相似相冲突"的受控三元组，联合连续域与软量化对比损失及帧级内容保持损失，仅训练3.3万–13.2万参数而不重训骨干。硬语义token5类调型准确率升至66.85%（Mi
+- **关键技术点**：论文通过逐层logistic探针诊断发现，语调信息的丢失发生在"量化瞬间"而非编码阶段：Mimi连续latent的5类调型探测为73.68%，经语义码本CB0量化后骤降至37.23%；SpeechTokenizer RVQ-1前为77.69%、量化后仅40.04%。原因是大量连续向量映射到同一码字，区域内的语调差异在硬token中变得不可访问，而现有方法缺乏不重训codec的轻量修复手段。
+- **主要指标**：- 5类核调（Mimi CB0）：37.23%→66.85%（+29.62，95%CI 22.39–36.83），比监督微调基线高19.31个百分点 - 5类核调（SpeechTokenizer RVQ-1）：45.95%→66.04%（+20.09）；8类19.63%→44.74%；重音59.66
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Speech Entrainment in Multi-Party Conversations with a Digital Agent](https://arxiv.org/abs/2607.22939)
@@ -1818,5 +1836,14 @@
 - **关键技术点**：临床语音严重度分类可用谱特征、自监督编码器或 ASR 编码器等多种前端，但既有文献混用模型、分类器与数据划分，无法判断性能差异来自预训练目标还是表征本身；且韩语儿童构音障碍数据极少，缺乏词条级（而非说话人级）证据。
 - **主要指标**：（item 级 AUC）： - 最佳表征：Whisper-large-v3 CV 0.955 / 留出 0.960；Whisper-medium 0.953；韩语 wav2vec2 0.941；WavLM 0.888；HuBERT 0.896；Log-mel CNN-BiLSTM 0.794；AST
 - **代码**：暂无（分析代码可向通讯作者索取，临床数据因儿童隐私不公开） | **Demo**：暂无
+
+---
+## [Learning Progressive Frame Compression in Speech Encoders](https://arxiv.org/abs/2612.43485)
+
+- **方向**：语音前端 | **子方向**：Other | **评分**：7/10 | **日期**：2026-12-27
+- **一句话贡献**：预训练语音编码器需处理长帧序列（Whisper 用 1500 帧表示 30 秒音频），自注意力开销随长度二次增长，而相邻帧信息高度冗余。本文提出在编码器层间学习渐进式帧压缩：每层由可微门控决定"剪枝"单帧或"合并"相邻帧，与下游任务联合训练并施加稀疏惩罚。在 CoVoST 2 四语 ASR 与语音翻译上，Whisper-small 在 50% 稀疏度下 WER 从 16.68 降至 15.10、T
+- **关键技术点**：现有加速方法多靠层相似度合并（如 A-ToMe）或减少深度，但一帧是否冗余并不取决于其与邻居的相似度——其信息可能已散布在其他帧中；同时随机跳层（LayerDrop）会严重损害性能，需要在压缩帧序列上学习端到端最优的策略。
+- **主要指标**：- Whisper-small（50% 稀疏）：合并 WER 15.10 / BLEU 29.91 / TTFT 69.7ms / RTFx 788，剪枝 WER 15.82 / TTFT 60.2ms / RTFx 902 - Qwen3-ASR（40% 稀疏）：剪枝 WER 13.74 / TT
+- **代码**：暂无（论文声明"代码将公开"，未给链接） | **Demo**：暂无
 
 ---

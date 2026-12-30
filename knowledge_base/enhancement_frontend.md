@@ -1,6 +1,6 @@
 # ENHANCEMENT FRONTEND（按评分降序）
 
-共 62 篇
+共 64 篇
 
 ## [faster-enhancer.c: A Dependency-Free int8 Runtime for Streaming Speech Enhancement on Commodity CPUs](https://arxiv.org/abs/2607.25350)
 
@@ -216,6 +216,24 @@
 - **关键技术点**：恢复模型只输出单轨、分离与级联方案在真实噪声下不可靠，统一恢复-分离模型（GENESES、DialogueSidon）又假定恰好两个说话人；传统TSE依赖注册语音、在仿真混合上训练后对真实对话泛化差，且基于时频掩码的方法无法复原丢失频段或压缩损伤。
 - **主要指标**：- LibriTTS test-clean WER：4.18%（test-other 8.88%）；FLEURS CER：8.75% - Switchboard WER：26.62%，OpenDialog WER：26.14% - REAL-T EVAL1+EVAL2 TER：0.361（DEV 0
 - **代码**：https://github.com/sarulab-speech/Sidon | **Demo**：https://hf.co/spaces/sarulab-speech/MT-Sidon-demo
+
+---
+## [ASPEN: Verified-Latency Speech Enhancement from Zero to Eight Milliseconds](https://arxiv.org/abs/2612.44109)
+
+- **方向**：语音前端 | **子方向**：Enhancement | **评分**：8/10 | **日期**：2026-12-29
+- **一句话贡献**：助听器与透传耳机要求语音增强延迟仅几毫秒以避免梳状滤波失真，而现有帧式系统（DeepFilterNet3 40ms、aTENNuate 46.5ms、GTCRN 32ms）远超该范围，根源在于分析与合成共用同一窗、缩短延迟必牺牲频率分辨率。ASPEN 采用 WOLA 结构并解耦分析与合成窗：长分析窗（A=512）保证细分辨率，短合成窗单独决定延迟，实现 0/3.875/7.875/15.875ms
+- **关键技术点**：低延迟语音增强中帧式分析-合成共用窗导致延迟与频率分辨率强耦合，无法在几毫秒内兼顾；且多数论文声称的流式延迟缺少严格可验证性，跨块状态泄漏难以排除。
+- **主要指标**：（论文未报 STOI，主观质量用 SCOREQ）： - VoiceBank-DEMAND PESQ-WB：ASPEN 8.85M@7.875ms 3.005，对比 GTCRN 2.429（+0.576）、DTLN 2.390（+0.615）；15.875ms 达 3.042 - SI-SDR：ASP
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [Variational Bayesian Inference with Multi-Aspect Neural Guidance for Speech Dereverberation](https://arxiv.org/abs/2612.44178)
+
+- **方向**：语音前端 | **子方向**：Enhancement | **评分**：8/10 | **日期**：2026-12-29
+- **一句话贡献**：针对现有混合式去混响方法中神经网络仅提供单一先验引导、且CTF阶数固定导致混响强弱下算力浪费或不足的问题，本文提出VING：在卷积传递函数（CTF）概率信号模型下，由3.1M参数多任务DNN同时预测语音先验精度、后验均值初始化与CTF，再经变分EM推理（VEM）取MAP估计。REVERB测试集上取得PESQ 3.19、ESTOI 0.94、ASR WER 8.0%（tiny）/4.1%（mediu
+- **关键技术点**：WPE等模型驱动方法可解释但难以利用语音先验；纯判别式/生成式DNN易引入损害ASR的伪影。混合式VINP虽将VBI引入任意判别DNN，但神经网络仅给出先验精度α，后验均值与CTF靠经验初始化，且CTF长度不随混响强度自适应，长混响欠拟合、短混响算力冗余。
+- **主要指标**：- SimData：PESQ 3.19（VINP 2.82，+0.37）、ESTOI 0.94、DNSMOS 3.93 - SimData ASR WER：8.0%（tiny Whisper）/4.1%（medium），均优于VINP的8.2%/4.2% - SimData-hard：PESQ 2.
+- **代码**：暂无 | **Demo**：暂无
 
 ---
 ## [Separate First, Then Associate: A Two-Stage Approach for Real-World Audio-Visual Speech Enhancement](https://arxiv.org/abs/2608.14812)
