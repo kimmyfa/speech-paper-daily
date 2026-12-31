@@ -1,6 +1,6 @@
 # SEPARATION DIARIZATION（按评分降序）
 
-共 54 篇
+共 56 篇
 
 ## [Position-Aware Target Speaker Extraction for Long-Form Multi-Party Conversations](https://arxiv.org/abs/2606.29497)
 
@@ -486,5 +486,23 @@
 - **关键技术点**：语言查询抽取近年聚焦分隔器（TF掩码或潜空间生成），但表征本身对可抽取性的作用被忽视。幅值谱重构最优却抽取最差，说明重构保真度并非抽取的良好准则，需回答何种表征性质促进抽取及如何显式优化。
 - **主要指标**：- AudioCaps SAJ总体：RAESep 3.213 / +CFG 3.359，纯声学AE基线（R0）3.050，FlowSep 2.641，SAM Audio 2.812 - DCASE SAJ总体：RAESep+CFG 3.667，AudioSep 3.456、SAM Audio 3.3
 - **代码**：暂无 | **Demo**：https://aisaka0v0.github.io/RAESep_demo/
+
+---
+## [Flow-Based Target Speaker Extraction with Positive and Negative Enrollments](https://arxiv.org/abs/2612.45974)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-12-29
+- **一句话贡献**：本文研究在正负双注册语音（PN Enrollments）条件下的目标说话人提取：正样本含目标与干扰、负样本不含目标，无需干净单人参考。作者提出首个基于流匹配的一步推理PN-TSE框架，以冻结的Siamese TFGridNet编码融合注册特征，由UDiT流解码器一步生成目标语音，并引入MR-Jitter、DualDSO与DSSS三项机制。在LibriSpeech 3/3混合条件下SI-SNRi达1
+- **关键技术点**：现有TSE方法多为判别式，扩散/流匹配等生成式方案在正负注册设定下尚未被探索；PN注册只提供含干扰的噪声录音，注册表征易受污染，且生成式模型推理步数多、对混合比例估计误差敏感。
+- **主要指标**：（3/3条件）： - SI-SNRi：10.61 dB（基线8.29 dB）；SNRi：11.37 dB；PESQ：1.78；STOI：0.772；DNSMOS：2.23 - 关键对比：较最强基线（Xu et al., NeurIPS 2025，官方checkpoint）SI-SNRi提升2.32 
+- **代码**：暂无 | **Demo**：https://flow-pntse.github.io/
+
+---
+## [UniDiar: Joint Diarization of Speakers and Anonymous Sound Events](https://arxiv.org/abs/2612.46179)
+
+- **方向**：语音前端 | **子方向**：Separation | **评分**：7/10 | **日期**：2026-12-29
+- **一句话贡献**：本文研究无说话人注册、无预定义事件词表条件下，从单通道会议音频同时追踪说话人与重复性非语音声音事件的联合日志问题。作者提出UniDiar（101.96M参数），将任务形式化为两组可独立排列顺序的匿名活动轨迹，通过共享解码器加类型专属头实现联合预测。在AMI、AliMeeting、AISHELL-4三语料上宏平均说话人DER为13.30%，DESED音频DER为38.31%；合成混合数据上说话人DE
+- **关键技术点**：说话人日志与声音事件检测长期割裂，前者忽略非语音声学内容，后者把全部语音归为单一标签；已有统一方案（如T-UAED）依赖预定义事件词表与说话人注册，无法回答"某声音发生时谁在说话"。
+- **主要指标**：- 宏平均说话人DER：13.30%（优于DiariZen Large的14.13%与EEND-M2F的16.20%） - DESED音频DER：38.31%（优于SPEAR事件query基线43.25%、BEATs重实现82.80%） - 合成混合说话人DER：16.34%；事件DER：28.68
+- **代码**：暂无 | **Demo**：暂无
 
 ---

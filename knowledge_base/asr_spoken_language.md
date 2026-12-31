@@ -1,6 +1,6 @@
 # ASR SPOKEN LANGUAGE（按评分降序）
 
-共 138 篇
+共 139 篇
 
 ## [VIB-AVSR: Variational Information Bottleneck for Audio-Visual Speech Recognition](https://arxiv.org/abs/2606.29632)
 
@@ -1242,5 +1242,14 @@
 - **关键技术点**：HCM 通过过完备说话人条件假设集解码再聚类合并，规避 PIT 的阶乘复杂度与 SOT 的解码串增长/说话人计数退化问题，但盲目减少假设数会因独立采样无法促进说话人多样性而显著掉点，效率与精度难以兼得。
 - **主要指标**：- noisy 3-mix，N_hyp=4：WER 30.8% vs HCM 34.9%（降 4.1 个百分点）；clean 3-mix：19.2% vs 23.8%（降 4.6） - N_hyp=20 时与 HCM 完全持平（noisy 3-mix 均 30.2%），RTF 0.18 vs 0.8
 - **代码**：暂无（沿用 ESPnet LibriMix SOT 配方） | **Demo**：暂无
+
+---
+## [Long-Context Adaptation and Test-Time Self-Training for ASR on Dysarthric Speech](https://arxiv.org/abs/2612.46818)
+
+- **方向**：语音大模型 | **子方向**：ASR | **评分**：7/10 | **日期**：2026-12-30
+- **一句话贡献**：针对构音障碍（dysarthric）语音数据稀缺、说话人变异极大导致的ASR识别困难，本文基于Conformer-CTC架构提出两种免标注适配机制：长上下文内上下文适应（ICA）与测试时自训练（TTST）。模型先在约6万小时播客数据上预训练，再于SAP数据集（424名说话人、334小时）微调。实验表明两种机制互补：TTST在零样本设定下相对降低WER最高18.8%，ICA在微调后相对降低WER最高
+- **关键技术点**：构音障碍语音说话人间与说话人内变异极大，公开语料很小（UAS与TORGO合计仅23人）；现有适配方法要么依赖标注数据做有监督微调，要么将说话人信息压缩为i-vector/x-vector等固定低维向量，无法利用自然可得的无标注长录音。
+- **主要指标**：- 零样本基线WER：28.8%，叠加TTST降至23.4%（相对降低18.8%） - 微调基线WER：14.8%（2.7分钟上下文），ICA扩展至21.8分钟后降至14.2% - 关键对比：有监督微调以247小时标注数据取得48.6%相对WER降低，TTST仅用无标注当前录音即恢复其中38.6% 
+- **代码**：https://github.com/robflynnyh/long-context-adaptation-for-dysarthric-asr | **Demo**：暂无
 
 ---

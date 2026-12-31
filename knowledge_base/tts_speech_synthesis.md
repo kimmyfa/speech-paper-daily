@@ -1,6 +1,6 @@
 # TTS SPEECH SYNTHESIS（按评分降序）
 
-共 183 篇
+共 184 篇
 
 ## [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech](https://arxiv.org/abs/2611.03718)
 
@@ -864,6 +864,15 @@
 - **关键技术点**：连续 AR TTS 依赖 LM 状态携带近期声学 patch 与文本进行自回归生成，长文本下出现漏读/错读与渐进式音色漂移两种退化。固定文本-语音调度无法响应停顿导致的节奏偏移，且训练只见真实语音历史、推理却以自生成历史为条件，造成分布失配放大误差。
 - **主要指标**：- CER：LongSpeak 7.29%，VoxCPM2 7.57%，dots.tts-soar 58.35%，固定 2:1 交错 53.24% - 平均 SIM：0.7474（VoxCPM2 为 0.6219）；SIM Drop：0.0513（VoxCPM2 为 0.2413，缩小 79%） -
 - **代码**：暂无 | **Demo**：https://glue-yqlu.github.io/LongSpeakDemo/
+
+---
+## [TideSVC: Disentangled Bilingual Singing Voice Conversion with Pitch-Aware Interaction and Unified Streaming](https://arxiv.org/abs/2612.45736)
+
+- **方向**：语音大模型 | **子方向**：TTS | **评分**：8/10 | **日期**：2026-12-30
+- **一句话贡献**：针对双语歌声转换中语音内容、旋律与歌手身份解耦不彻底导致的音色泄漏与跨音区旋律断裂问题，提出TideSVC：以59.98M参数mel谱条件扩散生成器为核心的中英双语单权重模型，统一支持离线与有界上下文流式推理。其通过仅保留内容码本的源接口、相对音高感知邻域交互与参考相对对齐加权重融合三项设计，在128条双语测试集上取得SECS 0.868、F0 RMSE 1.77Hz、RPA25 96.4%，全面
+- **关键技术点**：双语SVC需在长音、大幅移调等极端人声韵律下同时解耦内容、旋律与音色。现有语义主导框架在逐帧F0条件下难以维持精细音高轨迹；聚合codec全部量化流会掩盖残差码本仍携带强源歌手身份的失效模式，造成约2秒局部音色泄漏；而跨音区连续性又依赖全句上下文，与流式所需的有界窗口相冲突。
+- **主要指标**：- SECS：0.868（HQ-SVC 0.824、Seed-VC 0.852） - F0 RMSE：1.77Hz（HQ-SVC 2.68Hz、Vevo2 17.30Hz）；RPA25/RPA50：96.4%/98.5%；PER：3.43% - 跨音区音色泄漏率：26.38%（HQ-SVC 47.6
+- **代码**：https://github.com/ABLingss/TideSvc | **Demo**：https://ablingss.github.io/TideSvc-Demo/
 
 ---
 ## [Staged Depth-Pruning Distillation of a Flow-Matching Text-to-Speech Teacher: A Compact Hindi Speech Synthesizer](https://arxiv.org/abs/2607.18662)

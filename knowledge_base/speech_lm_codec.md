@@ -1,6 +1,6 @@
 # SPEECH LM CODEC（按评分降序）
 
-共 49 篇
+共 50 篇
 
 ## [EntangleCodec: A Unified Discrete Audio Tokenizer via Semantic-Acoustic Entanglement](https://arxiv.org/abs/2606.02739)
 
@@ -440,6 +440,15 @@
 - **一句话贡献**：EchoSeal 针对冻结神经声码器难以在不重训的前提下扩展溯源水印能力的问题，提出轻量消息条件化生成水印框架：三层 MLP 将 16-bit 二进制消息编码为连续水印 token，经门控交叉注意力把消息条件化残差注入冻结声码器中间特征，配合时间广播与 logit 共识解码实现鲁棒恢复。在 BigVGAN/DiffWave/HiFi-GAN 上干净语音比特准确率达 100%/99.95%/99.6
 - **关键技术点**：现有语音水印要么是 AudioSeal、WavMark 等波形级后处理，无法利用合成器内部声学表征；要么如 GROOT 与扩散生成机制深度绑定。预训练声码器被部署为固定合成器，全量微调代价高且会改变合成行为，缺乏跨异构冻结声码器的可复用生成内水印接口。
 - **主要指标**：- 干净比特 ACC：BigVGAN 100%、DiffWave 99.95%、HiFi-GAN 99.68% - 鲁棒性平均 ACC：16 种声学攻击 0.9810-0.9912；14 种 codec（MP3/Opus/AAC/EnCodec）0.9703-0.9820；复合攻击 0.9525-0
+- **代码**：暂无 | **Demo**：暂无
+
+---
+## [When Does Encoder Depth Improve Speech Deepfake Detection? A Study Across Neural Audio Codecs and Bitrates](https://arxiv.org/abs/2612.46938)
+
+- **方向**：语音前端 | **子方向**：Codec | **评分**：7/10 | **日期**：2026-12-29
+- **一句话贡献**：针对冻结预训练语音编码器的浅层截断检测器在经神经音频编解码器（NAC）有损传输后优势是否仍成立这一未被检验的问题，论文仅保留 WavLM Large 前 K 层 Transformer，接注意统计池化（ASP）与二分类头，构成可训练参数仅 0.71M 的轻量检测器，并在配对传输条件下首次系统评估编码器深度与编解码器、码率的交互。结果显示 K8 配置在 ASVspoof2021 DF 上 EER 达
+- **关键技术点**：既有研究基于未传输的干净录音证明截断编码器即可支持准确 spoof 检测，但传输环节可能逆转这一结论；神经编码会将真实语音嵌入推向伪造簇，低码率 EnCodec/DAC 不成比例地推高真实语音错误，而"何时该用更深的编码器"在编解码场景下从未被量化。
+- **主要指标**：- DF21 EER：4.47%（K8 pooling，3 次运行 ±0.30），优于全深度 K24 的 7.62% - 跨数据集 EER：LA19 0.31%、LA21 3.39%、LSV 3.49%、FoR 5.46% - 关键对比：优于 AASIST（DF21 15.27%）、SE-Rawfo
 - **代码**：暂无 | **Demo**：暂无
 
 ---
